@@ -35,7 +35,7 @@ const OurWorkSection = () => {
 
       <div className="container mx-auto px-6">
         <div className="mb-16 text-center">
-          <h2 className="text-4xl md:text-6xl font-black text-white mb-4 tracking-tighter">
+          <h2 className="text-4xl md:text-4xl font-black text-white mb-4 tracking-tighter">
            NUESTROS PROYECTOS
           </h2>
           <div className="h-1.5 w-24 bg-primary mx-auto rounded-full" />
