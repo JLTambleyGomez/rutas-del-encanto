@@ -1,73 +1,150 @@
+"use client";
 import Link from 'next/link';
 import Image from 'next/image';
-export default function Footer() {
+import { hreflangRoutes, HreflangRouteKey } from '@/lib/hreflangRoutes';
+
+interface FooterProps {
+  lang: "es" | "en" | "de";
+}
+
+export default function Footer({ lang }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
+  // Diccionario interno de interfaz
+  const ui = {
+    es: {
+      desc: "Líderes en preproducción y logística audiovisual en la cuenca del Amazonas. Especialistas en la triple frontera: Colombia, Brasil y Perú.",
+      servicesTitle: "Servicios",
+      opsTitle: "Operaciones",
+      contactTitle: "Contacto Directo",
+      rights: "TODOS LOS DERECHOS RESERVADOS",
+      address: "Leticia, Colombia: Km 11.6, Reserva Natural Tanimboca (Base Central)",
+      coverage: "Cobertura adicional en Tabatinga (Brasil) y Santa Rosa (Perú).",
+      docsTitle: "Recursos Legales",
+      cinemaRules: "Normas del Cine en Colombia",
+      coproductionGuide: "Guía de Coproducción"
+    },
+    en: {
+      desc: "Leaders in pre-production and audiovisual logistics in the Amazon basin. Specialists in the triple border: Colombia, Brazil, and Peru.",
+      servicesTitle: "Services",
+      opsTitle: "Operations",
+      contactTitle: "Direct Contact",
+      rights: "ALL RIGHTS RESERVED",
+      address: "Leticia, Colombia: Km 11.6, Tanimboca Nature Reserve (Central Base)",
+      coverage: "Additional coverage in Tabatinga (Brazil) and Santa Rosa (Peru).",
+      docsTitle: "Legal Resources",
+      cinemaRules: "Film Regulations in Colombia",
+      coproductionGuide: "Co-production Guide"
+    },
+    de: {
+      desc: "Führend in der Vorproduktion und audiovisuellen Logistik im Amazonasbecken. Spezialisten im Dreiländereck: Kolumbien, Brasilien und Peru.",
+      servicesTitle: "Leistungen",
+      opsTitle: "Einsatzgebiete",
+      contactTitle: "Direktkontakt",
+      rights: "ALLE RECHTE VORBEHALTEN",
+      address: "Leticia, Kolumbien: Km 11,6, Tanimboca Naturschutzgebiet (Hauptbasis)",
+      coverage: "Zusätzliche Abdeckung in Tabatinga (Brasilien) und Santa Rosa (Peru).",
+      docsTitle: "Rechtliche Ressourcen",
+      cinemaRules: "Filmvorschriften in Kolumbien",
+      coproductionGuide: "Leitfaden für Koproduktionen"
+
+    }
+  }[lang];
+
+  // Etiquetas de los servicios según idioma
+  const serviceLabels = {
+    es: { "permisos-legalidad": "Permisos y Legalidad", "fixer-bilingue": "Fixer & Crew Bilingüe", "locaciones-scouting": "Locaciones & Scouting", "logistica-transporte": "Logística & Transporte", "alojamiento-basecamp": "Alojamiento & Base Camp", "preproduccion-tecnica": "Preproducción Técnica", "casting-cultura": "Casting & Cultura" },
+    en: { "permisos-legalidad": "Permits & Legal", "fixer-bilingue": "Bilingual Fixer", "locaciones-scouting": "Location Scouting", "logistica-transporte": "Logistics & Transport", "alojamiento-basecamp": "Accommodation", "preproduccion-tecnica": "Pre-production", "casting-cultura": "Casting & Culture" },
+    de: { "permisos-legalidad": "Genehmigungen", "fixer-bilingue": "Fixer Service", "locaciones-scouting": "Motivsuche", "logistica-transporte": "Logistik & Transport", "alojamiento-basecamp": "Unterkunft", "preproduccion-tecnica": "Vorproduktion", "casting-cultura": "Casting & Kultur" }
+  }[lang];
+
+  const servicesKeys = [
+    'permisos-legalidad', 'fixer-bilingue', 'locaciones-scouting',
+    'logistica-transporte', 'alojamiento-basecamp', 'preproduccion-tecnica', 'casting-cultura'
+  ] as const;
+
   return (
-    <footer id="footer" className="bg-[#101010] text-white pt-20 pb-10 px-6 border-t border-slate-800">
+    <footer id="footer" className="bg-[#101010] text-white pt-20 pb-10 px-6 border-t border-slate-800 relative z-20">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
-          {/* COLUMNA 1: IDENTIDAD */}
+
+          {/* IDENTIDAD */}
           <div className="space-y-6">
-                  <Image src="/og-image.png" alt="Logo de Go Mad Productions" width={100} height={100} />
-            <div/>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Líderes en preproducción y logística audiovisual en la cuenca del Amazonas. 
-              Especialistas en la triple frontera: <strong>Colombia, Brasil y Perú.</strong>
-            </p>
+            <Image src="/og-image.png" alt="Go Mad Productions" width={100} height={100} />
+            <p className="text-slate-400 text-sm leading-relaxed">{ui.desc}</p>
             <div className="flex gap-4 items-center">
-              {/* Idiomas representados por códigos de país para SEO semántico */}
-              <span className="text-[10px] font-bold bg-slate-800 px-2 py-1 rounded text-slate-300">ES</span>
-              <span className="text-[10px] font-bold bg-slate-800 px-2 py-1 rounded text-slate-300">EN</span>
-              <span className="text-[10px] font-bold bg-slate-800 px-2 py-1 rounded text-slate-300">DE</span>
-              <span className="text-[10px] font-bold bg-slate-800 px-2 py-1 rounded text-slate-300">PT</span>
+              {['ES', 'EN', 'DE', 'PT'].map(l => (
+                <span key={l} className="text-[10px] font-bold bg-slate-800 px-2 py-1 rounded text-slate-300">{l}</span>
+              ))}
             </div>
           </div>
 
-          {/* COLUMNA 2: SERVICIOS (SEO Linking) */}
+          {/* SERVICIOS (SEO Dinámico) */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-green-500 mb-6">Servicios</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-green-500 mb-6">{ui.servicesTitle}</h3>
             <ul className="space-y-3 text-sm text-slate-400">
-              <li><Link href="/es/servicios/permisos-rodaje-colombia" className="hover:text-white transition">Permisos y Legalidad</Link></li>
-              <li><Link href="/es/servicios/fixer-bilingue-amazonas" className="hover:text-white transition">Fixer & Crew Bilingüe</Link></li>
-              <li><Link href="/es/servicios/locaciones-scouting-amazonas" className="hover:text-white transition">Locaciones & Scouting</Link></li>
-              <li><Link href="/es/servicios/logistica-transporte-amazonas" className="hover:text-white transition">Logística & Transporte</Link></li>
-              <li><Link href="/es/servicios/alojamiento-apoyo-locacion" className="hover:text-white transition">Alojamiento & Base Camp</Link></li>
-              <li><Link href="/es/servicios/preproduccion-amazonas" className="hover:text-white transition">Preproducción Técnica</Link></li>
-              <li><Link href="/es/servicios/asesoria-cultural-casting" className="hover:text-white transition">Casting & Cultura</Link></li>
+              {servicesKeys.map(key => (
+                <li key={key}>
+                  <Link href={hreflangRoutes[key as HreflangRouteKey][lang]} className="hover:text-white transition">
+                    {serviceLabels[key as keyof typeof serviceLabels]}
+                  </Link>
+                </li>
+              ))}
+
+             
             </ul>
           </div>
 
-          {/* COLUMNA 3: ÁREA DE OPERACIÓN */}
+          {/* OPERACIONES */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-green-500 mb-6">Operaciones</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-green-500 mb-6">{ui.opsTitle}</h3>
             <ul className="space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-2">
                 <span className="text-green-600">📍</span>
-                <span><strong>Leticia, Colombia:</strong> Km 11.6, Reserva Natural Tanimboca (Base Central)</span>
+                <span>{ui.address}</span>
               </li>
               <li className="flex items-center gap-2 text-xs border-t border-slate-800 pt-3 mt-3 italic text-slate-500">
-                 Cobertura adicional en Tabatinga (Brasil) y Santa Rosa (Perú).
+                {ui.coverage}
+              </li>
+               {/* SECCIÓN DE DOCUMENTOS PDF */}
+              <li className="pt-4 mt-4 border-t border-slate-800">
+                <p className="text-[10px] font-black text-slate-500 uppercase tracking-tighter mb-2">{ui.docsTitle}</p>
+                <a
+                  href="/Cartilla - Normas del Cine en Colombia.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block hover:text-green-500 transition text-xs py-1"
+                >
+                  📄 {ui.cinemaRules}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/Guia_de_Coproduccin.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block hover:text-green-500 transition text-xs py-1"
+                >
+                  📄 {ui.coproductionGuide}
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* COLUMNA 4: CONTACTO DIRECTO */}
+          {/* CONTACTO */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-widest text-green-500 mb-6">Contacto Directo</h3>
+            <h3 className="text-sm font-bold uppercase tracking-widest text-green-500 mb-6">{ui.contactTitle}</h3>
             <div className="space-y-4">
               <a href="tel:+573123196246" className="block group">
-                <span className="text-xs text-slate-500 block">Teléfono / WhatsApp</span>
+                <span className="text-xs text-slate-500 block">WhatsApp</span>
                 <span className="text-lg font-bold group-hover:text-green-500 transition">+57 312 3196246</span>
               </a>
               <a href="mailto:contact@gomadproductions.com" className="block group">
-                <span className="text-xs text-slate-500 block">Email Oficial</span>
+                <span className="text-xs text-slate-500 block">Email</span>
                 <span className="text-sm font-mono group-hover:text-green-500 transition">contact@gomadproductions.com</span>
               </a>
               <div className="pt-4 flex gap-4">
-                 {/* Aquí puedes poner tus links a redes sociales */}
-                 <a href="https://instagram.com/gomadproductions" target="_blank" className="text-slate-400 hover:text-white text-xl">IG</a>
+                <a href="https://instagram.com/gomadproductions" target="_blank" className="text-slate-400 hover:text-white text-xl">IG</a>
               </div>
             </div>
           </div>
@@ -75,10 +152,8 @@ export default function Footer() {
 
         {/* BOTTOM BAR */}
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-widest text-slate-500 font-bold">
-          <p>© {currentYear} GO MAD PRODUCTIONS. TODOS LOS DERECHOS RESERVADOS.</p>
+          <p>© {currentYear} GO MAD PRODUCTIONS. {ui.rights}.</p>
           <div className="flex gap-6">
-            {/* <Link href="/es/privacidad" className="hover:text-white">Privacidad</Link>
-            <Link href="/es/terminos" className="hover:text-white">Términos</Link> */}
             <span className="text-slate-700">|</span>
             <span className="text-green-900">GOMADPRODUCTIONS</span>
           </div>

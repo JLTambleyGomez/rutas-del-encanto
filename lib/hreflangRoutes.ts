@@ -16,75 +16,55 @@ export const hreflangRoutes = {
     de: "/de/uber-uns",
   },
 
-  // extras
-  // 🌿 Amphibian Exploration
-  "extras/anfibios": {
-    es: "/es/extras/anfibios",
-    en: "/en/extras/amphibians",
-    de: "/de/extras/amphibien",
+  // 🛠️ SERVICIOS
+  "fixer-bilingue": {
+    es: "/es/servicios/fixer-bilingue-amazonas",
+    en: "/en/services/bilingual-fixer-amazon",
+    de: "/de/leistungen/zweisprachiger-fixer-amazonas",
   },
-
-  "extras/peces-ornamentales": {
-    es: "/es/extras/peces-ornamentales",
-    en: "/en/extras/ornamental-fish",
-    de: "/de/extras/zierfische",
+  "permisos-legalidad": {
+    es: "/es/servicios/permisos-rodaje-colombia",
+    en: "/en/services/filming-permits-colombia",
+    de: "/de/leistungen/drehgenehmigungen-kolumbien",
   },
-  "extras/aves": {
-    es: "/es/extras/aves",
-    en: "/en/extras/birdwatching",
-    de: "/de/extras/vogelbeobachtung",
+  "locaciones-scouting": {
+    es: "/es/servicios/locaciones-scouting-amazonas",
+    en: "/en/services/location-scouting-amazon",
+    de: "/de/leistungen/motivsuche-amazonas",
   },
-
-  "extras/investigacion": {
-    es: "/es/extras/investigacion",
-    en: "/en/extras/research",
-    de: "/de/extras/forschung",
+  "logistica-transporte": {
+    es: "/es/servicios/logistica-transporte-amazonas",
+    en: "/en/services/logistics-transport-amazon",
+    de: "/de/leistungen/logistik-transport-amazonas",
   },
-
-  // 🌱 Descubriendo el Amazonas
-  "categorias/descubriendo-el-amazonas": {
-    es: "/es/categorias/descubriendo-el-amazonas",
-    en: "/en/categories/discovering-the-amazon",
-    de: "/de/kategorien/amazonas-entdecken",
+  "alojamiento-basecamp": {
+    es: "/es/servicios/alojamiento-apoyo-locacion",
+    en: "/en/services/accommodation-base-camp",
+    de: "/de/leistungen/unterkunft-basislager",
   },
-
-  // 🏕 Aventura Selva Adentro
-  "categorias/aventura-selva-adentro": {
-    es: "/es/categorias/aventura-selva-adentro",
-    en: "/en/categories/jungle-adventure",
-    de: "/de/kategorien/dschungel-abenteuer",
+  "preproduccion-tecnica": {
+    es: "/es/servicios/preproduccion-amazonas",
+    en: "/en/services/technical-preproduction-amazon",
+    de: "/de/leistungen/technische-vorproduktion-amazonas",
   },
-
-  // 🔥 Bushcraft y Supervivencia
-  "categorias/bushcraft-supervivencia": {
-    es: "/es/categorias/bushcraft-supervivencia",
-    en: "/en/categories/bushcraft-survival",
-    de: "/de/kategorien/bushcraft",
+  "casting-cultura": {
+    es: "/es/servicios/asesoria-cultural-casting",
+    en: "/en/services/cultural-consulting-casting",
+    de: "/de/leistungen/kulturberatung-casting",
   },
-
-  // 🪶 Ethno Travel
-  "categorias/ethno-travel": {
-    es: "/es/categorias/ethno-travel",
-    en: "/en/categories/ethno-travel",
-    de: "/de/kategorien/ethno-travel",
-  }
   
+  // ✉️ Contacto
+  "contacto": {
+    es: "/es/contacto",
+    en: "/en/contact",
+    de: "/de/kontakt",
+  }
 } as const;
 
 export type HreflangRouteKey = keyof typeof hreflangRoutes;
 
-/**
- * 🧭 Genera los metadatos `alternates` (canonical + hreflang) para SEO.
- *
- * @param key - Clave de la ruta, ej: 'galeria', 'sobre-nosotros', 'categorias/bushcraft-supervivencia'
- * @param currentLang - Idioma actual de la página ('es' | 'en' | 'de')
- */
-export function makeAlternates(
-  key: HreflangRouteKey,
-  currentLang: "es" | "en" | "de"
-) {
+export function makeAlternates(key: HreflangRouteKey, currentLang: "es" | "en" | "de") {
   const routes = hreflangRoutes[key];
-
   return {
     canonical: `${siteUrl}${routes[currentLang]}`,
     languages: {

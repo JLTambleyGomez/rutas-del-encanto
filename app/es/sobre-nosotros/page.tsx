@@ -1,7 +1,7 @@
-import React from 'react';
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
 import { makeAlternates } from '@/lib/hreflangRoutes';
+import Image from 'next/image';
 import Link from 'next/link';
 export const metadata: Metadata = {
   title: "Sobre Nosotros | Go Mad Productions Amazonas",
@@ -68,6 +68,17 @@ const faqSchema = {
 
   return (
     <article className="max-w-5xl mx-auto px-6 py-16 text-slate-800 leading-relaxed">
+         <div className="fixed inset-0 -z-10 h-screen w-full overflow-hidden">
+     <Image
+       src="/about-us.jpg"
+       alt="Fondo Amazonas Go Mad"
+       fill
+       priority // Recomendado para la imagen principal de fondo
+       className="object-contain opacity-20 select-none pointer-events-none"
+       quality={85}
+     />
+   </div>
+
       <header className="mb-16">
         <span className="text-green-600 font-bold uppercase tracking-widest text-sm italic">Nuestra Historia</span>
         <h1 className="text-5xl md:text-7xl font-black text-slate-400 mt-4 mb-8">
@@ -130,7 +141,7 @@ const faqSchema = {
 
 <li>
   <Link 
-    href="/es#footer" 
+    href="/#footer" 
     className="font-semibold bg-green-900 text-slate-300 hover:text-white hover:bg-green-500 hover:shadow-lg rounded-lg px-4 py-2 transition-all ease-in-out duration-300 transform hover:scale-105">
     Hablemos de su Proyecto
   </Link>

@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
-
+import Image from 'next/image';
 export const metadata: Metadata = {
   title: "Preproducción Audiovisual en el Amazonas | Planificación y Presupuestos",
   description: "Servicios de preproducción técnica en Leticia. Desglose de guion, planificación de seguridad, presupuestos de rodaje y cronogramas tácticos para la selva.",
@@ -62,6 +62,16 @@ export default function PreproduccionPage() {
 
   return (
     <article className="max-w-5xl mx-auto px-6 py-16 text-slate-800 leading-relaxed">
+      <div className="fixed inset-0 -z-10 h-screen w-full overflow-hidden">
+  <Image
+    src="/filming.jpg"
+    alt="Fondo Amazonas Go Mad"
+    fill
+    priority // Recomendado para la imagen principal de fondo
+    className="object-cover opacity-20 select-none pointer-events-none"
+    quality={85}
+  />
+</div>
       <header className="mb-16 border-b pb-10">
         <span className="text-green-600 font-bold uppercase tracking-widest text-sm">Ingeniería de Producción</span>
         <h1 className="text-5xl md:text-7xl font-black text-slate-400 mt-4 mb-8">
@@ -154,7 +164,7 @@ export default function PreproduccionPage() {
           ))}
         </div>
       </section>
-
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     </article>

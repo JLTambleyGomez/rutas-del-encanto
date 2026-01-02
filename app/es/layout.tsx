@@ -1,11 +1,13 @@
 import { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
+import { makeAlternates } from "@/lib/hreflangRoutes";
 import Footer from "../components/Footer";
-import NavbarES from "../components/NavbarES";
+import Navbar from "../components/Navbar";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/es", languages: { "es-CO": "/es" } },
+  title: 'Producción Audiovisual en el Amazonas ',
+  description: 'Expertos en video cinematográfico y contenido creativo.',
+  alternates: makeAlternates("inicio", "es"),
 };
 
 export default function ESLayout({ children }: { children: React.ReactNode }) {
@@ -18,30 +20,24 @@ export default function ESLayout({ children }: { children: React.ReactNode }) {
     "url": `${siteUrl}/es`,
     "logo": `${siteUrl}/logo.png`,
     "sameAs": [
-      "https://www.instagram.com/gomad_productions", // Agrega tus redes reales
-      "https://www.linkedin.com/company/gomad-productions"
-    ],
+      "https://www.instagram.com/gomadproductions"    ],
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+57-XXX-XXX-XXXX",
+      "telephone": "+57-312-319-6246",
       "contactType": "customer service",
       "areaServed": ["CO", "BR", "PE"],
       "availableLanguage": ["Spanish", "English", "German", "Portuguese"]
     }
   };
 
-  return (
-    <html lang="es">
-         <head>
-     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
-      </head>
-      <body>
-        <NavbarES />
-        <main>{children}</main>
-        <Footer />
-      </body>
-    </html>
-    
-    
+return (
+<section lang="es">      {/* El script de Schema.org está bien aquí */}
+      <script 
+        type="application/ld+json" 
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} 
+      />
+      <Navbar lang="es" />      <main>{children}</main>
+<Footer lang="es" />
+    </section>
   );
 }

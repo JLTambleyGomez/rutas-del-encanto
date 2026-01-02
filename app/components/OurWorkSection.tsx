@@ -2,6 +2,7 @@
 "use client"
 import { useState, useEffect } from 'react';
 import LazyYouTube from './LazyYouTube';
+import Image from 'next/image';
 
 const OurWorkSection = () => {
   const [worksData, setWorksData] = useState<any[]>([]);
@@ -28,7 +29,15 @@ const OurWorkSection = () => {
   if (loading) return <LoadingSkeleton />;
 
   return (
-    <section id="our-work" className="relative py-24 bg-black overflow-hidden">
+    <section id="our-work" data-aos="fade-up" className="relative py-24 bg-[#0000009c] overflow-hidden">
+              <Image
+                          src="/amazonas.jpg"
+                          className="fixed bg-fixed inset-0 object-cover -z-10 opacity-20 select-none pointer-events-none"
+                          alt="Fondo Amazonas Go Mad"
+                          fill
+                          priority
+                      />
+
       {/* Decoración de fondo */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] -z-10" />

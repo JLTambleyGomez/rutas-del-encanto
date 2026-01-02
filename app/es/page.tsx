@@ -1,15 +1,27 @@
 import Link from 'next/link';
 import { siteUrl } from '@/lib/seo';
 import { makeAlternates } from '@/lib/hreflangRoutes';
+import { Metadata } from "next";
 import Marquee from '../components/Marquee';
 import OurWorkSection from '../components/OurWorkSection';
 import Image from 'next/image';
 
-export const metadata = {
-    title: "Producción Audiovisual en el Amazonas | Go Mad Productions",
+export const metadata: Metadata={
+    title: "Producción Audiovisual en el Amazonas",
     description: "Líderes en logística audiovisual y fixers en la triple frontera (Colombia, Brasil, Perú). Locaciones exclusivas, permisos legales y soporte bilingüe en Leticia.",
-    keywords: ["Producción audiovisual Amazonas", "Fixer Leticia", "Rodaje selva", "Logística cine Colombia", "Casting indígena", "Permisos rodaje Amazonas"],
-    alternates: makeAlternates("inicio", "es"),
+keywords: [
+    "Producción audiovisual Amazonas", 
+    "Fixer Leticia", 
+    "Rodaje selva", 
+    "Logística cine Colombia", 
+    "Casting indígena", 
+    "Permisos rodaje Amazonas",
+    "Producción Triple Frontera",
+    "Local fixer Colombia",
+    "Location scouting Amazonas",
+    "Documentary production Amazon",
+    "Transporte fluvial rodaje"
+  ],    alternates: makeAlternates("inicio", "es"),
 
 };
 
@@ -87,6 +99,15 @@ export default function HomeES() {
                         "url": `${siteUrl}/es/servicios/preproduccion-amazonas`,
                         "description": "Desglose de guion, presupuestos y gestión de riesgos en selva."
                     }
+                },
+                 {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Alojamiento y Base Camp",
+                        "url": `${siteUrl}/es/servicios/alojamiento-apoyo-locacion`,
+                        "description": "Gestión de alojamiento para crews de cine en Leticia y selva profunda. Base camps con energía, conectividad Starlink y catering."
+                    }
                 }
             ]
         }
@@ -96,20 +117,20 @@ export default function HomeES() {
         <main className="text-slate-900  " >
 
             {/* HERO SECTION: SEO de alto impacto */}
-            <section className="relative bg-[#0000009c] text-white py-24 px-6 overflow-hidden">
-                <Image src="/hero.jpg" className='absolute inset-0 object-cover -z-10' alt="Hero de Go Mad Productions" fill />
+            <section  className="relative bg-[#0000009c] text-white py-24 px-6 overflow-hidden">
+                <Image data-aos="fade" data-aos-delay="500" src="/hero.jpg" className='absolute inset-0 object-cover -z-10' alt="Hero de Go Mad Productions" fill />
                 <div className="max-w-6xl mx-auto  relative z-10 p-6 rounded-xl">
-                    <span className="text-slate-300 font-bold tracking-widest uppercase text-sm">Producción Audiovisual de Clase Mundial</span>
-                    <h1 className="text-5xl md:text-5xl font-black mt-4 mb-8 leading-none italic uppercase">
+                    <span data-aos="fade" className="text-slate-300 font-bold tracking-widest uppercase text-sm">Producción Audiovisual de Clase Mundial</span>
+                    <h1 data-aos="fade-up" className="text-5xl md:text-5xl font-black mt-4 mb-8 leading-none italic uppercase">
                         Dominamos la <span className="text-green-600 text-outline">Selva</span>,<br />
                         Facilitamos su <span className="text-green-600">Visión</span>.
                     </h1>
-                    <p className="text-xl  text-slate-300 max-w-2xl mb-10">
+                    <p  data-aos="fade" className="text-xl  text-slate-300 max-w-2xl mb-10">
                         Fixers bilingües y logística técnica en la frontera entre <strong>Colombia, Brasil y Perú</strong>. Transformamos la complejidad del Amazonas en un set de rodaje controlado.
                     </p>
                     <div className="flex gap-4 flex-wrap">
                         <Link href="#servicios" className="bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full font-bold transition">Nuestros Servicios</Link>
-                        <Link href="/es/contacto" className="border border-white hover:bg-white hover:text-slate-900 text-white px-8 py-4 rounded-full font-bold transition">Cotizar Proyecto</Link>
+                        <Link href="#footer" className="border border-white hover:bg-white hover:text-slate-900 text-white px-8 py-4 rounded-full font-bold transition">Cotizar Proyecto</Link>
                     </div>
                 </div>
             </section>
@@ -127,17 +148,18 @@ export default function HomeES() {
 
                 <div className="max-w-7xl mx-auto">
                     <header className="max-w-3xl mb-16">
-                        <h2 className="text-4xl md:text-4xl text-white font-black uppercase tracking-tighter mb-4">
+                        <h2 data-aos="fade-right" className="text-4xl md:text-4xl text-white font-black uppercase tracking-tighter mb-4">
                             Servicios de <span className="text-green-600">Producción</span>
                         </h2>
-                        <p className="text-slate-400 text-lg border-l-2 border-green-600 pl-6">
+                        <p data-aos="fade-left" className="text-slate-400 text-lg border-l-2 border-green-600 pl-6">
                             Soluciones integrales de preproducción y logística en la cuenca del Amazonas.
                             Experiencia local con estándares internacionales.
                         </p>
                     </header>
 
                     {/* Grid de 4 columnas exactas */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div   data-aos="fade-right"
+                                data-aos-delay="500" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
 
                         {[
                             {

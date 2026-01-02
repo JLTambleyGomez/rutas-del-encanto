@@ -1,4 +1,4 @@
-import React from 'react';
+import Image from "next/image";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
 
@@ -60,6 +60,16 @@ export default function ScoutingPage() {
 
   return (
     <article className="max-w-5xl mx-auto px-6 py-16 text-slate-800 leading-relaxed">
+      <div className="fixed inset-0 -z-10 h-screen w-full overflow-hidden">
+  <Image
+    src="/filming.jpg"
+    alt="Fondo Amazonas Go Mad"
+    fill
+    priority // Recomendado para la imagen principal de fondo
+    className="object-cover opacity-20 select-none pointer-events-none"
+    quality={85}
+  />
+</div>
       <header className="mb-16 border-b pb-10">
         <span className="text-green-600 font-bold uppercase tracking-widest text-sm">Exploración y Gestión de Espacios</span>
         <h1 className="text-5xl md:text-7xl font-black text-slate-400 mt-4 mb-8">

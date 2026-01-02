@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",  
-  "build": "prisma generate && next build",  
-  "start": "next start",
+    "dev": "next dev --turbopack",
+    "build": "prisma generate && next build",
+    "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
@@ -20,6 +20,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@types/aos": "^3.0.7",
     "@types/node": "^20",
     "@types/pg": "^8.16.0",
     "@types/react": "^19",

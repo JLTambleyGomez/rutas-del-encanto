@@ -6,14 +6,14 @@ const now = new Date();
 const pageConfig: Record<HreflangRouteKey, { priority: number; changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"] }> = {
   inicio: { priority: 1, changeFrequency: "weekly" },
   "sobre-nosotros": { priority: 0.7, changeFrequency: "monthly" },
-  "extras/anfibios": { priority: 0.9, changeFrequency: "weekly" },
-  "extras/investigacion": { priority: 0.9, changeFrequency: "weekly" },
-  "extras/aves": { priority: 0.9, changeFrequency: "weekly" },
-  "extras/peces-ornamentales": { priority: 0.9, changeFrequency: "weekly" },
-  "categorias/descubriendo-el-amazonas": { priority: 0.9, changeFrequency: "weekly" },
-  "categorias/aventura-selva-adentro": { priority: 0.9, changeFrequency: "weekly" },
-  "categorias/bushcraft-supervivencia": { priority: 0.9, changeFrequency: "weekly" },
-  "categorias/ethno-travel": { priority: 0.9, changeFrequency: "weekly" },
+  "fixer-bilingue": { priority: 0.7, changeFrequency: "monthly" },
+  "permisos-legalidad": { priority: 0.7, changeFrequency: "monthly" },
+  "locaciones-scouting": { priority: 0.7, changeFrequency: "monthly" },
+  "logistica-transporte": { priority: 0.7, changeFrequency: "monthly" },
+  "alojamiento-basecamp": { priority: 0.7, changeFrequency: "monthly" },
+  "preproduccion-tecnica": { priority: 0.7, changeFrequency: "monthly" },
+  "casting-cultura": { priority: 0.7, changeFrequency: "monthly" },
+  "contacto": { priority: 0.7, changeFrequency: "monthly" },
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
