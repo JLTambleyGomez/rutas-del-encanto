@@ -41,7 +41,7 @@ const faqSchema = {
         "name": "¿Qué medidas de salud implementan en los base camps?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Nuestros campamentos incluyen protocolos de control de plagas, suministro de agua potable filtrada, gestión de residuos y personal capacitado en primeros auxilios en entornos silvestres."
+          "text": "Nuestros campamentos incluyen suministro de agua potable filtrada, gestión de residuos y personal capacitado en primeros auxilios en entornos silvestres."
         }
       },
       {
@@ -49,7 +49,7 @@ const faqSchema = {
         "name": "¿Es posible gestionar dietas especiales en locaciones remotas?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí, nuestro servicio de catering en locación está diseñado para cumplir con dietas internacionales (veganas, gluten-free, etc.), manteniendo estrictos estándares de refrigeración y seguridad alimentaria."
+          "text": "Sí, nuestro servicio de catering en locación está diseñado para cumplir con dietas internacionales (veganas, gluten-free, etc.)."
         }
       }
     ]
@@ -133,7 +133,7 @@ const faqSchema = {
           </p>
           <ul className="space-y-4">
             <li className="flex items-center gap-2 font-semibold">
-              <span className="text-green-600 font-black">✔</span> Energía mediante generadores insonorizados.
+              <span className="text-green-600 font-black">✔</span> Energía mediante generadores eléctricos.
             </li>
             <li className="flex items-center gap-2 font-semibold">
               <span className="text-green-600 font-black">✔</span> Conectividad Satelital (Starlink) para streaming.

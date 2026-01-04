@@ -43,7 +43,7 @@ export default function PreproduccionPage() {
         "name": "¿Qué protocolos de seguridad manejan para el equipo técnico?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Incluimos planes de evacuación médica (MedEvac), protocolos contra enfermedades tropicales, gestión de sueros antiofídicos y acompañamiento de paramédicos expertos en selva."
+          "text": "Contamos con una póliza médica de emergencia, gestión de sueros antiofídicos y la posibilidad de acompañamiento de paramédicos expertos en selva."
         }
       }
     ]
@@ -78,7 +78,7 @@ export default function PreproduccionPage() {
           Soporte de <span className="text-green-700">Preproducción</span> Audiovisual
         </h1>
         <p className="text-2xl text-slate-500 max-w-3xl">
-          La selva no perdona la improvisación. Diseñamos la hoja de ruta técnica y financiera para que su proyecto sea viable, seguro y rentable.
+          La selva no perdona la improvisación. Diseñamos la hoja de ruta técnica para que su proyecto sea viable y seguro.
         </p>
       </header>
 
@@ -139,10 +139,6 @@ export default function PreproduccionPage() {
             <li className="flex items-start gap-3">
               <span className="text-green-500">✓</span>
               <span>Contratación de personal local y seguros.</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="text-green-500">✓</span>
-              <span>Gestión de visas y carnets de prensa (si aplica).</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="text-green-500">✓</span>

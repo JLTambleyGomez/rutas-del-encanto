@@ -134,7 +134,7 @@ export default function ScoutingPage() {
         <div>
           <h3 className="text-3xl font-bold mb-6 text-slate-400">Scouting Técnico y Avanzada</h3>
           <p className="text-slate-500 mb-6">
-            No solo tomamos fotos. Entregamos reportes detallados que incluyen <strong>coordenadas GPS</strong>, trayectorias solares mediante herramientas como <i>SunSurveyor</i>, y factibilidad de señal para streaming o comunicación satelital (Starlink).
+            No solo tomamos fotos. Entregamos reportes detallados que incluyen <strong>coordenadas GPS</strong> y factibilidad de señal para streaming o comunicación satelital (Starlink).
           </p>
           <div className="border-l-4 border-green-600 pl-6 py-2 italic text-slate-500">
             "Transformamos la selva salvaje en un set de producción controlado."

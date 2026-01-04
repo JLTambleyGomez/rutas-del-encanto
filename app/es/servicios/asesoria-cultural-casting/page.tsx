@@ -5,12 +5,12 @@ import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: "Asesoría Cultural y Casting Indígena en el Amazonas | Go Mad",
-  description: "Especialistas en casting etnográfico y protocolos culturales con comunidades Ticuna, Cocama y Yagua. Garantizamos autenticidad y ética en producciones amazónicas.",
+  description: "Especialistas en casting etnográfico y protocolos culturales con comunidades Ticuna, Yukunas, Uitotos, Korubo, Cocama y Yagua. Garantizamos autenticidad y ética en producciones amazónicas.",
   keywords: [
     "Casting indígena Amazonas",
     "Asesoría cultural rodajes",
     "Talento local Leticia",
-    "Comunidades Ticuna Yagua Cocama",
+    "Comunidades Ticuna Yagua Cocama Yukunas Uitotos Korubo",
     "Casting etnográfico Colombia",
     "Protocolos culturales indígenas",
     "Producción audiovisual ética",
@@ -42,7 +42,7 @@ export default function CastingPage() {
         "name": "¿Con qué etnias indígenas trabaja Go Mad Productions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Contamos con relaciones consolidadas y respeto mutuo con las etnias Ticuna, Cocama, Yagua y comunidades del Valle del Yavarí en Brasil (como los Matis)."
+          "text": "Contamos con relaciones consolidadas y respeto mutuo con las etnias Ticuna, Cocama, Yagua, Uitotos, Korubo, Yukunas y comunidades del Valle del Yavarí en Brasil (como los Matis)."
         }
       },
       {
@@ -120,6 +120,27 @@ export default function CastingPage() {
                 <td className="p-4 border">Español / Cocama</td>
                 <td className="p-4 border text-slate-600">Navegación, pesca, logística fluvial.</td>
               </tr>
+                       <tr>
+                <td className="p-4 border font-bold text-green-900">Yukunas</td>
+                <td className="p-4 border italic">Zonas de Caquetá / Río Mirití</td>
+                <td className="p-4 border">Español / Yukuna</td>
+                <td className="p-4 border text-slate-600">Bailes, Trajes y Máscaras tradicionales, .</td>
+              </tr>
+          <tr>
+                <td className="p-4 border font-bold text-green-900">Uitotos</td>
+                <td className="p-4 border italic">La Chorrera </td>
+                <td className="p-4 border">Español / Murui / Muinane</td>
+                <td className="p-4 border text-slate-600">Experiencia Ambíl, Coca, Mambe, Tabaco .</td>
+              </tr>
+
+   <tr>
+                <td className="p-4 border font-bold text-green-900">Korubo</td>
+                <td className="p-4 border italic">Valle del Río Yavarí Brasil </td>
+                <td className="p-4 border">Español / Korubo / Pano</td>
+                <td className="p-4 border text-slate-600">Demostraciónes culturales, conocimiento profundo de selva y supervivencia .</td>
+              </tr>
+
+
               <tr className="bg-slate-50">
                 <td className="p-4 border font-bold text-green-900">Matis / Mayoruna</td>
                 <td className="p-4 border italic">Valle del Yavarí (Brasil)</td>
@@ -146,15 +167,9 @@ export default function CastingPage() {
                 <p className="text-slate-600">Búsqueda activa en comunidades remotas y zonas urbanas de Leticia y Tabatinga.</p>
               </div>
             </li>
+         
             <li className="flex gap-4">
               <div className="flex-shrink-0 w-8 h-8 bg-green-700 text-white rounded-full flex items-center justify-center font-bold">2</div>
-              <div>
-                <h4 className="font-bold text-xl">Dirección de Actores Naturales</h4>
-                <p className="text-slate-600">Coaching especializado para integrar a personas locales en dinámicas de rodaje profesional.</p>
-              </div>
-            </li>
-            <li className="flex gap-4">
-              <div className="flex-shrink-0 w-8 h-8 bg-green-700 text-white rounded-full flex items-center justify-center font-bold">3</div>
               <div>
                 <h4 className="font-bold text-xl">Mediación Lingüística</h4>
                 <p className="text-slate-600">Traducción simultánea y asesoría en diálogos en lenguas nativas para guiones de ficción o documental.</p>

@@ -35,7 +35,7 @@ export default function LogisticaPage() {
         "name": "¿Cómo transportan equipos delicados (cámaras/luces) por el río?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Utilizamos embarcaciones con sistemas de amortiguación, estuches estancos (Pelican) y protocolos de carga/descarga diseñados para proteger equipos de alta gama contra la humedad y el movimiento fluvial."
+          "text": "Gestionamos un buen manejo de tus equipos en diferentes tipos de transportes garantizando un trato óptimo para su cuidado ."
         }
       },
       {
@@ -78,7 +78,7 @@ export default function LogisticaPage() {
           Logística de Producción y <span className="text-green-700">Transporte Fluvial</span>
         </h1>
         <p className="text-2xl text-slate-500 max-w-3xl">
-          Convertimos los desafíos geográficos del Amazonas en rutas eficientes. Movilizamos personal, equipos técnicos y suministros con precisión quirúrgica.
+          Convertimos los desafíos geográficos del Amazonas en rutas eficientes. Movilizamos personal, equipos técnicos y suministros con responsabilidad.
         </p>
       </header>
 
@@ -125,12 +125,11 @@ export default function LogisticaPage() {
         <div>
           <h2 className="text-3xl font-bold mb-6 text-slate-400">Gestión de Suministros y Base Camp</h2>
           <p className="text-lg text-slate-500 mb-6">
-            Mantener un equipo de producción operativo en la selva requiere una cadena de suministros ininterrumpida. Gestionamos desde combustible para generadores hasta estaciones de hidratación con filtración avanzada.
-          </p>
+            Mantener un equipo de producción operativo en la selva requiere una cadena de suministros ininterrumpida. Gestionamos desde combustible para generadores hasta estaciones de hidratación.      </p>
           <ul className="space-y-4 font-semibold text-green-800">
             <li>• Catering especializado (dietas internacionales).</li>
             <li>• Gestión de desechos sólidos y bio-protocolos.</li>
-            <li>• Almacenamiento seguro de equipo con control de humedad.</li>
+            <li>• Almacenamiento seguro de equipos.</li>
           </ul>
         </div>
         <div className="bg-green-50 p-10 rounded-3xl border border-green-100 flex items-center shadow-lg">

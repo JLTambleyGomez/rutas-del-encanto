@@ -106,7 +106,7 @@ const faqSchema = {
               <span>Idiomas</span> <span>5 (ES, EN, DE, PT, SRB)</span>
             </p>
             <p className="flex justify-between border-b border-slate-700 pb-2">
-              <span>Cobertura</span> <span>Triple Frontera</span>
+              <span>Cobertura</span> <span>Amazonía Colombiana y Triple Frontera</span>
             </p>
           </div>
         </div>
@@ -114,7 +114,7 @@ const faqSchema = {
 
       {/* SECCIÓN VALORES / MANIFIESTO */}
       <section className="mb-20 bg-green-50 p-10 rounded-3xl border border-green-100">
-        <h2 className="text-3xl font-bold mb-10 text-center">¿Por qué Go Mad?</h2>
+        <h2 className="text-3xl font-bold mb-10 text-center">¿Por qué Gomad Productions?</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <h3 className="font-bold text-green-800 mb-2">Multilingüismo Real</h3>
@@ -126,7 +126,7 @@ const faqSchema = {
           </div>
           <div>
             <h3 className="font-bold text-green-800 mb-2">Gestión de Riesgos</h3>
-            <p className="text-sm text-slate-600">Expertos en seguridad de campo, salud tropical y protocolos de evacuación. Su equipo está en las mejores manos.</p>
+            <p className="text-sm text-slate-600">Experiencia de campo, y protocolos de evacuación. Su equipo está en las mejores manos.</p>
           </div>
         </div>
       </section>
@@ -141,7 +141,7 @@ const faqSchema = {
 
 <li>
   <Link 
-    href="/#footer" 
+    href="#footer" 
     className="font-semibold bg-green-900 text-slate-300 hover:text-white hover:bg-green-500 hover:shadow-lg rounded-lg px-4 py-2 transition-all ease-in-out duration-300 transform hover:scale-105">
     Hablemos de su Proyecto
   </Link>

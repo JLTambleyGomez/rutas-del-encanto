@@ -30,13 +30,13 @@ const OurWorkSection = () => {
 
   return (
     <section id="our-work" data-aos="fade-up" className="relative py-24 bg-[#0000009c] overflow-hidden">
-              <Image
-                          src="/amazonas.jpg"
-                          className="fixed bg-fixed inset-0 object-cover -z-10 opacity-20 select-none pointer-events-none"
-                          alt="Fondo Amazonas Go Mad"
-                          fill
-                          priority
-                      />
+      <Image
+        src="/amazonas.jpg"
+        className="fixed bg-fixed inset-0 object-cover -z-10 opacity-20 select-none pointer-events-none"
+        alt="Fondo Amazonas Go Mad"
+        fill
+        priority
+      />
 
       {/* Decoración de fondo */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -z-10" />
@@ -45,7 +45,7 @@ const OurWorkSection = () => {
       <div className="container mx-auto px-6">
         <div className="mb-16 text-center">
           <h2 className="text-4xl md:text-4xl font-black text-white mb-4 tracking-tighter">
-           NUESTROS PROYECTOS
+            NUESTROS PROYECTOS
           </h2>
           <div className="h-1.5 w-24 bg-primary mx-auto rounded-full" />
           <p className="mt-6 text-slate-400 max-w-2xl mx-auto text-lg">
@@ -55,10 +55,10 @@ const OurWorkSection = () => {
 
         <div className="grid grid-cols-1 p-20 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {worksData.map((video, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className="flex flex-col space-y-4 p-10 "
- 
+
             >
               <LazyYouTube url={video.url} title={video.name} />
               <div className="px-2">
