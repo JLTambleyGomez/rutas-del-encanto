@@ -17,17 +17,21 @@ export const metadata: Metadata = {
 };
 
 export default function FixerPage() {
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": "Professional Fixer and Production Support",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "GoMad Productions",
-      "logo": `${siteUrl}/og-circular.png`,
+ const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Professional Fixer and Production Support",
+  "description": "Servicios de fixer profesional y traducción multilingüe para producciones internacionales en la cuenca del Amazonas.",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "GoMad Productions",
     "image": `${siteUrl}/filming.jpg`,
     "telephone": "+573123196246",
     "priceRange": "$$$",
+    "logo": {
+      "@type": "ImageObject",
+      "url": `${siteUrl}/og-circular.png`
+    },
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Leticia, Amazonas",
@@ -35,13 +39,10 @@ export default function FixerPage() {
       "addressRegion": "Amazonas",
       "postalCode": "910001",
       "addressCountry": "CO"
-    },
-    },
-    
-
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Servicios de fixer profesional y traducción multilingüe para producciones internacionales en la cuenca del Amazonas."
-  };
+    }
+  },
+  "areaServed": ["Colombia", "Brazil", "Peru"]
+};
 
   const faqSchema = {
     "@context": "https://schema.org",
