@@ -32,7 +32,9 @@ export default function ENLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <section lang="en">
+      <html lang="en">
+      <body>
+    <section>
       <script 
         type="application/ld+json" 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} 
@@ -41,5 +43,6 @@ export default function ENLayout({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <Footer lang="en" />
     </section>
+    </body></html>
   );
 }

@@ -18,11 +18,10 @@ export const metadata: Metadata = {
 // app/layout.tsx
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // Dejamos "en" como fallback global del HTML
-    <html>
+   <>
       <AOSProvider>
-      <body>{children}</body>
+        {children}
       </AOSProvider>
-    </html>
+    </>
   );
 }
