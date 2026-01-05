@@ -65,20 +65,29 @@ export type HreflangRouteKey = keyof typeof hreflangRoutes;
 
 export function makeAlternates(key: HreflangRouteKey, currentLang: "es" | "en" | "de") {
   const routes = hreflangRoutes[key];
+  
   const languages: Record<string, string> = {
     es: `${siteUrl}${routes.es}`,
     en: `${siteUrl}${routes.en}`,
     de: `${siteUrl}${routes.de}`,
-    "x-default": `${siteUrl}${routes.en}`, 
   };
 
-  // SI es la página de inicio, añade la raíz como referencia válida
   if (key === "inicio") {
+    // ESTO ES LO QUE BUSCA EL TESTER:
+    // Al añadir la raíz pura, el bot que entra en "/" encontrará su self-reference
     languages["x-default"] = `${siteUrl}`;
+    // Si estás en la home, el canonical debería ser la raíz limpia para evitar contenido duplicado
+    return {
+      canonical: siteUrl, 
+      languages,
+    };
   }
 
   return {
     canonical: `${siteUrl}${routes[currentLang]}`,
-    languages: languages,
+    languages: {
+      ...languages,
+      "x-default": `${siteUrl}${routes.en}`,
+    },
   };
 }
