@@ -33,6 +33,11 @@ export default function HomeEN() {
     "alternateName": "Go Mad Amazonas",
     "description": "Comprehensive production, logistics, and fixer services for film and TV in the Amazon basin (Colombia, Brazil, Peru).",
     "url": `${siteUrl}/en`,
+    "logo": `${siteUrl}/og-circular.png`,      
+    "image": `${siteUrl}/filming.jpg`, 
+    "telephone": "+573123196246",       
+    "priceRange": "$$$",
+
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Leticia",
