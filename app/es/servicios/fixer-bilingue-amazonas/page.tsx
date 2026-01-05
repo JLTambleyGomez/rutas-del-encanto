@@ -23,9 +23,8 @@ export default function FixerPage() {
     "serviceType": "Professional Fixer and Production Support",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "GoMad Productions"
-    },
-    "logo": `${siteUrl}/og-circular.png`,
+      "name": "GoMad Productions",
+      "logo": `${siteUrl}/og-circular.png`,
     "image": `${siteUrl}/filming.jpg`,
     "telephone": "+573123196246",
     "priceRange": "$$$",
@@ -37,6 +36,8 @@ export default function FixerPage() {
       "postalCode": "910001",
       "addressCountry": "CO"
     },
+    },
+    
 
     "areaServed": ["Colombia", "Brazil", "Peru"],
     "description": "Servicios de fixer profesional y traducción multilingüe para producciones internacionales en la cuenca del Amazonas."
