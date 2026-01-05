@@ -70,24 +70,12 @@ export function makeAlternates(key: HreflangRouteKey, currentLang: "es" | "en" |
     es: `${siteUrl}${routes.es}`,
     en: `${siteUrl}${routes.en}`,
     de: `${siteUrl}${routes.de}`,
+    "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
   };
 
-  if (key === "inicio") {
-    // ESTO ES LO QUE BUSCA EL TESTER:
-    // Al añadir la raíz pura, el bot que entra en "/" encontrará su self-reference
-    languages["x-default"] = `${siteUrl}`;
-    // Si estás en la home, el canonical debería ser la raíz limpia para evitar contenido duplicado
-    return {
-      canonical: siteUrl, 
-      languages,
-    };
-  }
-
   return {
-    canonical: `${siteUrl}${routes[currentLang]}`,
-    languages: {
-      ...languages,
-      "x-default": `${siteUrl}${routes.en}`,
-    },
+    // El canonical siempre debe ser la URL exacta donde está el usuario
+    canonical: `${siteUrl}${routes[currentLang]}`, 
+    languages,
   };
 }

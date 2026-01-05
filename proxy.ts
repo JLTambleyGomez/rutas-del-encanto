@@ -17,7 +17,8 @@ export async function proxy(request: NextRequest) {
       lang = "de";
     }
 
-return NextResponse.rewrite(new URL(`/${lang}`, request.url));  }
+    return NextResponse.redirect(new URL(`/${lang}`, request.url));}
+// return NextResponse.rewrite(new URL(`/${lang}`, request.url));  }
 
   return NextResponse.next();
 }
