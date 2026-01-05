@@ -26,82 +26,88 @@ export const metadata: Metadata = {
 };
 
 export default function HomeEN() {
-    const mainSchema = {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "@id": `${siteUrl}/#organization`,
-        "name": "GoMad Productions",
-        "mainEntityOfPage": { "@type": "WebPage", "@id": `${siteUrl}/en` },
-        "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Amazon Comprehensive Production Services",
-            "itemListElement": [
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Filming Permits & Legal Management",
-                        "url": `${siteUrl}${hreflangRoutes["permisos-legalidad"].en}`,
-                        "description": "Processing environmental licenses, drone permits, and indigenous prior consultation."
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Cultural Consulting & Local Casting",
-                        "url": `${siteUrl}${hreflangRoutes["casting-cultura"].en}`,
-                        "description": "Ethnographic casting and protocols with Ticuna, Yagua, and Cocama communities."
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Multilingual Fixer & Bilingual Crew",
-                        "url": `${siteUrl}${hreflangRoutes["fixer-bilingue"].en}`,
-                        "description": "On-field support in English, German, Serbian, Portuguese, and Spanish."
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Locations & Technical Scouting",
-                        "url": `${siteUrl}${hreflangRoutes["locaciones-scouting"].en}`,
-                        "description": "Access to private rainforest reserves and technical scouting with GPS/Starlink."
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Production Logistics & River Transport",
-                        "url": `${siteUrl}${hreflangRoutes["logistica-transporte"].en}`,
-                        "description": "Heavy equipment and personnel transport across the triple border."
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Audiovisual Pre-production Support",
-                        "url": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].en}`,
-                        "description": "Script breakdown, budgeting, and jungle risk management."
-                    }
-                },
-                {
-                    "@type": "Offer",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "Accommodation & Base Camp",
-                        "url": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].en}`,
-                        "description": "Management of film crew housing in Leticia and deep jungle. Base camps with power, Starlink, and catering."
-                    }
+   const mainSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${siteUrl}/#organization`,
+    "mainEntityOfPage": { "@type": "WebPage", "@id": `${siteUrl}/en` },
+    "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Amazon Comprehensive Production Services",
+        "itemListElement": [
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Filming Permits & Legal Management",
+                    "serviceType": "Legal Production Support",
+                    "url": `${siteUrl}${hreflangRoutes["permisos-legalidad"].en}`,
+                    "description": "Processing environmental licenses, drone permits, and indigenous prior consultation."
                 }
-            ]
-        }
-    };
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Cultural Consulting & Local Casting",
+                    "serviceType": "Cultural Consulting and Casting",
+                    "url": `${siteUrl}${hreflangRoutes["casting-cultura"].en}`,
+                    "description": "Ethnographic casting and protocols with Ticuna, Yagua, and Cocama communities."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Multilingual Fixer & Bilingual Crew",
+                    "serviceType": "Production Fixer Services",
+                    "url": `${siteUrl}${hreflangRoutes["fixer-bilingue"].en}`,
+                    "description": "On-field support in English, German, Serbian, Portuguese, and Spanish."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Locations & Technical Scouting",
+                    "serviceType": "Location Scouting",
+                    "url": `${siteUrl}${hreflangRoutes["locaciones-scouting"].en}`,
+                    "description": "Access to private rainforest reserves and technical scouting with GPS/Starlink."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Production Logistics & River Transport",
+                    "serviceType": "Production Logistics",
+                    "url": `${siteUrl}${hreflangRoutes["logistica-transporte"].en}`,
+                    "description": "Heavy equipment and personnel transport across the triple border."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Audiovisual Pre-production Support",
+                    "serviceType": "Audio-Visual Pre-production",
+                    "url": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].en}`,
+                    "description": "Script breakdown, budgeting, and jungle risk management."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Accommodation & Base Camp",
+                    "serviceType": "Production Base Camp and Housing",
+                    "url": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].en}`,
+                    "description": "Management of film crew housing in Leticia and deep jungle. Base camps with power, Starlink, and catering."
+                }
+            }
+        ]
+    }
+};
 
     return (
         <main className="text-slate-900">

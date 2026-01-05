@@ -26,83 +26,88 @@ export const metadata: Metadata = {
 };
 
 export default function HomeDE() {
-  const mainSchema = {
-  "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "@id": `${siteUrl}/#organization`,
-        "name": "GoMad Productions",
-        "mainEntityOfPage": { "@type": "WebPage", "@id": `${siteUrl}/de` },
+const mainSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${siteUrl}/#organization`,
+    "mainEntityOfPage": { "@type": "WebPage", "@id": `${siteUrl}/de` },
     "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Umfassende Produktionsdienstleistungen Amazonas",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Drehgenehmigungen & Rechtliche Verwaltung",
-            "url": `${siteUrl}${hreflangRoutes["permisos-legalidad"].de}`,
-            "description": "Bearbeitung von Umweltlizenzen, Drohnengenehmigungen und Protokollen für indigene Konsultationen."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Kulturberatung & Lokales Casting",
-            "url": `${siteUrl}${hreflangRoutes["casting-cultura"].de}`,
-            "description": "Ethnographisches Casting und Protokolle mit den Gemeinschaften der Ticuna, Yagua und Cocama."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Zweisprachiger Fixer & Crew-Support",
-            "url": `${siteUrl}${hreflangRoutes["fixer-bilingue"].de}`,
-            "description": "Unterstützung vor Ort auf Englisch, Deutsch, Serbisch, Portugiesisch und Spanisch."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Locations & Technische Motivsuche",
-            "url": `${siteUrl}${hreflangRoutes["locaciones-scouting"].de}`,
-            "description": "Zugang zu privaten Urwaldreservaten und technisches Scouting mit GPS/Starlink."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Produktionslogistik & Flusstransport",
-            "url": `${siteUrl}${hreflangRoutes["logistica-transporte"].de}`,
-            "description": "Transport von schwerem Equipment und Personal über das Dreiländereck hinweg."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Technische Vorproduktion",
-            "url": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].de}`,
-            "description": "Drehbuch-Breakdown, Budgetierung und Risikomanagement im Dschungel."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Unterkunft & Basislager",
-            "url": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].de}`,
-            "description": "Verwaltung von Unterkünften für Filmcrews in Leticia und im tiefen Dschungel. Basislager mit Strom, Starlink und Catering."
-          }
-        }
-      ]
+        "@type": "OfferCatalog",
+        "name": "Umfassende Produktionsdienstleistungen Amazonas",
+        "itemListElement": [
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Drehgenehmigungen & Rechtliche Verwaltung",
+                    "serviceType": "Legal Production Support",
+                    "url": `${siteUrl}${hreflangRoutes["permisos-legalidad"].de}`,
+                    "description": "Bearbeitung von Umweltlizenzen, Drohnengenehmigungen und Protokollen für indigene Konsultationen."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Kulturberatung & Lokales Casting",
+                    "serviceType": "Cultural Consulting and Casting",
+                    "url": `${siteUrl}${hreflangRoutes["casting-cultura"].de}`,
+                    "description": "Ethnographisches Casting und Protokolle mit den Gemeinschaften der Ticuna, Yagua und Cocama."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Zweisprachiger Fixer & Crew-Support",
+                    "serviceType": "Production Fixer Services",
+                    "url": `${siteUrl}${hreflangRoutes["fixer-bilingue"].de}`,
+                    "description": "Unterstützung vor Ort auf Englisch, Deutsch, Serbisch, Portugiesisch und Spanisch."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Locations & Technische Motivsuche",
+                    "serviceType": "Location Scouting",
+                    "url": `${siteUrl}${hreflangRoutes["locaciones-scouting"].de}`,
+                    "description": "Zugang zu privaten Urwaldreservaten und technisches Scouting mit GPS/Starlink."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Produktionslogistik & Flusstransport",
+                    "serviceType": "Production Logistics",
+                    "url": `${siteUrl}${hreflangRoutes["logistica-transporte"].de}`,
+                    "description": "Transport von schwerem Equipment und Personal über das Dreiländereck hinweg."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Technische Vorproduktion",
+                    "serviceType": "Audio-Visual Pre-production",
+                    "url": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].de}`,
+                    "description": "Drehbuch-Breakdown, Budgetierung und Risikomanagement im Dschungel."
+                }
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {
+                    "@type": "Service",
+                    "name": "Unterkunft & Basislager",
+                    "serviceType": "Production Base Camp and Housing",
+                    "url": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].de}`,
+                    "description": "Verwaltung von Unterkünften für Filmcrews in Leticia und im tiefen Dschungel. Basislager mit Strom, Starlink und Catering."
+                }
+            }
+        ]
     }
-  };
-
+};
   return (
     <main className="text-slate-900">
 
