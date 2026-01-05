@@ -19,13 +19,16 @@ export default function PreproduccionPage() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "name": "Planificación y Gestión de Producción",
     "serviceType": "Audiovisual Pre-production and Planning",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Consultoría y gestión técnica previa al rodaje, enfocada en la viabilidad económica y operativa en entornos selváticos."
+    "description": "Consultoría y gestión técnica previa al rodaje, enfocada en la viabilidad económica y operativa en entornos selváticos.",
+      "provider": {
+         "@id": `${siteUrl}/#organization` 
+       },
+       "mainEntityOfPage": {
+         "@type": "WebPage",
+         "@id": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].es}`
+       }
   };
 
   const faqSchema = {

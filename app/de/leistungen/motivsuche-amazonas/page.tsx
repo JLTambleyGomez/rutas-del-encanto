@@ -19,13 +19,16 @@ export default function ScoutingPageDE() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Location Scouting and Management",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Suche und Verwaltung exklusiver Drehorte für Film-, Fernseh- und Fotoproduktionen in der Amazonasregion."
-  };
+    "name":"Location Scouting and Management",
+    "description": "Suche und Verwaltung exklusiver Drehorte für Film-, Fernseh- und Fotoproduktionen in der Amazonasregion.",
+      "provider": {
+       "@id": `${siteUrl}/#organization` 
+     },
+     "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": `${siteUrl}${hreflangRoutes["locaciones-scouting"].de}`
+     }
+    };
 
   const faqSchema = {
     "@context": "https://schema.org",

@@ -20,13 +20,17 @@ export default function PreproductionPageDE() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Audiovisual Pre-production and Planning",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Beratung und technisches Management vor dem Dreh, konzentriert auf wirtschaftliche und operative Machbarkeit in Dschungelumgebungen."
-  };
+    "name":"Audiovisual Pre-production and Planning",
+    "description": "Beratung und technisches Management vor dem Dreh, konzentriert auf wirtschaftliche und operative Machbarkeit in Dschungelumgebungen.",  
+     "provider": {
+             "@id": `${siteUrl}/#organization` 
+           },
+           "mainEntityOfPage": {
+             "@type": "WebPage",
+             "@id": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].de}`
+           }
+    
+    };
 
   const faqSchema = {
     "@context": "https://schema.org",

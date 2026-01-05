@@ -19,12 +19,15 @@ export default function PermisosPageEN() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Legal Production Support & Filming Permits",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions",
-      "address": { "@type": "PostalAddress", "addressLocality": "Leticia", "addressCountry": "CO" }
-    },
-    "areaServed": ["CO", "BR", "PE"],
+    "name":"Filming Permits & Legal Management",
+    "description": "Legal management for filming at the triple frontier. Experts in national parks permits, indigenous prior consultation, and customs for film equipment in Leticia.",
+      "provider": {
+       "@id": `${siteUrl}/#organization` 
+     },
+     "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": `${siteUrl}${hreflangRoutes["permisos-legalidad"].en}`
+     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Amazon Permits Catalog",

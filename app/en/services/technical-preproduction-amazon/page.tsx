@@ -20,12 +20,15 @@ export default function PreproductionPageEN() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Audiovisual Pre-production and Planning",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Consultancy and technical management prior to filming, focused on economic and operational feasibility in jungle environments."
+    "name":"Audiovisual Pre-production and Planning",
+    "description": "Consultancy and technical management prior to filming, focused on economic and operational feasibility in jungle environments.",  "provider": {
+             "@id": `${siteUrl}/#organization` 
+           },
+           "mainEntityOfPage": {
+             "@type": "WebPage",
+             "@id": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].en}`
+           }
+
   };
 
   const faqSchema = {

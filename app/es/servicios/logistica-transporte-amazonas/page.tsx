@@ -11,20 +11,23 @@ export const metadata: Metadata = {
     "Movilidad transfronteriza Amazonas", "Lanchas para producción", "Cadena de frío Amazonas",
     "Logística B2B Leticia", "Catering y suministros rodaje"
   ],
-   alternates: makeAlternates("logistica-transporte","es")
+  alternates: makeAlternates("logistica-transporte", "es")
 };
 
 export default function LogisticaPage() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "name": "Logística transporte amazonas",
     "serviceType": "Production Logistics and Transport",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
+    "description": "Servicios integrales de transporte fluvial, terrestre y gestión de suministros para equipos de producción en el Amazonas.",
+     "provider": {
+      "@id": `${siteUrl}/#organization`
     },
-    "areaServed": ["CO", "BR", "PE"],
-    "description": "Servicios integrales de transporte fluvial, terrestre y gestión de suministros para equipos de producción en el Amazonas."
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `${siteUrl}${hreflangRoutes["logistica-transporte"].es}`
+    }
   };
 
   const faqSchema = {
@@ -50,29 +53,29 @@ export default function LogisticaPage() {
     ]
   };
 
-  
-    const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
-        { "@type": "ListItem", position: 2, name: "Logística de Producción y transporte Fluvial", item: `${siteUrl}${hreflangRoutes["logistica-transporte"].es}` }
-      ]
-    };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}` },
+      { "@type": "ListItem", position: 2, name: "Logística de Producción y transporte Fluvial", item: `${siteUrl}${hreflangRoutes["logistica-transporte"].es}` }
+    ]
+  };
 
 
   return (
     <article className="max-w-5xl mx-auto px-6 py-16 text-slate-800 leading-relaxed">
       <div className="fixed inset-0 -z-10 h-screen w-full overflow-hidden">
-  <Image
-    src="/filming.jpg"
-    alt="Fondo Amazonas Go Mad"
-    fill
-    priority // Recomendado para la imagen principal de fondo
-    className="object-cover opacity-20 select-none pointer-events-none"
-    quality={85}
-  />
-</div>
+        <Image
+          src="/filming.jpg"
+          alt="Fondo Amazonas Go Mad"
+          fill
+          priority // Recomendado para la imagen principal de fondo
+          className="object-cover opacity-20 select-none pointer-events-none"
+          quality={85}
+        />
+      </div>
       <header className="mb-16 border-b pb-10">
         <span className="text-green-600 font-bold uppercase tracking-widest text-sm">Músculo Operativo en Selva</span>
         <h1 className="text-5xl md:text-7xl font-black text-slate-400 mt-4 mb-8">
@@ -143,7 +146,7 @@ export default function LogisticaPage() {
         </div>
       </section>
 
-            {/* FAQ */}
+      {/* FAQ */}
       <section className="border-t pt-12">
         <h2 className="text-3xl text-slate-400 font-bold mb-8 text-center">Preguntas Frecuentes</h2>
         <div className="space-y-6 max-w-3xl mx-auto">

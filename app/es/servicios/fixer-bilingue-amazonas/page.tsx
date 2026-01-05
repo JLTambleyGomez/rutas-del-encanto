@@ -17,31 +17,19 @@ export const metadata: Metadata = {
 };
 
 export default function FixerPage() {
- const serviceSchema = {
+const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Professional Fixer and Production Support",
+  "serviceType": "Production Fixer Services", 
   "description": "Servicios de fixer profesional y traducción multilingüe para producciones internacionales en la cuenca del Amazonas.",
   "provider": {
-    "@type": "LocalBusiness",
-    "name": "GoMad Productions",
-    "image": `${siteUrl}/filming.jpg`,
-    "telephone": "+573123196246",
-    "priceRange": "$$$",
-    "logo": {
-      "@type": "ImageObject",
-      "url": `${siteUrl}/og-circular.png`
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Leticia, Amazonas",
-      "addressLocality": "Leticia",
-      "addressRegion": "Amazonas",
-      "postalCode": "910001",
-      "addressCountry": "CO"
-    }
+    "@id": `${siteUrl}/#organization` 
   },
-  "areaServed": ["Colombia", "Brazil", "Peru"]
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${siteUrl}${hreflangRoutes["fixer-bilingue"].es}`
+  }
 };
 
   const faqSchema = {

@@ -20,13 +20,15 @@ export default function PermisosPage() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "name": "Permisos de Rodaje en el Amazonas",
     "serviceType": "Legal Production Support & Filming Permits",
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions",
-      "address": { "@type": "PostalAddress", "addressLocality": "Leticia", "addressCountry": "CO" }
-    },
-    "areaServed": ["CO", "BR", "PE"],
+       "@id": `${siteUrl}/#organization` 
+     },
+     "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": `${siteUrl}${hreflangRoutes["permisos-legalidad"].es}`
+     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Catálogo de Permisos Amazonas",

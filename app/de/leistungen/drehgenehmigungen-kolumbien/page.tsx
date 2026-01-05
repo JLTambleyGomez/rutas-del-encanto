@@ -19,12 +19,15 @@ export default function PermisosPageDE() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Legal Production Support & Filming Permits",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions",
-      "address": { "@type": "PostalAddress", "addressLocality": "Leticia", "addressCountry": "CO" }
-    },
-    "areaServed": ["CO", "BR", "PE"],
+    "name":"Filming Permits & Legal Management",
+    "description": "Rechtliches Management für Dreharbeiten im Dreiländereck. Experten für Genehmigungen in Nationalparks und Zollabwicklung für Filmausrüstung in Leticia.",
+      "provider": {
+       "@id": `${siteUrl}/#organization` 
+     },
+     "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": `${siteUrl}${hreflangRoutes["permisos-legalidad"].de}`
+     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Amazonas Genehmigungs-Katalog",

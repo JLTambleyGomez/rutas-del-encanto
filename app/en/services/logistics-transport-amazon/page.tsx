@@ -19,13 +19,15 @@ export default function LogisticsPageEN() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Production Logistics and Transport",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
+    "name":"Production Logistics and Transport",
+    "description": "Comprehensive fluvial and land transport services and supply management for production crews in the Amazon.",
+  "provider": {
+      "@id": `${siteUrl}/#organization`
     },
-    "areaServed": ["CO", "BR", "PE"],
-    "description": "Comprehensive fluvial and land transport services and supply management for production crews in the Amazon."
-  };
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `${siteUrl}${hreflangRoutes["logistica-transporte"].en}`
+    } };
 
   const faqSchema = {
     "@context": "https://schema.org",

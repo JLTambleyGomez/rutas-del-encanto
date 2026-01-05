@@ -19,12 +19,15 @@ export default function AccommodationPageEN() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Production Housing and Base Camp Management",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Lodging solutions and base camp management for audiovisual production teams in remote environments."
+    "name": "Base Camp Management" ,
+    "description": "Lodging solutions and base camp management for audiovisual production teams in remote environments.",
+   "provider": {
+    "@id": `${siteUrl}/#organization` 
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].en}`
+  }
   };
 
   const faqSchema = {

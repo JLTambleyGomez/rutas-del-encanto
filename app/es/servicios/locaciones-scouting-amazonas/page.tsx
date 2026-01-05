@@ -19,14 +19,17 @@ export default function ScoutingPage() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "name": "Scouting Locations",
     "serviceType": "Location Scouting and Management",
+    "description": "Búsqueda y gestión de locaciones exclusivas para producciones de cine, televisión y fotografía en la región amazónica.",
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Búsqueda y gestión de locaciones exclusivas para producciones de cine, televisión y fotografía en la región amazónica."
-  };
+       "@id": `${siteUrl}/#organization` 
+     },
+     "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": `${siteUrl}${hreflangRoutes["locaciones-scouting"].es}`
+     }
+      };
 
   const faqSchema = {
     "@context": "https://schema.org",

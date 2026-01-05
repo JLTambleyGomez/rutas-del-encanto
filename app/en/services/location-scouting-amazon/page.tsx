@@ -19,13 +19,16 @@ export default function ScoutingPageEN() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Location Scouting and Management",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Excusive location scouting and management for film, television, and photography productions in the Amazon region."
-  };
+    "name":"Location Scouting and Management",
+    "description": "Excusive location scouting and management for film, television, and photography productions in the Amazon region.",
+      "provider": {
+       "@id": `${siteUrl}/#organization` 
+     },
+     "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": `${siteUrl}${hreflangRoutes["locaciones-scouting"].en}`
+     }
+     };
 
   const faqSchema = {
     "@context": "https://schema.org",

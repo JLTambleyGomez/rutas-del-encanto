@@ -19,13 +19,15 @@ export default function FixerPageDE() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Professional Fixer and Production Support",
+    "name":"Professional Fixer and Production Support",
+    "description": "Professionelle Fixer-Dienste und mehrsprachige Übersetzung für internationale Produktionen im Amazonasbecken.",
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
+      "@id": `${siteUrl}/#organization` 
     },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Professionelle Fixer-Dienste und mehrsprachige Übersetzung für internationale Produktionen im Amazonasbecken."
-  };
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `${siteUrl}${hreflangRoutes["fixer-bilingue"].de}`
+    } };
 
   const faqSchema = {
     "@context": "https://schema.org",

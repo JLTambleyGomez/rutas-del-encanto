@@ -11,22 +11,19 @@ export const metadata: Metadata = {
 };
 
 export default function SobreNosotrosPage() {
-  const aboutSchema = {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "mainEntity": {
-      "@type": "Organization",
-      "name": "Go Mad Productions",
-      "description": "Especialistas en soporte técnico y logístico para producciones audiovisuales en la cuenca del Amazonas.",
-      "knowsAbout": [
-        "Amazon Rainforest Logistics",
-        "Multilingual Fixer Services",
-        "Cross-border Production Management",
-        "Indigenous Community Relations"
-      ],
-      "areaServed": ["Colombia", "Brazil", "Peru"]
-    }
-  };
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${siteUrl}${hreflangRoutes["sobre-nosotros"].es}/#webpage`,
+  "mainEntity": {
+    "@id": `${siteUrl}/#organization` // <--- REFERENCIA AL LAYOUT
+  },
+  "description": "Conozca a Go Mad Productions, expertos en producción audiovisual y logística en la triple frontera del Amazonas.",
+  "breadcrumb": {
+    "@id": `${siteUrl}${hreflangRoutes["sobre-nosotros"].es}/#breadcrumb`
+  }
+};
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -60,6 +57,7 @@ const faqSchema = {
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${siteUrl}${hreflangRoutes["sobre-nosotros"].es}/#breadcrumb`, 
     "itemListElement": [
       { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
       { "@type": "ListItem", position: 2, name: "Sobre Nosotros", item: `${siteUrl}${hreflangRoutes["sobre-nosotros"].es}`}
@@ -74,7 +72,7 @@ const faqSchema = {
        alt="Fondo Amazonas Go Mad"
        fill
        priority // Recomendado para la imagen principal de fondo
-       className="object-contain opacity-20 select-none pointer-events-none"
+       className="object-cover opacity-20 select-none pointer-events-none"
        quality={85}
      />
    </div>

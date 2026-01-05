@@ -15,7 +15,7 @@ export const hreflangRoutes = {
     en: "/en/about",
     de: "/de/uber-uns",
   },
-
+ 
   // 🛠️ SERVICIOS
   "fixer-bilingue": {
     es: "/es/servicios/fixer-bilingue-amazonas",

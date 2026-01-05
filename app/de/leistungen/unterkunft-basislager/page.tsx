@@ -18,13 +18,16 @@ export default function UnterkunftPageDE() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "name": "Base Camp Management",
     "serviceType": "Production Housing and Base Camp Management",
+    "description": "Unterkunftslösungen und Management von Basislagern für audiovisuelle Produktionsteams in entlegenen Regionen.",
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Unterkunftslösungen und Management von Basislagern für audiovisuelle Produktionsteams in entlegenen Regionen."
+    "@id": `${siteUrl}/#organization` 
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].de}`
+  }
   };
 
   const faqSchema = {

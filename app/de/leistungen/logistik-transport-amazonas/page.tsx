@@ -19,13 +19,16 @@ export default function LogisticaPageDE() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Production Logistics and Transport",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["CO", "BR", "PE"],
-    "description": "Umfassende Transportdienstleistungen zu Wasser und zu Land sowie Versorgungsmanagement für Produktionsteams im Amazonasgebiet."
-  };
+    "name":"Production Logistics and Transport",
+    "description": "Umfassende Transportdienstleistungen zu Wasser und zu Land sowie Versorgungsmanagement für Produktionsteams im Amazonasgebiet.",
+  "provider": {
+        "@id": `${siteUrl}/#organization`
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `${siteUrl}${hreflangRoutes["logistica-transporte"].de}`
+      }
+    };
 
   const faqSchema = {
     "@context": "https://schema.org",

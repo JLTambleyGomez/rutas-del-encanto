@@ -19,13 +19,16 @@ export default function FixerPageEN() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Professional Fixer and Production Support",
+    "name":"Professional Fixer and Production Support",
+    "description": "Professional fixer services and multilingual translation for international productions in the Amazon basin.",
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Professional fixer services and multilingual translation for international productions in the Amazon basin."
-  };
+    "@id": `${siteUrl}/#organization` 
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${siteUrl}${hreflangRoutes["fixer-bilingue"].en}`
+  }
+ };
 
   const faqSchema = {
     "@context": "https://schema.org",

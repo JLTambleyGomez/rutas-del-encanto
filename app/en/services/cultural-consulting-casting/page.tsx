@@ -25,13 +25,16 @@ export default function CastingPageEN() {
     "@context": "https://schema.org",
     "@type": "Service",
     "serviceType": "Ethnographic Casting and Cultural Consulting",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions",
-      "address": { "@type": "PostalAddress", "addressLocality": "Leticia", "addressCountry": "CO" }
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Local talent casting and cultural protocol consulting with indigenous peoples of the Amazon basin."
+    "name":"Casting and Cultural Consulting",
+    "description": "Local talent casting and cultural protocol consulting with indigenous peoples of the Amazon basin.",
+         "provider": {
+         "@id": `${siteUrl}/#organization` 
+       },
+       "mainEntityOfPage": {
+         "@type": "WebPage",
+         "@id": `${siteUrl}${hreflangRoutes["casting-cultura"].en}`
+       }
+
   };
 
   const faqSchema = {

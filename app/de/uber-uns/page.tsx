@@ -15,18 +15,14 @@ export default function UberUnsPageDE() {
   const aboutSchema = {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "mainEntity": {
-      "@type": "Organization",
-      "name": "Go Mad Productions",
-      "description": "Spezialisten für technische und logistische Unterstützung von audiovisuellen Produktionen im Amazonasbecken.",
-      "knowsAbout": [
-        "Amazonas-Regenwald Logistik",
-        "Mehrsprachige Fixer-Dienste",
-        "Grenzüberschreitendes Produktionsmanagement",
-        "Beziehungen zu indigenen Gemeinschaften"
-      ],
-      "areaServed": ["Kolumbien", "Brasilien", "Peru"]
-    }
+     "description": "Spezialisten für technische und logistische Unterstützung von audiovisuellen Produktionen im Amazonasbecken.",
+ "mainEntity": {
+    "@id": `${siteUrl}/#organization` // <--- REFERENCIA AL LAYOUT
+  },
+    "breadcrumb": {
+    "@id": `${siteUrl}${hreflangRoutes["sobre-nosotros"].de}/#breadcrumb`
+  }
+    
   };
 
   const faqSchema = {
@@ -63,6 +59,8 @@ export default function UberUnsPageDE() {
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+        "@id": `${siteUrl}${hreflangRoutes["sobre-nosotros"].de}/#breadcrumb`, 
+
      "itemListElement": [
           { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].de}`},
           { "@type": "ListItem", position: 2, name: "Über uns", item: `${siteUrl}${hreflangRoutes["sobre-nosotros"].de}`}

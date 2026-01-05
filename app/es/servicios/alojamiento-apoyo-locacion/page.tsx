@@ -17,13 +17,16 @@ export default function AlojamientoPage() {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "name": "Alojamiento y Base Camp en el Amazonas",
     "serviceType": "Production Housing and Base Camp Management",
+    "description": "Soluciones de hospedaje y gestión de campamentos base para equipos de producción audiovisual en entornos remotos.",
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
-    },
-    "areaServed": ["Colombia", "Brazil", "Peru"],
-    "description": "Soluciones de hospedaje y gestión de campamentos base para equipos de producción audiovisual en entornos remotos."
+    "@id": `${siteUrl}/#organization` 
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].es}`
+  }
   };
 const faqSchema = {
     "@context": "https://schema.org",
