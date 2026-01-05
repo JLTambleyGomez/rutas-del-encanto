@@ -21,19 +21,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const config = pageConfig[key];
     const routes = hreflangRoutes[key];
 
-return {
-  url: key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`, 
-  lastModified: now,
-  priority: config?.priority ?? 0.5,
-  changeFrequency: config?.changeFrequency ?? "monthly",
-  alternates: {
-    languages: {
-      es: `${siteUrl}${routes.es}`,
-      en: `${siteUrl}${routes.en}`,
-      de: `${siteUrl}${routes.de}`,
-      "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
-    },
-  },
-};
+    return {
+      // La URL principal en el sitemap debe ser la de EN (o ES), pero NO la raíz
+      url: `${siteUrl}${routes.en}`, 
+      lastModified: now,
+      priority: config?.priority ?? 0.5,
+      changeFrequency: config?.changeFrequency ?? "monthly",
+      alternates: {
+        languages: {
+          es: `${siteUrl}${routes.es}`,
+          en: `${siteUrl}${routes.en}`,
+          de: `${siteUrl}${routes.de}`,
+          "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
+        },
+      },
+    };
   });
 }

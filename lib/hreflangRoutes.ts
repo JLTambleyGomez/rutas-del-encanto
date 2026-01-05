@@ -63,6 +63,7 @@ export const hreflangRoutes = {
 
 export type HreflangRouteKey = keyof typeof hreflangRoutes;
 
+
 export function makeAlternates(key: HreflangRouteKey, currentLang: "es" | "en" | "de") {
   const routes = hreflangRoutes[key];
   
@@ -70,12 +71,15 @@ export function makeAlternates(key: HreflangRouteKey, currentLang: "es" | "en" |
     es: `${siteUrl}${routes.es}`,
     en: `${siteUrl}${routes.en}`,
     de: `${siteUrl}${routes.de}`,
-    "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
+    "x-default": `${siteUrl}${routes.en}`,
   };
 
+  if (key === "inicio") {
+    languages["x-default"] = siteUrl; 
+  }
+
   return {
-    // Si es inicio, el canonical es la raíz pura. Si es servicio, la URL del idioma.
-    canonical: key === "inicio" ? siteUrl : `${siteUrl}${routes[currentLang]}`, 
+    canonical: `${siteUrl}${routes[currentLang]}`, 
     languages,
   };
 }
