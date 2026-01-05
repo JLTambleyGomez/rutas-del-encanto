@@ -65,13 +65,20 @@ export type HreflangRouteKey = keyof typeof hreflangRoutes;
 
 export function makeAlternates(key: HreflangRouteKey, currentLang: "es" | "en" | "de") {
   const routes = hreflangRoutes[key];
+  const languages: Record<string, string> = {
+    es: `${siteUrl}${routes.es}`,
+    en: `${siteUrl}${routes.en}`,
+    de: `${siteUrl}${routes.de}`,
+    "x-default": `${siteUrl}${routes.en}`, 
+  };
+
+  // SI es la página de inicio, añade la raíz como referencia válida
+  if (key === "inicio") {
+    languages["x-default"] = `${siteUrl}`;
+  }
+
   return {
     canonical: `${siteUrl}${routes[currentLang]}`,
-    languages: {
-      es: `${siteUrl}${routes.es}`,
-      en: `${siteUrl}${routes.en}`,
-      de: `${siteUrl}${routes.de}`,
-      "x-default": `${siteUrl}${routes.en}`,    
-    },
+    languages: languages,
   };
 }

@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'Audiovisual Production in the Amazon',
   description: 'Experts in cinematic video and creative content production in the Amazon rainforest.',
   alternates: makeAlternates("inicio", "en"),

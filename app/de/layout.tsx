@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 
 export const metadata: Metadata = {
+    metadataBase: new URL(siteUrl),
   title: 'Audiovisuelle Produktion im Amazonas',
   description: 'Experten für Kinovideo und kreative Content-Erstellung im Amazonas-Regenwald.',
   alternates: makeAlternates("inicio", "de"),
