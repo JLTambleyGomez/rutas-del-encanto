@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { siteUrl } from '@/lib/seo';
-import { makeAlternates } from '@/lib/hreflangRoutes';
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
 import { Metadata } from "next";
 import Marquee from '../components/Marquee';
 import OurWorkSection from '../components/OurWorkSection';
@@ -51,7 +51,8 @@ export default function HomeES() {
                     "itemOffered": {
                         "@type": "Service",
                         "name": "Permisos de Rodaje y Gestión Legal",
-                        "url": `${siteUrl}/es/servicios/permisos-rodaje-colombia`,
+                         "url": `${siteUrl}${hreflangRoutes["permisos-legalidad"].es}`,
+                        
                         "description": "Tramitación de licencias ambientales, drones y consulta previa indígena."
                     }
                 },
@@ -60,7 +61,7 @@ export default function HomeES() {
                     "itemOffered": {
                         "@type": "Service",
                         "name": "Asesoría Cultural y Casting Local",
-                        "url": `${siteUrl}/es/servicios/asesoria-cultural-casting`,
+                        "url": `${siteUrl}${hreflangRoutes["casting-cultura"].es}`,
                         "description": "Casting etnográfico y protocolos con comunidades Ticuna, Yagua y Cocama."
                     }
                 },
@@ -69,7 +70,8 @@ export default function HomeES() {
                     "itemOffered": {
                         "@type": "Service",
                         "name": "Fixer Multilingüe y Equipo Bilingüe",
-                        "url": `${siteUrl}/es/servicios/fixer-bilingue-amazonas`,
+                         "url": `${siteUrl}${hreflangRoutes["fixer-bilingue"].es}`,
+
                         "description": "Soporte de campo en Inglés, Alemán, Serbio, Portugués y Español."
                     }
                 },
@@ -78,7 +80,8 @@ export default function HomeES() {
                     "itemOffered": {
                         "@type": "Service",
                         "name": "Locaciones y Scouting Técnico",
-                        "url": `${siteUrl}/es/servicios/locaciones-scouting-amazonas`,
+                        "url": `${siteUrl}${hreflangRoutes["locaciones-scouting"].es}`,
+
                         "description": "Acceso a reservas privadas de selva virgen y scouting con GPS/Starlink."
                     }
                 },
@@ -87,7 +90,7 @@ export default function HomeES() {
                     "itemOffered": {
                         "@type": "Service",
                         "name": "Logística de Producción y Transporte Fluvial",
-                        "url": `${siteUrl}/es/servicios/logistica-transporte-amazonas`,
+                        "url": `${siteUrl}${hreflangRoutes["logistica-transporte"].es}`,
                         "description": "Transporte de equipos pesados y personal en la triple frontera."
                     }
                 },
@@ -96,7 +99,7 @@ export default function HomeES() {
                     "itemOffered": {
                         "@type": "Service",
                         "name": "Soporte de Preproducción Audiovisual",
-                        "url": `${siteUrl}/es/servicios/preproduccion-amazonas`,
+                        "url": `${siteUrl}${hreflangRoutes["preproduccion-tecnica"].es}`,
                         "description": "Desglose de guion, presupuestos y gestión de riesgos en selva."
                     }
                 },
@@ -105,7 +108,7 @@ export default function HomeES() {
                     "itemOffered": {
                         "@type": "Service",
                         "name": "Alojamiento y Base Camp",
-                        "url": `${siteUrl}/es/servicios/alojamiento-apoyo-locacion`,
+                        "url": `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].es}`,
                         "description": "Gestión de alojamiento para crews de cine en Leticia y selva profunda. Base camps con energía, conectividad Starlink y catering."
                     }
                 }
@@ -165,37 +168,40 @@ export default function HomeES() {
                             {
                                 title: "Permisos y Legalidad",
                                 desc: "Gestión ante Parques Nacionales, Aerocivil para drones y protocolos de consulta previa indígena.",
-                                link: "/es/servicios/permisos-rodaje-colombia"
+                                link: hreflangRoutes["permisos-legalidad"].es
+
                             },
                             {
                                 title: "Fixer Multilingüe",
                                 desc: "Soporte bilingüe en 5 idiomas y mediación cultural para equipos de producción extranjeros.",
-                                link: "/es/servicios/fixer-bilingue-amazonas"
+                                link: hreflangRoutes["fixer-bilingue"].es
+                              
                             },
                             {
                                 title: "Locaciones & Scouting",
                                 desc: "Acceso a reservas privadas de selva virgen, comunidades y escenarios transfronterizos.",
-                                link: "/es/servicios/locaciones-scouting-amazonas"
+                                link: hreflangRoutes["locaciones-scouting"].es
                             },
                             {
                                 title: "Logística & Transporte",
                                 desc: "Transporte fluvial especializado y gestión de carga pesada en la triple frontera.",
-                                link: "/es/servicios/logistica-transporte-amazonas"
+                                link: hreflangRoutes["logistica-transporte"].es
                             },
                             {
                                 title: "Alojamiento & Base Camp",
                                 desc: "Gestión de campamentos base con conectividad Starlink y catering de alta calidad.",
-                                link: "/es/servicios/alojamiento-apoyo-locacion"
+
+                                link: hreflangRoutes["alojamiento-basecamp"].es
                             },
                             {
                                 title: "Preproducción Técnica",
                                 desc: "Desglose de guion, presupuestos realistas y protocolos de gestión de riesgos.",
-                                link: "/es/servicios/preproduccion-amazonas"
+                                link: hreflangRoutes["preproduccion-tecnica"].es
                             },
                             {
                                 title: "Casting & Cultura",
                                 desc: "Casting etnográfico y vinculación con talento local bajo estándares éticos.",
-                                link: "/es/servicios/asesoria-cultural-casting"
+                                link: hreflangRoutes["casting-cultura"].es
                             }
                         ].map((item, index) => (
                             <Link
@@ -274,7 +280,7 @@ export default function HomeES() {
                 </div>
             </section>
 
-       <OurWorkSection/>
+      <OurWorkSection lang="es" />
             {/* FAQ DE LA HOME: Para cubrir búsquedas genéricas */}
             <section className="py-20 relative px-6 max-w-3xl mx-auto text-center">
                 <div className='fixed inset-0  bg-[#1a1919] -z-50'></div>

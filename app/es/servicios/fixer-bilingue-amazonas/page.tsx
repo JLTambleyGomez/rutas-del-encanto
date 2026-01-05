@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
 import Image from "next/image";
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
+
+
 export const metadata: Metadata = {
   title: "Fixer en el Amazonas | Productor de Campo y Equipo Bilingüe",
   description: "Fixers locales multilingües en Leticia (Español, Inglés, Alemán, Serbio, Portugués). Expertos en logística de campo, traducción y mediación cultural en la selva.",
@@ -9,7 +12,8 @@ export const metadata: Metadata = {
     "Bilingual fixer Colombia", "Producción transfronteriza", "Local fixer Brazil Peru",
     "Coordinador de producción selva", "Traducción alemán serbio español"
   ],
-  alternates: { canonical: `${siteUrl}/es/servicios/fixer-bilingue-amazonas` },
+   alternates: makeAlternates("fixer-bilingue","es")
+
 };
 
 export default function FixerPage() {
@@ -52,8 +56,8 @@ export default function FixerPage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}/es` },
-        { "@type": "ListItem", position: 2, name: "Fixer Profesional y Equipo Bilingüe", item: `${siteUrl}/es/servicios/fixer-bilingue-amazonas` }
+        { "@type": "ListItem", position: 1, name: "Go Mad Productions",  item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
+        { "@type": "ListItem", position: 2, name: "Fixer Profesional y Equipo Bilingüe",  item: `${siteUrl}${hreflangRoutes["fixer-bilingue"].es}` }
       ]
     };
   

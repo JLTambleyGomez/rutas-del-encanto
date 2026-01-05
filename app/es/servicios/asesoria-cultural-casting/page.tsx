@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
 import Image from 'next/image';
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
 
 export const metadata: Metadata = {
   title: "Asesoría Cultural y Casting Indígena en el Amazonas | Go Mad",
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
     "Producción audiovisual ética",
     "Actores naturales Amazonas"
   ],
-  alternates: { canonical: `${siteUrl}/es/servicios/asesoria-cultural-casting` },
+  alternates: makeAlternates("casting-cultura","es")
+
 };
 
 export default function CastingPage() {
@@ -60,8 +62,8 @@ export default function CastingPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}/es` },
-      { "@type": "ListItem", position: 2, name: "Asesoría Cultural y Casting local", item: `${siteUrl}/es/servicios/asesoria-cultural-casting` }
+      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
+      { "@type": "ListItem", position: 2, name: "Asesoría Cultural y Casting local", item: `${siteUrl}${hreflangRoutes["casting-cultura"].es}` }
     ]
   };
 

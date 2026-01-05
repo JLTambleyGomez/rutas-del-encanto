@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
-import { makeAlternates } from '@/lib/hreflangRoutes';
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
 import Image from 'next/image';
 import Link from 'next/link';
 export const metadata: Metadata = {
@@ -61,8 +61,8 @@ const faqSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}/es` },
-      { "@type": "ListItem", position: 2, name: "Sobre Nosotros", item: `${siteUrl}/es/sobre-nosotros` }
+      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
+      { "@type": "ListItem", position: 2, name: "Sobre Nosotros", item: `${siteUrl}${hreflangRoutes["sobre-nosotros"].es}`}
     ]
   };
 

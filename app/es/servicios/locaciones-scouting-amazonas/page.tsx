@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
 
 export const metadata: Metadata = {
   title: "Locaciones y Scouting en el Amazonas | Reservas Privadas y Selva Virgen",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
     "Selva primaria locaciones", "Scouting técnico audiovisual", "Reserva natural para rodajes",
     "Locaciones transfronterizas", "Go Mad Productions scouting"
   ],
-  alternates: { canonical: `${siteUrl}/es/servicios/locaciones-scouting-amazonas` },
+   alternates: makeAlternates("locaciones-scouting","es")
+
 };
 
 export default function ScoutingPage() {
@@ -53,8 +55,8 @@ export default function ScoutingPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}/es` },
-      { "@type": "ListItem", position: 2, name: "Manejo de Locaciones y Scouting Profesional", item: `${siteUrl}/es/servicios/locaciones-scouting-amazonas` }
+      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
+      { "@type": "ListItem", position: 2, name: "Manejo de Locaciones y Scouting Profesional", item: `${siteUrl}${hreflangRoutes["locaciones-scouting"].es}` }
     ]
   };
 

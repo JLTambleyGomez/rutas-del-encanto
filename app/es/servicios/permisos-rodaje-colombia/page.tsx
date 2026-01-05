@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
 import Image from 'next/image';
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
 
 export const metadata: Metadata = {
   title: "Permisos de Rodaje en el Amazonas | Legislación Audiovisual y Drones",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
     "Consulta previa comunidades indígenas", "Importación temporal equipos cine", "Cuaderno ATA Colombia",
     "Permiso filmación Brasil Amazonas", "Trámites audiovisuales Perú selva", "Fixer legal Amazonas"
   ],
-  alternates: { canonical: `${siteUrl}/es/servicios/permisos-rodaje-colombia` },
+
+   alternates: makeAlternates("permisos-legalidad","es")
 };
 
 export default function PermisosPage() {
@@ -77,8 +79,8 @@ const faqSchema = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-          { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}/es` },
-          { "@type": "ListItem", position: 2, name: "Permisos de Rodaje y Gestión Legal", item: `${siteUrl}/es/servicios/permisos-rodaje-colombia` }
+      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
+          { "@type": "ListItem", position: 2, name: "Permisos de Rodaje y Gestión Legal",  item: `${siteUrl}${hreflangRoutes["permisos-legalidad"].es}` }
         ]
       };
   

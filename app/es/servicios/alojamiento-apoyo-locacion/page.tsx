@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
 import Image from "next/image";
 export const metadata: Metadata = {
   title: "Alojamiento y Base Camp en el Amazonas | Logística de Campo",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     "Campamento de producción", "Catering audiovisual Amazonas", "Logística de estancia Leticia",
     "Glamping para producción cine", "Hospedaje técnico Amazonas"
   ],
-  alternates: { canonical: `${siteUrl}/es/servicios/alojamiento-apoyo-locacion` },
+  alternates: makeAlternates("alojamiento-basecamp","es")
 };
 
 export default function AlojamientoPage() {
@@ -59,8 +60,8 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}/es` },
-    { "@type": "ListItem", position: 2, name: "Alojamiento y Apoyo", item: `${siteUrl}/es/servicios/alojamiento-apoyo-locacion` }
+    { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}` },
+    { "@type": "ListItem", position: 2, name: "Alojamiento y Apoyo", item: `${siteUrl}${hreflangRoutes["alojamiento-basecamp"].es}` }
   ]
 };
 

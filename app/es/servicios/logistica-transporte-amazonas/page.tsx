@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/seo";
+import { makeAlternates, hreflangRoutes } from '@/lib/hreflangRoutes';
 
 export const metadata: Metadata = {
   title: "Logística y Transporte Audiovisual en el Amazonas | Go Mad",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     "Movilidad transfronteriza Amazonas", "Lanchas para producción", "Cadena de frío Amazonas",
     "Logística B2B Leticia", "Catering y suministros rodaje"
   ],
-  alternates: { canonical: `${siteUrl}/es/servicios/logistica-transporte-amazonas` },
+   alternates: makeAlternates("logistica-transporte","es")
 };
 
 export default function LogisticaPage() {
@@ -54,8 +55,8 @@ export default function LogisticaPage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}/es` },
-        { "@type": "ListItem", position: 2, name: "Logística de Producción y transporte Fluvial", item: `${siteUrl}/es/servicios/logistica-transporte-amazonas` }
+      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
+        { "@type": "ListItem", position: 2, name: "Logística de Producción y transporte Fluvial", item: `${siteUrl}${hreflangRoutes["logistica-transporte"].es}` }
       ]
     };
 
