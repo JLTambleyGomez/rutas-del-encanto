@@ -17,7 +17,7 @@ export default function ESLayout({ children }: { children: React.ReactNode }) {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Corporation",
-    "name": "Go Mad Productions",
+    "name": "GoMad Productions",
     "url": `${siteUrl}/es`,
     "logo": `${siteUrl}/logo.png`,
     "sameAs": [
