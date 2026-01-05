@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Bilingual fixer Colombia", "Producción transfronteriza", "Local fixer Brazil Peru",
     "Coordinador de producción selva", "Traducción alemán serbio español"
   ],
-   alternates: makeAlternates("fixer-bilingue","es")
+  alternates: makeAlternates("fixer-bilingue", "es")
 
 };
 
@@ -23,8 +23,21 @@ export default function FixerPage() {
     "serviceType": "Professional Fixer and Production Support",
     "provider": {
       "@type": "LocalBusiness",
-      "name": "Go Mad Productions"
+      "name": "GoMad Productions"
     },
+    "logo": `${siteUrl}/og-circular.png`,
+    "image": `${siteUrl}/filming.jpg`,
+    "telephone": "+573123196246",
+    "priceRange": "$$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Leticia, Amazonas",
+      "addressLocality": "Leticia",
+      "addressRegion": "Amazonas",
+      "postalCode": "910001",
+      "addressCountry": "CO"
+    },
+
     "areaServed": ["Colombia", "Brazil", "Peru"],
     "description": "Servicios de fixer profesional y traducción multilingüe para producciones internacionales en la cuenca del Amazonas."
   };
@@ -52,31 +65,31 @@ export default function FixerPage() {
     ]
   };
 
-      const breadcrumbSchema = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", position: 1, name: "Go Mad Productions",  item: `${siteUrl}${hreflangRoutes["inicio"].es}`},
-        { "@type": "ListItem", position: 2, name: "Fixer Profesional y Equipo Bilingüe",  item: `${siteUrl}${hreflangRoutes["fixer-bilingue"].es}` }
-      ]
-    };
-  
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", position: 1, name: "Go Mad Productions", item: `${siteUrl}${hreflangRoutes["inicio"].es}` },
+      { "@type": "ListItem", position: 2, name: "Fixer Profesional y Equipo Bilingüe", item: `${siteUrl}${hreflangRoutes["fixer-bilingue"].es}` }
+    ]
+  };
+
 
   return (
     <article className="max-w-5xl mx-auto px-6 py-16 text-slate-800 leading-relaxed">
-            <div className="fixed inset-0 -z-10 h-screen w-full overflow-hidden">
-  <Image
-    src="/filming.jpg"
-    alt="Fondo Amazonas Go Mad"
-    fill
-    priority // Recomendado para la imagen principal de fondo
-    className="object-cover opacity-20 select-none pointer-events-none"
-    quality={85}
-  />
-</div>
+      <div className="fixed inset-0 -z-10 h-screen w-full overflow-hidden">
+        <Image
+          src="/filming.jpg"
+          alt="Fondo Amazonas Go Mad"
+          fill
+          priority // Recomendado para la imagen principal de fondo
+          className="object-cover opacity-20 select-none pointer-events-none"
+          quality={85}
+        />
+      </div>
       <header className="mb-16 border-b pb-10">
-   
-        
+
+
         <span className="text-green-600 font-bold uppercase tracking-widest text-sm">Soporte Multilingüe en Terreno</span>
         <h1 className="text-5xl md:text-7xl font-black text-slate-400 mt-4 mb-8">
           Fixer Profesional y <span className="text-green-700">Equipo Bilingüe</span>
@@ -129,7 +142,7 @@ export default function FixerPage() {
         <div className="bg-green-900 text-white p-10 rounded-3xl shadow-xl">
           <h2 className="text-3xl font-bold mb-6 text-green-400">Mucho más que traducción</h2>
           <p className="mb-6 text-slate-300">
-            En la selva, un fixer no es solo un traductor. Es quien conoce el pulso del río, el humor de las nubes y las jerarquías de cada puerto. 
+            En la selva, un fixer no es solo un traductor. Es quien conoce el pulso del río, el humor de las nubes y las jerarquías de cada puerto.
           </p>
           <ul className="space-y-4">
             <li className="flex items-center gap-3 italic">
