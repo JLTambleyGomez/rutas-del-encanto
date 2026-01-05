@@ -21,19 +21,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const config = pageConfig[key];
     const routes = hreflangRoutes[key];
 
-    return {
-      url: `${siteUrl}${routes.en}`, 
-      lastModified: now,
-      priority: config?.priority ?? 0.5,
-      changeFrequency: config?.changeFrequency ?? "monthly",
-      alternates: {
-        languages: {
-          es: `${siteUrl}${routes.es}`,
-          en: `${siteUrl}${routes.en}`,
-          de: `${siteUrl}${routes.de}`,
-          "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
-        },
-      },
-    };
+return {
+  url: key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`, 
+  lastModified: now,
+  priority: config?.priority ?? 0.5,
+  changeFrequency: config?.changeFrequency ?? "monthly",
+  alternates: {
+    languages: {
+      es: `${siteUrl}${routes.es}`,
+      en: `${siteUrl}${routes.en}`,
+      de: `${siteUrl}${routes.de}`,
+      "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
+    },
+  },
+};
   });
 }

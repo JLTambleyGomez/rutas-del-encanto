@@ -74,8 +74,8 @@ export function makeAlternates(key: HreflangRouteKey, currentLang: "es" | "en" |
   };
 
   return {
-    // El canonical siempre debe ser la URL exacta donde está el usuario
-    canonical: `${siteUrl}${routes[currentLang]}`, 
+    // Si es inicio, el canonical es la raíz pura. Si es servicio, la URL del idioma.
+    canonical: key === "inicio" ? siteUrl : `${siteUrl}${routes[currentLang]}`, 
     languages,
   };
 }
