@@ -23,8 +23,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return (Object.keys(hreflangRoutes) as HreflangRouteKey[]).flatMap((key) => {
     const config = pageConfig[key];
     const routes = hreflangRoutes[key];
+    const rootEntry = {
+  url: siteUrl, // La raíz pura
+  lastModified: now,
+  priority: 1,
+  changeFrequency: "weekly" as const,
+  alternates: {
+    languages: {
+      es: `${siteUrl}/es`,
+      en: `${siteUrl}/en`,
+      de: `${siteUrl}/de`,
+      "x-default": siteUrl,
+    },
+  },
+};
 
-    return languages.map((lang) => ({
+
+    const resto= languages.map((lang) => ({
       // Cada idioma aparece como una URL principal aquí
       url: `${siteUrl}${routes[lang]}`, 
       lastModified: now,
@@ -39,5 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
       },
     }));
+      return [rootEntry, ...resto];
+
   });
+
 }
