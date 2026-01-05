@@ -17,13 +17,16 @@ const pageConfig: Record<HreflangRouteKey, { priority: number; changeFrequency: 
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return (Object.keys(hreflangRoutes) as HreflangRouteKey[]).map((key) => {
+  const languages = ['en', 'es', 'de'] as const;
+  
+  // .flatMap crea un array plano con las versiones de cada idioma
+  return (Object.keys(hreflangRoutes) as HreflangRouteKey[]).flatMap((key) => {
     const config = pageConfig[key];
     const routes = hreflangRoutes[key];
 
-    return {
-      // La URL principal en el sitemap debe ser la de EN (o ES), pero NO la raíz
-      url: `${siteUrl}${routes.en}`, 
+    return languages.map((lang) => ({
+      // Cada idioma aparece como una URL principal aquí
+      url: `${siteUrl}${routes[lang]}`, 
       lastModified: now,
       priority: config?.priority ?? 0.5,
       changeFrequency: config?.changeFrequency ?? "monthly",
@@ -35,6 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
           "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
         },
       },
-    };
+    }));
   });
 }
