@@ -29,25 +29,9 @@ export default function HomeES() {
     const mainSchema = {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": `${siteUrl}/#organization`,
         "name": "GoMad Productions",
-        "alternateName": "GoMad Amazonas",
-        "description": "Servicios integrales de producción, logística y fixers para cine y TV en la cuenca del Amazonas (Colombia, Brasil, Perú).",
-        "url": "https://gomadproductions.com/es",
-         "logo": `${siteUrl}/og-circular.png`,
-        "image": `${siteUrl}/filming.jpg`,
-        "telephone": "+573123196246",
-        "priceRange": "$$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Leticia, Amazonas",
-            "addressLocality": "Leticia",
-            "addressRegion": "Amazonas",
-            "postalCode": "910001", 
-            "addressCountry": "CO"
-        },
-        "knowsAbout": [
-            "Film Production", "Logistics", "Cultural Consulting", "Location Scouting", "Legal Permits"
-        ],
+        "mainEntityOfPage": { "@type": "WebPage", "@id": `${siteUrl}/es` },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Servicios Integrales de Producción Amazonas",

@@ -14,31 +14,12 @@ export const metadata: Metadata = {
 export default function ESLayout({ children }: { children: React.ReactNode }) {
 
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Corporation",
-    "name": "GoMad Productions",
-    "url": `${siteUrl}/es`,
-    "logo": `${siteUrl}/logo.png`,
-    "sameAs": [
-      "https://www.instagram.com/gomadproductions"],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+57-312-319-6246",
-      "contactType": "customer service",
-      "areaServed": ["CO", "BR", "PE"],
-      "availableLanguage": ["Spanish", "English", "German", "Portuguese"]
-    }
-  };
+
 
   return (
     <html lang="es">
       <body>
-        <section >    
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-          />
+        <section >         
           <Navbar lang="es" />      <main>{children}</main>
           <Footer lang="es" />
 

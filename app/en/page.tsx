@@ -29,25 +29,9 @@ export default function HomeEN() {
     const mainSchema = {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": `${siteUrl}/#organization`,
         "name": "GoMad Productions",
-        "alternateName": "GoMad Amazonas",
-        "description": "Comprehensive production, logistics, and fixer services for film and TV in the Amazon basin (Colombia, Brazil, Peru).",
-        "url": `${siteUrl}/en`,
-        "logo": `${siteUrl}/og-circular.png`,
-        "image": `${siteUrl}/filming.jpg`,
-        "telephone": "+573123196246",
-        "priceRange": "$$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Leticia, Amazonas",
-            "addressLocality": "Leticia",
-            "addressRegion": "Amazonas",
-            "postalCode": "910001", 
-            "addressCountry": "CO"
-        },
-        "knowsAbout": [
-            "Film Production", "Logistics", "Cultural Consulting", "Location Scouting", "Legal Permits"
-        ],
+        "mainEntityOfPage": { "@type": "WebPage", "@id": `${siteUrl}/en` },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
             "name": "Amazon Comprehensive Production Services",

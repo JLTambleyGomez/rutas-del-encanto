@@ -27,27 +27,11 @@ export const metadata: Metadata = {
 
 export default function HomeDE() {
   const mainSchema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "GoMad Productions",
-    "alternateName": "GoMad Amazonas",
-    "description": "Umfassende Produktions-, Logistik- und Fixer-Dienstleistungen für Film und Fernsehen im Amazonasbecken (Kolumbien, Brasilien, Peru).",
-    "url": `${siteUrl}/de`,
-     "logo": `${siteUrl}/og-circular.png`,
-        "image": `${siteUrl}/filming.jpg`,
-        "telephone": "+573123196246",
-        "priceRange": "$$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Leticia, Amazonas",
-            "addressLocality": "Leticia",
-            "addressRegion": "Amazonas",
-            "postalCode": "910001", 
-            "addressCountry": "CO"
-        },
-    "knowsAbout": [
-      "Film Production", "Logistics", "Cultural Consulting", "Location Scouting", "Legal Permits"
-    ],
+  "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "@id": `${siteUrl}/#organization`,
+        "name": "GoMad Productions",
+        "mainEntityOfPage": { "@type": "WebPage", "@id": `${siteUrl}/de` },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Umfassende Produktionsdienstleistungen Amazonas",
