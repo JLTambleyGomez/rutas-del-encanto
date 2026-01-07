@@ -187,7 +187,7 @@ export default function HomeES() {
                             },
                             {
                                 title: "Preproducción Técnica",
-                                desc: "Desglose de guion, presupuestos realistas y protocolos de gestión de riesgos.",
+                                desc: "Desglose de guión, presupuestos realistas y protocolos de gestión de riesgos.",
                                 link: hreflangRoutes["preproduccion-tecnica"].es
                             },
                             {
