@@ -2,6 +2,7 @@
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 
+// Definir el tipo de los datos que esperamos
 interface MarqueeData {
   images: string[];
 }
@@ -10,49 +11,24 @@ export default function Marquee() {
   const [marqueeData, setMarqueeData] = useState<MarqueeData | null>(null);
   
   useEffect(() => {
-    const CACHE_KEY = 'gmpage';
-    const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000; // milisegundos
+    
+      // Si no, hacemos un fetch y guardamos los datos en localStorage
+      fetch('/api/pageGoMad')
+        .then((response) => response.json())
+        .then((data) => {
+          const fetchedData = data
+          setMarqueeData(fetchedData[0].marquee);
+          // Guardamos los datos en localStorage
+          localStorage.setItem('gmpage', JSON.stringify(fetchedData));
+        })
+        .catch((error) => {
+          console.error('Error fetching marquee data:', error);
+        });
+    
 
-    const fetchData = async () => {
-      try {
-        const response = await fetch('/api/pageGoMad');
-        const data = await response.json();
-        
-        setMarqueeData(data[0].marquee);
-        
-        // Guardamos los datos junto con el timestamp actual
-        const dataToStore = {
-          value: data,
-          timestamp: Date.now() // Guardamos el momento exacto del fetch
-        };
-        localStorage.setItem(CACHE_KEY, JSON.stringify(dataToStore));
-      } catch (error) {
-        console.error('Error fetching marquee data:', error);
-      }
-    };
-
-    const storedData = localStorage.getItem(CACHE_KEY);
-
-    if (storedData) {
-      const parsedData = JSON.parse(storedData);
-      const currentTime = Date.now();
-      
-      // Verificamos si han pasado más de 24 horas
-      const isExpired = currentTime - parsedData.timestamp > TWENTY_FOUR_HOURS;
-
-      if (isExpired) {
-        console.log("Datos expirados. Haciendo nuevo fetch...");
-        fetchData();
-      } else {
-        // Datos frescos, los usamos
-        setMarqueeData(parsedData.value[0].marquee);
-      }
-    } else {
-      // No hay datos, primer fetch
-      fetchData();
-    }
   }, []);
 
+  // Verificamos si no tenemos imágenes
   if (!marqueeData || marqueeData.images.length === 0) return null;
 
   return (
@@ -62,7 +38,7 @@ export default function Marquee() {
           <div className="logo-item" key={idx}>
             <Image
               src={img}
-              alt={`Client logo or filming location ${idx}`}
+              alt={`Filming location in Bogota ${idx}`}
               width={100}
               height={50}
               style={{ objectFit: 'contain', height: '80px', width: 'auto' }}
@@ -87,8 +63,12 @@ export default function Marquee() {
           margin-right: 3rem;
         }
         @keyframes marquee {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
         }
       `}</style>
     </div>
