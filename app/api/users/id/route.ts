@@ -65,10 +65,10 @@ const { id: idString } = await context.params;
 
 export async function DELETE(
   req: NextRequest, 
-  { params }: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { id: idString } = await params;
+    const { id: idString } = await context.params;
     const id = parseInt(idString);
 
     if (isNaN(id)) {
