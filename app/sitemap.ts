@@ -1,61 +1,42 @@
-import { MetadataRoute } from "next";
-import { hreflangRoutes, HreflangRouteKey } from "@/lib/hreflangRoutes";
-import { siteUrl } from "@/lib/seo";
-const now = new Date();
+import { MetadataRoute } from 'next';
+import { prisma } from "@/lib/prisma";
 
-const pageConfig: Record<HreflangRouteKey, { priority: number; changeFrequency: MetadataRoute.Sitemap[0]["changeFrequency"] }> = {
-  inicio: { priority: 1, changeFrequency: "weekly" },
-  "sobre-nosotros": { priority: 0.7, changeFrequency: "monthly" },
-  "fixer-bilingue": { priority: 0.7, changeFrequency: "monthly" },
-  "permisos-legalidad": { priority: 0.7, changeFrequency: "monthly" },
-  "locaciones-scouting": { priority: 0.7, changeFrequency: "monthly" },
-  "logistica-transporte": { priority: 0.7, changeFrequency: "monthly" },
-  "alojamiento-basecamp": { priority: 0.7, changeFrequency: "monthly" },
-  "preproduccion-tecnica": { priority: 0.7, changeFrequency: "monthly" },
-  "casting-cultura": { priority: 0.7, changeFrequency: "monthly" },
-  "contacto": { priority: 0.7, changeFrequency: "monthly" },
-};
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://reservaiku.com';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = ['en', 'es', 'de'] as const;
-  
-  // .flatMap crea un array plano con las versiones de cada idioma
-  return (Object.keys(hreflangRoutes) as HreflangRouteKey[]).flatMap((key) => {
-    const config = pageConfig[key];
-    const routes = hreflangRoutes[key];
-    const rootEntry = {
-  url: siteUrl, // La raíz pura
-  lastModified: now,
-  priority: 1,
-  changeFrequency: "weekly" as const,
-  alternates: {
-    languages: {
-      es: `${siteUrl}/es`,
-      en: `${siteUrl}/en`,
-      de: `${siteUrl}/de`,
-      "x-default": siteUrl,
+  // 1. Páginas estáticas
+  const staticPages = [
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: 'daily' as const,
+      priority: 1, // La home es lo más importante
     },
-  },
-};
+    {
+      url: `${baseUrl}/reserva`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/terms`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly' as const,
+      priority: 0.3,
+    },
+  ];
 
-
-    const resto= languages.map((lang) => ({
-      // Cada idioma aparece como una URL principal aquí
-      url: `${siteUrl}${routes[lang]}`, 
-      lastModified: now,
-      priority: config?.priority ?? 0.5,
-      changeFrequency: config?.changeFrequency ?? "monthly",
-      alternates: {
-        languages: {
-          es: `${siteUrl}${routes.es}`,
-          en: `${siteUrl}${routes.en}`,
-          de: `${siteUrl}${routes.de}`,
-          "x-default": key === "inicio" ? siteUrl : `${siteUrl}${routes.en}`,
-        },
-      },
-    }));
-      return [rootEntry, ...resto];
-
+  // 2. Páginas dinámicas de Servicios (SEO Increíble)
+  const services = await prisma.service.findMany({
+    select: { slug: true, updatedAt: true }
   });
 
+  const servicePages = services.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: service.updatedAt,
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...servicePages];
 }
