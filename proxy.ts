@@ -4,25 +4,28 @@ import type { NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
   
-    if (request.nextUrl.pathname === "/") {
-    const acceptLanguage = request.headers.get("accept-language") || "";
-    let lang = "en"; // 🌍 fallback por defecto
+//     if (request.nextUrl.pathname === "/") {
 
-    // Normalizamos a minúsculas para evitar errores
-    const lowerLang = acceptLanguage.toLowerCase();
+//     const acceptLanguage = request.headers.get("accept-language") || "";
+//     let lang = "en"; // 🌍 fallback por defecto
 
-    if (lowerLang.startsWith("es")) {
-      lang = "es";
-    } else if (lowerLang.startsWith("de")) {
-      lang = "de";
-    }
+//     // Normalizamos a minúsculas para evitar errores
+//     const lowerLang = acceptLanguage.toLowerCase();
 
-return NextResponse.redirect(new URL(`/${lang}`, request.url), { status: 308 });
-  }
-  return NextResponse.next();
-}
+//     if (lowerLang.startsWith("es")) {
+//       lang = "es";
+//     } else if (lowerLang.startsWith("de")) {
+//       lang = "de";
+//     }
+
+// return NextResponse.redirect(new URL(`/${lang}`, request.url), { status: 308 });
+//   }
+//   return NextResponse.next();
+// }
 
 // ✅ Solo en la raíz
+
+}
 export const config = {
   matcher: ["/"],
 };

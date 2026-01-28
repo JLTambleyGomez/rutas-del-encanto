@@ -1,91 +1,87 @@
 import type { Metadata } from "next";
-import { siteUrl, telephone } from "@/lib/seo";
-import AOSProvider from "./AOSProvider";
+import { siteUrl, telephone } from "@/lib/seo"; 
+import AOSProvider from "@/app/AOSProvider"; 
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import "./globals.css";
 
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl), 
+  metadataBase: new URL(siteUrl || 'http://localhost:3000'), 
   title: {
-    template: '%s | Go Mad Productions',
-    default: 'Go Mad Productions', 
+    template: '%s | Reserva Îkü',
+    default: 'Reserva Îkü | Amazon Eco-Lodges & Ancestral Wisdom', 
+  },
+  description: "Experience the Colombian Amazon in sustainable, bioclimatic cabins. Ancestral wisdom, solar energy, and deep jungle connection in Leticia.",
+  alternates: {
+    canonical: siteUrl,
   },
   icons: {
     icon: '/favicon.ico', 
   },
 };
 
-// app/layout.tsx
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-const mainOrganizationSchema = {
+  const mainOrganizationSchema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": "Hotel", 
     "@id": `${siteUrl}/#organization`,
-    "name": "GoMad Productions",
-    "alternateName": ["GoMad Amazonas", "Go Mad Productions"],
+    "name": "Reserva Îkü",
+    "alternateName": "Iku Amazon Reserve",
     "url": siteUrl,
     "logo": `${siteUrl}/logo.png`,
-    "image": `${siteUrl}/og-image.jpg`,
-    "telephone": telephone,
-    "priceRange": "$$$",
-    "currenciesAccepted": "USD, COP, BRL, EUR",
-    "paymentAccepted": "Cash, Credit Card, Wire Transfer",
+    "image": [`${siteUrl}/cabana.jpg`, `${siteUrl}/dormitorio.jpg`],
+    "telephone": telephone, // Asegúrate de que incluya el +57
+    "email": "contacto@reservaiku.com", // Cambia por el real
+    "priceRange": "$$",
+    "currenciesAccepted": "USD, COP",
+    "paymentAccepted": "Cash, Credit Card, Bank Transfer",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Leticia, Amazonas",
+      "streetAddress": "Kilómetro 18 via Tarapacá", // Ajusta la dirección real si la tienes
       "addressLocality": "Leticia",
       "addressRegion": "Amazonas",
       "postalCode": "910001",
       "addressCountry": "CO"
     },
-    // Coordenadas aproximadas de Leticia para SEO Local
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "-4.2123",
-      "longitude": "-69.9406"
+      "latitude": "-4.0954", 
+      "longitude": "-70.0163"
     },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        "opens": "08:00",
-        "closes": "20:00"
-      }
-    ],
-    "areaServed": [
-      { "@type": "Country", "name": "Colombia" },
-      { "@type": "Country", "name": "Brazil" },
-      { "@type": "Country", "name": "Peru" }
-    ],
-    "knowsAbout": [
-      "Film Production", 
-      "Logistics", 
-      "Cultural Consulting", 
-      "Location Scouting", 
-      "Legal Permits",
-      "Amazon Rainforest Fixer"
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": telephone,
-      "contactType": "customer service",
-      "areaServed": ["CO", "BR", "PE"],
-      "availableLanguage": ["Spanish", "English", "German", "Portuguese"]
+    "hasMap": "https://maps.app.goo.gl/4xPbkkPCLaa98pfw8", 
+    "starRating": {
+      "@type": "Rating",
+      "ratingValue": "5"
     },
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Solar Powered", "value": "true" },
+      { "@type": "LocationFeatureSpecification", "name": "Eco-friendly Cabins", "value": "true" },
+      { "@type": "LocationFeatureSpecification", "name": "Free Water", "value": "true" },
+      { "@type": "LocationFeatureSpecification", "name": "Jungle Trails", "value": "true" },
+      { "@type": "LocationFeatureSpecification", "name": "Ancestral Experience", "value": "true" }
+    ],
+    "checkinTime": "14:00:00",
+    "checkoutTime": "11:00:00",
+    "knowsLanguage": ["Spanish", "English"],
     "sameAs": [
-      "https://www.instagram.com/gomadproductions",
+      "https://www.instagram.com/reservaiku",
+      "https://www.facebook.com/reservaiku"
     ]
   };
 
   return (
-   <>
-   <script
+    <html lang="en" className="scroll-smooth">
+      <body className="antialiased">
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(mainOrganizationSchema) }}
         />
-      <AOSProvider>
-        {children}
-      </AOSProvider>
-    </>
+        <Navbar />
+        <AOSProvider>
+          {children}
+        </AOSProvider>
+        <Footer />
+      </body>
+    </html>
   );
 }

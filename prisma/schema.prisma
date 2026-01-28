@@ -1,3 +1,4 @@
+
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
@@ -9,19 +10,42 @@ generator client {
   output   = "../lib/generated/prisma"
 }
 
+
 datasource db {
   provider = "postgresql"
 }
 
-model PageGoMad {
-  id        Int      @id @default(autoincrement())
-  navbar    Json?
-  hero      Json?
-  about     Json?
-  whyUs     Json?
-  marquee   Json?
-  works   Json?
+model User {
+  id         Int        @id @default(autoincrement()) 
+  email      String     @unique 
+  name       String?    
+   image      String?
+  admin      Boolean    @default(false) 
+  createdAt  DateTime   @default(now()) 
+  updatedAt  DateTime   @updatedAt 
+}
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Cabana {
+  id           Int        @id @default(autoincrement()) 
+  name         String     
+  description  String     
+  capacity     Int        
+  pricePerNight Float      
+  images       String[]   
+  active       Boolean    @default(false)
+  services     Service[] @relation("CabanaServices")  // <- relaciona con servicios
+  createdAt    DateTime   @default(now()) 
+  updatedAt    DateTime   @updatedAt 
+}
+
+model Service {
+  id          Int        @id @default(autoincrement()) 
+  name        String     
+  slug        String
+  description String?    
+  price       Float    
+  images      String
+  cabanas     Cabana[] @relation("CabanaServices")    // <- relaciona con cabañas
+  createdAt   DateTime   @default(now()) 
+  updatedAt   DateTime   @updatedAt 
 }

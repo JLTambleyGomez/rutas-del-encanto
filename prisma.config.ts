@@ -9,6 +9,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: process.env["DATABASE_URL"]||"postgres://neondb_owner:MX5DtOkafIn4@ep-billowing-field-a5yb593d-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require",
   },
 });
