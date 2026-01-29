@@ -2,14 +2,14 @@
 import { useState, useEffect } from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { 
-  Users, 
-  UserMinus, 
-  UserPlus, 
-  ArrowLeftCircle, 
-  ArrowRightCircle, 
-  Loader2, 
-  Calendar as CalendarIcon 
+import {
+  Users,
+  UserMinus,
+  UserPlus,
+  ArrowLeftCircle,
+  ArrowRightCircle,
+  Loader2,
+  Calendar as CalendarIcon
 } from 'lucide-react';
 
 // Simplified internal loader
@@ -90,6 +90,8 @@ export default function CalendarPicker({
     if (val > 0 && val <= 10) {
       setLocalPeople(val);
       setNumberOfPeople(val);
+      if (cabanas.length === 0) return;
+
       const newBookedDates: Date[] = [];
       for (let i = 0; i < 365; i++) {
         const date = new Date();
@@ -115,10 +117,12 @@ export default function CalendarPicker({
     }
   };
 
+  // Busca este useEffect al final de CalendarPicker
   useEffect(() => {
-    handlePeopleChange(localPeople);
-  }, [localPeople]);
-
+    if (cabanas.length > 0 && calendar.length > 0) {
+      handlePeopleChange(localPeople);
+    }
+  }, [localPeople, cabanas, calendar]); // 👈 Agregamos cabanas y calendar como dependencias
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-transparent px-4 py-20 relative overflow-hidden">
       {loading && <InternalLoader />}
@@ -142,7 +146,7 @@ export default function CalendarPicker({
                   <UserMinus size={20} />
                 </button>
 
-                <span className="text-4xl font-mono font-bold w-12 text-center text-lime-400">
+                <span className={`text-4xl font-mono font-bold w-12 text-center transition-opacity ${cabanas.length === 0 ? 'opacity-20' : 'text-lime-400'}`}>
                   {localPeople}
                 </span>
 
@@ -205,8 +209,8 @@ export default function CalendarPicker({
             </div>
 
             <div className="w-full mt-8 pt-8 border-t border-white/5">
-              <button 
-                onClick={() => setStep('people')} 
+              <button
+                onClick={() => setStep('people')}
                 className="flex items-center gap-2 text-stone-500 hover:text-white transition-colors text-sm uppercase tracking-widest font-bold"
               >
                 <ArrowLeftCircle size={24} /> Back to guests
