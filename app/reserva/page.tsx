@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import ReservaFlow from "@/app/components/Reserva/ReservaFlow";
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: 'Book Your Stay | Îkü Amazon Reserve',
@@ -77,8 +78,15 @@ export default function ReservaPage() {
 
       <main className="min-h-screen bg-black">
         <h1 className="sr-only">Book Your Amazon Adventure - Îkü Reserve</h1>
-        
-        <ReservaFlow />
+   <Suspense fallback={
+          <div className="h-screen w-full flex items-center justify-center bg-black text-white">
+            <div className="animate-pulse text-lime-400 font-bold uppercase tracking-widest">
+              Loading Booking System...
+            </div>
+          </div>
+        }>
+          <ReservaFlow />
+        </Suspense>
 
         <footer className="...">
         </footer>
