@@ -77,6 +77,19 @@ export default function Checkout({
 
             const { signature } = await res.json();
 
+            await fetch('/api/bookings', {
+            method: 'POST',
+            body: JSON.stringify({
+                orderId,
+                cabanaId,
+                amount,
+                userEmail: userData.email,
+                userName: userData.name,
+                startDate: selectedDates.startDate,
+                endDate: selectedDates.endDate,
+            })
+        });
+
             const checkout = new window.BoldCheckout({
                 orderId: orderId,
                 currency: currency,
@@ -84,14 +97,7 @@ export default function Checkout({
                 apiKey: process.env.NEXT_PUBLIC_BOLD_API_KEY,
                 integritySignature: signature,
                 description: `Reserva Cabaña ${selectedCabanas[0]?.name}`,
-                metadata: {
-                    cabanaId: cabanaId.toString(),
-                    startDate: selectedDates.startDate?.toISOString(),
-                    endDate: selectedDates.endDate?.toISOString(),
-                    summary: `Reserva de ${userData.name}`,
-                    userEmail: userData.email, // <--- Agregar esto
-                    userName: userData.name    // <--- Agregar esto
-                },
+              metadata: { reference: orderId },
                 onResponse: (response: any) => {
                     if (response.status === 'approved') onNext();
                 }
@@ -154,8 +160,8 @@ export default function Checkout({
                         onClick={handleBoldPayment}
                         disabled={!isScriptLoaded}
                         className={`w-full py-5 rounded-2xl font-bold text-lg transition-all shadow-lg flex items-center justify-center gap-3 ${isScriptLoaded
-                                ? 'bg-red-600 text-white hover:bg-red-700 hover:shadow-red-200'
-                                : 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                            ? 'bg-red-600 text-white hover:bg-red-700 hover:shadow-red-200'
+                            : 'bg-stone-200 text-stone-400 cursor-not-allowed'
                             }`}
                     >
                         {!isScriptLoaded ? (

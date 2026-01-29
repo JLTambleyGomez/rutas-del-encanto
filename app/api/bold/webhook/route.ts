@@ -1,56 +1,110 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { prisma } from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { status, order_id, metadata } = body;
+    console.log('📦 Webhook received from Bold:', JSON.stringify(body, null, 2));
 
-    console.log(body)
-    // Solo actuamos si el pago fue aprobado
-    if (status === 'approved' && metadata) {
-      console.log(`✅ Pago aprobado: ${order_id}. Procesando reserva y email...`);
+    // 1. Verificar si el pago fue aprobado
+    // Bold usa 'SALE_APPROVED' para transacciones exitosas
+    const isApproved = body.type === 'SALE_APPROVED';
+    const orderId = body.data?.metadata?.reference;
 
-      const { cabanaId, startDate, endDate, summary, userEmail, userName } = metadata;
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    if (!isApproved) {
+      console.log(`⚠️ Transaction not approved or different event type: ${body.type}`);
+      return NextResponse.json({ received: true, message: 'Not an approved sale' });
+    }
 
-      // 1. Crear evento en Google Calendar
-      const calendarPromise = fetch(`${baseUrl}/api/calendar`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cabanaId, startDate, endDate, summary }),
+    if (!orderId) {
+      console.error('❌ No reference (orderId) found in webhook metadata');
+      return NextResponse.json({ error: 'Missing reference' }, { status: 400 });
+    }
+
+    // 2. Buscar la reserva previa en nuestra base de datos
+    const booking = await prisma.booking.findUnique({ 
+      where: { orderId: orderId } 
+    });
+
+    if (!booking) {
+      console.error(`❌ Booking with orderId ${orderId} not found in database`);
+      return NextResponse.json({ error: 'Booking not found' }, { status: 404 });
+    }
+
+    // 3. Procesar solo si la reserva sigue en estado PENDING
+    if (booking.status === 'PENDING') {
+      console.log(`✅ Processing approved payment for: ${booking.userEmail}`);
+
+      // Actualizamos el estado a APPROVED en la DB inmediatamente
+      await prisma.booking.update({
+        where: { id: booking.id },
+        data: { status: 'APPROVED' }
       });
 
-      // 2. Enviar Email de confirmación vía Resend
-      const emailPromise = fetch(`${baseUrl}/api/send-email`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          to: userEmail,
-          subject: '¡Tu reserva en Iku Amazonas está confirmada!',
-          message: `
-            <h1>¡Hola ${userName}!</h1>
-            <p>Gracias por tu pago. Tu reserva ha sido confirmada con éxito.</p>
-            <ul>
-              <li><strong>Cabaña:</strong> ${cabanaId}</li>
-              <li><strong>Check-in:</strong> ${new Date(startDate).toLocaleDateString()}</li>
-              <li><strong>Check-out:</strong> ${new Date(endDate).toLocaleDateString()}</li>
-              <li><strong>Orden de pago:</strong> ${order_id}</li>
-            </ul>
-            <p>¡Te esperamos en la selva!</p>
-          `
-        }),
+      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://iku-reserva.vercel.app';
+
+      // 4. Ejecutar integraciones externas (Calendar y Email)
+      // Usamos Promise.allSettled para que si una falla, no bloquee la otra
+      const results = await Promise.allSettled([
+        // Bloquear en Google Calendar
+        // fetch(`${baseUrl}/api/calendar`, {
+        //   method: 'POST',
+        //   headers: { 'Content-Type': 'application/json' },
+        //   body: JSON.stringify({ 
+        //     cabanaId: booking.cabanaId, 
+        //     startDate: booking.startDate, 
+        //     endDate: booking.endDate, 
+        //     summary: `Booking: ${booking.userName} - ${booking.userEmail}` 
+        //   }),
+        // }),
+
+        // Enviar confirmación por Email
+        fetch(`${baseUrl}/api/send-email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            to: booking.userEmail,
+            subject: 'Your stay at Îkü Amazonas is confirmed!',
+            message: `
+              <div style="font-family: 'Helvetica', sans-serif; color: #1c1917; max-width: 600px; margin: auto; border: 1px solid #e7e5e4; padding: 40px; border-radius: 20px;">
+                <h1 style="font-style: italic; font-weight: 300; color: #a3e635;">Your jungle escape awaits</h1>
+                <p>Hello <strong>${booking.userName}</strong>,</p>
+                <p>We are delighted to confirm your reservation. Your payment has been processed successfully.</p>
+                
+                <div style="background-color: #f5f5f4; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                  <p style="margin: 5px 0;"><strong>Cabin:</strong> Cabin #${booking.cabanaId}</p>
+                  <p style="margin: 5px 0;"><strong>Check-in:</strong> ${new Date(booking.startDate).toLocaleDateString('en-US', { dateStyle: 'full' })}</p>
+                  <p style="margin: 5px 0;"><strong>Check-out:</strong> ${new Date(booking.endDate).toLocaleDateString('en-US', { dateStyle: 'full' })}</p>
+                  <p style="margin: 5px 0;"><strong>Total Paid:</strong> $${booking.totalAmount.toLocaleString()} COP</p>
+                  <p style="margin: 5px 0;"><strong>Order ID:</strong> ${booking.orderId}</p>
+                </div>
+
+                <p>Our team is already preparing everything for your arrival. If you have any questions or need special assistance, please reply to this email.</p>
+                
+                <p style="margin-top: 30px;">See you in the Amazon,</p>
+                <p style="font-weight: bold; color: #a3e635;">Îkü Amazonas Team</p>
+              </div>
+            `
+          }),
+        })
+      ]);
+
+      // Log de resultados de las promesas
+      results.forEach((result, index) => {
+        if (result.status === 'rejected') {
+          console.error(`❌ Integration ${index === 0 ? 'Calendar' : 'Email'} failed:`, result.reason);
+        }
       });
 
-      // Ejecutamos ambos en paralelo para no perder tiempo
-      await Promise.all([calendarPromise, emailPromise]);
-      
-      console.log(calendarPromise, emailPromise)
-      console.log(`🚀 Todo procesado para la orden ${order_id}`);
+      console.log(`🚀 Webhook processing finished for ${orderId}`);
+    } else {
+      console.log(`ℹ️ Booking ${orderId} was already processed (Status: ${booking.status})`);
     }
 
     return NextResponse.json({ received: true }, { status: 200 });
+
   } catch (error: any) {
-    console.error('❌ Error en Webhook de Bold:', error);
-    return NextResponse.json({ message: error.message }, { status: 500 });
+    console.error('🔥 Critical error in Bold Webhook:', error);
+    return NextResponse.json({ message: 'Internal Server Error', error: error.message }, { status: 500 });
   }
 }
