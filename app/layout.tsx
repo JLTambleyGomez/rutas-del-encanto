@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AOSProvider>
           {children}
         </AOSProvider>
-        <Footer />
+        <Footer id="contact"/>
       </body>
     </html>
   );
