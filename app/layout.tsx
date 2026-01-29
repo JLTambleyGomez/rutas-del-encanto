@@ -1,29 +1,33 @@
 import type { Metadata } from "next";
-import { siteUrl, telephone } from "@/lib/seo"; 
-import AOSProvider from "@/app/AOSProvider"; 
+import { siteUrl, telephone } from "@/lib/seo";
+import AOSProvider from "@/app/AOSProvider";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { prisma } from "@/lib/prisma";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl || 'http://localhost:3000'), 
+  metadataBase: new URL(siteUrl || 'http://localhost:3000'),
   title: {
-    template: '%s | Reserva Îkü',
-    default: 'Reserva Îkü | Amazon Eco-Lodges & Ancestral Wisdom', 
+    default: "Îkü Amazon Reserve | Luxury Eco-Lodge in Leticia",
+    template: "%s | Îkü Amazon Reserve" // Esto hace que si una página se llama "About", el título sea "About | Îkü Amazon Reserve"
   },
-  description: "Experience the Colombian Amazon in sustainable, bioclimatic cabins. Ancestral wisdom, solar energy, and deep jungle connection in Leticia.",
-  alternates: {
+  description: "Experience the Amazon jungle in luxury. Ancestral wisdom, sustainable cabins, and unforgettable adventures in Leticia, Colombia.", alternates: {
     canonical: siteUrl,
   },
   icons: {
-    icon: '/favicon.ico', 
+    icon: '/favicon.ico',
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const services = await prisma.service.findMany({
+    select: { name: true, slug: true },
+  });
+
   const mainOrganizationSchema = {
     "@context": "https://schema.org",
-    "@type": "Hotel", 
+    "@type": "Hotel",
     "@id": `${siteUrl}/#organization`,
     "name": "Reserva Îkü",
     "alternateName": "Iku Amazon Reserve",
@@ -45,10 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "-4.0954", 
+      "latitude": "-4.0954",
       "longitude": "-70.0163"
     },
-    "hasMap": "https://maps.app.goo.gl/4xPbkkPCLaa98pfw8", 
+    "hasMap": "https://maps.app.goo.gl/4xPbkkPCLaa98pfw8",
     "starRating": {
       "@type": "Rating",
       "ratingValue": "5"
@@ -76,11 +80,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(mainOrganizationSchema) }}
         />
-        <Navbar />
+        <Navbar dynamicServices={services} />
         <AOSProvider>
           {children}
         </AOSProvider>
-        <Footer id="contact"/>
+        <Footer id="contact" />
       </body>
     </html>
   );

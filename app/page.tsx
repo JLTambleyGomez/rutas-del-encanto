@@ -1,13 +1,14 @@
 import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
-import  Hero  from "@/app/components/Hero";
+import Hero from "@/app/components/Hero";
 import About from "@/app/components/About";
 import PuzzleGallery from "./components/PuzzleGallery";
 import ServicesSection from "./components/ServicesSection";
 import Founders from "./components/Founders";
+import { siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Reserva Îkü | Eco-Lodges & Ancestral Experience in the Amazon",
+  title: "Îkü Reserve | Eco-Lodges & Ancestral Experience in the Amazon",
   description: "Stay in eco-friendly cabins in the Colombian Amazon. Discover artisanal fishing, jungle treks, and deep connection with the Tikuna community in Leticia.",
   keywords: [
     "Amazon Eco-lodge", 
@@ -18,38 +19,36 @@ export const metadata: Metadata = {
     "Tikuna Community Experience"
   ],
   openGraph: {
-    title: "Reserva Îkü | Sustainable Amazon Lodging",
+    title: "Îkü Reserve | Sustainable Amazon Lodging",
     description: "Experience the heart of the jungle in our bioclimatic cabins.",
-    images: ["/og-image.jpg"], // Asegúrate de tener esta imagen en /public
+    images: ["/cabana.jpg"],
     type: "website",
+    url: siteUrl,
   },
-  robots: "index, follow",
+  alternates: {
+    canonical: siteUrl,
+  }
 };
 
-// 2. DATA FETCHING (SSR - Ejecutado en el servidor)
 async function getData() {
   const [cabins, services] = await Promise.all([
     prisma.cabana.findMany({ where: { active: true } }),
     prisma.service.findMany({ include: { cabanas: true } }),
   ]);
-return { 
-      cabins: cabins ?? [], 
-      services: services ?? [] 
-    };
-  }
+  return { 
+    cabins: cabins ?? [], 
+    services: services ?? [] 
+  };
+}
 
 export default async function HomePage() {
   const { cabins, services } = await getData();
-   
-  console.log(services)
-  console.log(cabins)
 
-  // 3. ESTRUCTURA DE DATOS SCHEMA.ORG (JSON-LD)
-  // Esto le dice a Google exactamente qué vendes y cuánto cuesta.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
-    "name": "Reserva Îkü",
+    "name": "Îkü Reserve",
+    "image": [`${siteUrl}/cabana.jpg`],
     "description": "Eco-friendly cabins in Leticia, Colombia. Connection with jungle and ancestral wisdom.",
     "address": {
       "@type": "PostalAddress",
@@ -65,29 +64,25 @@ export default async function HomePage() {
         "itemOffered": {
           "@type": "Service",
           "name": s.name,
-          "description": s.description
+          "description": s.description ?? "Experience the Amazon magic." // Fallback para null
         },
         "price": s.price,
-        "priceCurrency": "COP"
+        "priceCurrency": "USD" // Si buscas extranjeros, mejor mostrar USD o ser claro
       }))
     },
     "containsPlace": cabins.map((c) => ({
       "@type": "Accommodation",
       "name": c.name,
-      "description": c.description,
+      "description": c.description ?? "Bioclimatic cabin in the heart of the jungle.",
       "occupancy": {
         "@type": "QuantitativeValue",
         "maxValue": c.capacity
-      },
-      "priceRange": `$${c.pricePerNight} COP`
+      }
     }))
   };
 
-return (
+  return (
     <main>
-      {/* CORRECCIÓN DEL ERROR: 
-          Colocamos el script dentro del main o usamos un componente de script 
-      */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -98,12 +93,7 @@ return (
       <PuzzleGallery />
       <ServicesSection services={services} />
       <Founders />
-      {/* Aquí irán el resto de secciones. 
-          Al ser Server Components, el SEO es máximo 
-      */}
-      {/* <About /> */}
-      {/* <ServicesSection services={services} /> */}
     </main>
   );
-
 }
+

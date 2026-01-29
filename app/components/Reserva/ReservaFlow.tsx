@@ -100,9 +100,9 @@ export default function ReservaFlow() {
     const status = searchParams.get('bold-tx-status');
     const orderId = searchParams.get('bold-order-id');
 
-    if (status) {
-      setStep(6);
-    }
+   if (status && orderId) {
+    router.push(`/booking/success?bold-tx-status=${status}&bold-order-id=${orderId}`);
+  }
 
   }, [searchParams]);
 
@@ -225,13 +225,7 @@ export default function ReservaFlow() {
             onNext={nextStep}
           />
         )}
-        {step === 6 && (
-          <PaymentStatusView
-            status={searchParams.get('bold-tx-status') || ''}
-            orderId={searchParams.get('bold-order-id') || ''}
-            onRetry={() => setStep(5)} // Permite volver al checkout si falló
-          />
-        )}
+  
       </section>
     </main>
   );

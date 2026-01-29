@@ -1,83 +1,86 @@
 import { Metadata } from 'next';
 import ReservaFlow from "@/app/components/Reserva/ReservaFlow";
 
-// SEO: Metadatos para mejorar el posicionamiento y la apariencia en redes sociales
 export const metadata: Metadata = {
-  title: 'Reserva tu Estancia en el Amazonas | Reserva Iku',
-  description: 'Asegura tu cabaña en el corazón de la selva amazónica. Proceso de reserva seguro, servicios adicionales de pesca y caminatas, y pago garantizado vía PayPal.',
-  keywords: ['reserva cabaña amazonas', 'turismo sostenible leticia', 'alojamiento selva amazonas', 'pago seguro reserva iku'],
+  title: 'Book Your Stay | Îkü Amazon Reserve',
+  description: 'Secure your eco-cabin in the heart of the Amazon. Safe booking process, jungle treks, and guaranteed payments.',
+  keywords: ['amazon booking', 'leticia eco-lodge reservation', 'secure payment iku', 'jungle stay colombia'],
   openGraph: {
-    title: 'Reserva tu aventura en Reserva Iku Amazonas',
-    description: 'Vive la magia del Amazonas. Reserva hoy tu estancia con total seguridad.',
+    title: 'Book Your Adventure at Îkü Reserve',
+    description: 'Experience the magic of the Amazon. Reserve your stay today with total security.',
     images: [{ url: '/images/og-reserva.jpg', width: 1200, height: 630 }],
     type: 'website',
   },
-  robots: {
-    index: true,
-    follow: true,
-  }
 };
 
 export default function ReservaPage() {
+  // 1. FAQ específica para el proceso de reserva (Resuelve dudas de pago)
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is it safe to book online with Îkü Reserve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our booking system uses SSL encryption and secure payment gateways like Bold and PayPal to ensure your financial data is protected."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the cancellation policy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cancellations made 15 days before check-in receive a full refund. Please contact our support for specific cases."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need yellow fever vaccination?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, vaccination against yellow fever is highly recommended for all travelers visiting the Amazon region in Colombia."
+        }
+      }
+    ]
+  };
+
+  // 2. Esquema de Producto/Servicio para la Reserva
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Jungle Stay Reservation - Îkü Reserve",
+    "description": "Reservation for eco-friendly cabins and ancestral experiences in Leticia, Amazonas.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Îkü Amazon Reserve"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  };
+
   return (
     <>
-      {/* Datos Estructurados (JSON-LD) para Google: Mejora el Rich Snippet en búsquedas */}
+      {/* Insertamos los scripts en el Head */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ReservationPackage",
-            "name": "Reserva de Estancia en Iku Amazonas",
-            "description": "Proceso de reserva para cabañas ecológicas en el Amazonas.",
-            "provider": {
-              "@type": "LodgingBusiness",
-              "name": "Reserva Iku",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Leticia",
-                "addressRegion": "Amazonas",
-                "addressCountry": "CO"
-              }
-            },
-            "offers": {
-              "@type": "Offer",
-              "priceCurrency": "USD",
-              "availability": "https://schema.org/InStock"
-            }
-          }),
-        }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
 
       <main className="min-h-screen bg-black">
-        {/* Título H1 oculto visualmente pero presente para SEO (Accesibilidad) */}
-        <h1 className="sr-only">Proceso de Reserva y Pago Seguro - Reserva Iku Amazonas</h1>
+        <h1 className="sr-only">Book Your Amazon Adventure - Îkü Reserve</h1>
         
-        {/* El flujo de reserva */}
         <ReservaFlow />
-        
-        {/* Footer de confianza (SEO Secundario y Conversión) */}
-        <footer className="relative z-10 py-10 bg-black/80 backdrop-blur-md border-t border-white/5">
-          <div className="max-w-4xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-            <div>
-              <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-3">Pago Seguro</h4>
-              <p className="text-stone-500 text-xs leading-relaxed">
-                Tus transacciones están protegidas por encriptación SSL y procesadas a través de PayPal.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-3">Soporte 24/7</h4>
-              <p className="text-stone-500 text-xs leading-relaxed">
-                ¿Tienes dudas con tu reserva? Contáctanos por WhatsApp para asistencia inmediata.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-white font-bold text-sm uppercase tracking-widest mb-3">Ubicación</h4>
-              <p className="text-stone-500 text-xs leading-relaxed">
-                Km 18, Leticia, Amazonas. Sumérgete en la naturaleza virgen.
-              </p>
-            </div>
-          </div>
+
+        <footer className="...">
         </footer>
       </main>
     </>

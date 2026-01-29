@@ -3,7 +3,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-const Navbar = () => {
+// Definimos la interfaz para los servicios que vienen de la DB o prop
+interface Service {
+  name: string;
+  slug: string;
+}
+
+const Navbar = ({ dynamicServices = [] }: { dynamicServices?: Service[] }) => {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -11,42 +17,37 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'IKU Project', href: '#about' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
-  const services = [
-    { name: 'Food', href: '/services/food' },
-    { name: 'Fishing', href: '/services/fishing' },
-    { name: 'Day and Night Trekking', href: '/services/trekking' },
-    { name: 'Meditation', href: '/services/meditation' },
+    { name: 'IKU Project', href: '/#about' }, // Usar /# para asegurar que funcione desde otras páginas
+    { name: 'Contact', href: '/#contact' },
   ];
 
   return (
     <nav 
-      data-aos="fade-down" 
       className="fixed top-0 left-0 right-0 flex items-center justify-between px-6 py-3 bg-black/50 backdrop-blur-md text-white z-50 border-b border-white/5"
+      role="navigation"
+      aria-label="Main Navigation"
     >
-      {/* LOGO */}
-      <div className="flex items-center gap-3">
+      {/* LOGO con Schema.org implícito */}
+      <Link href="/" className="flex items-center gap-3 group">
         <Image 
           src="/logo.png" 
-          alt="Reserva Iku Amazonas logo" 
+          alt="Reserva Îkü Amazonas logo" 
           width={45} 
           height={45} 
           priority 
-          className="hover:scale-105 transition-transform"
+          className="group-hover:scale-105 transition-transform"
         />
         <p className="hidden sm:block font-bold text-lg tracking-tight">
-          Reserva Îkü Amazonas
+          Reserva Îkü <span className="text-lime-400">Amazonas</span>
         </p>
-      </div>
+      </Link>
 
       {/* BOTÓN MÓVIL */}
       <button
-        className="lg:hidden p-2"
+        className="lg:hidden p-2 z-50"
         onClick={toggleMobileMenu}
-        aria-label="Menu"
+        aria-expanded={isMobileMenuOpen}
+        aria-label="Toggle Menu"
       >
         <div className="space-y-1.5">
           <span className={`block w-6 h-0.5 bg-white transition-all ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
@@ -57,17 +58,16 @@ const Navbar = () => {
 
       {/* ITEMS DE NAVEGACIÓN */}
       <ul className={`
-        absolute lg:static top-[100%] left-0 w-full lg:w-auto
-        flex flex-col lg:flex-row items-center gap-6 lg:gap-10
-        bg-black/90 lg:bg-transparent p-8 lg:p-0
-        transition-all duration-300 ease-in-out
-        ${isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-10 lg:translate-y-0 opacity-0 lg:opacity-100 pointer-events-none lg:pointer-events-auto'}
+        absolute lg:static top-0 left-0 w-full h-screen lg:h-auto lg:w-auto
+        flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-8 lg:gap-10
+        bg-black lg:bg-transparent transition-all duration-500
+        ${isMobileMenuOpen ? 'left-0 opacity-100' : 'left-full lg:left-0 opacity-0 lg:opacity-100'}
       `}>
         {navLinks.map((link) => (
-          <li key={link.name} className="w-full lg:w-auto text-center">
+          <li key={link.name}>
             <Link 
               href={link.href} 
-              className="text-lg lg:text-base hover:text-lime-400 transition-colors block py-2"
+              className="text-2xl lg:text-sm font-medium hover:text-lime-400 transition-colors uppercase tracking-widest"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.name}
@@ -75,45 +75,47 @@ const Navbar = () => {
           </li>
         ))}
 
-        {/* DROPDOWN SERVICES */}
+        {/* DROPDOWN SERVICES DINÁMICO */}
         <li 
-          className="relative w-full lg:w-auto text-center"
+          className="relative group cursor-pointer"
           onMouseEnter={() => setIsServicesOpen(true)}
           onMouseLeave={() => setIsServicesOpen(false)}
         >
-          <button 
-            className="flex items-center justify-center gap-2 w-full lg:w-auto py-2 text-lg lg:text-base hover:text-lime-400 transition-colors mx-auto"
-            onClick={() => setIsServicesOpen(!isServicesOpen)}
-          >
-            Services 
-            <svg className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-          </button>
+      {/* Cambia la clase del div/button por esta: */}
+<div className="flex items-center justify-center gap-1 text-2xl lg:text-sm font-medium hover:text-lime-400 transition-colors uppercase tracking-widest w-full">
+  Services
+  <svg className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path d="M19 9l-7 7-7-7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+</div>
 
-          {/* SUBMENU */}
           <ul className={`
-            lg:absolute lg:top-full lg:left-0 lg:w-56 lg:bg-zinc-900/95 lg:rounded-xl lg:p-2 lg:shadow-2xl
-            flex flex-col gap-2 overflow-hidden transition-all duration-300
-            ${isServicesOpen ? 'max-h-60 opacity-100 mt-2' : 'max-h-0 opacity-0'}
+            lg:absolute lg:top-full lg:right-0 lg:w-64 lg:bg-zinc-900/95 lg:backdrop-blur-xl lg:border lg:border-white/10 lg:rounded-2xl lg:p-3 lg:mt-2
+            flex flex-col gap-1 transition-all duration-300
+            lg:before:content-[''] lg:before:absolute lg:before:-top-4 lg:before:left-0 lg:before:right-0 lg:before:h-4
+            ${isServicesOpen ? 'max-h-[500px] opacity-100 py-4 lg:py-3' : 'max-h-0 opacity-0 pointer-events-none'}
           `}>
-            {services.map((service) => (
-              <li key={service.name}>
+            {dynamicServices.map((service) => (
+              <li key={service.slug}>
                 <Link 
-                  href={service.href}
-                  className="block px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-all"
+                  href={`/services/${service.slug}`}
+                  className="block px-4 py-3 lg:py-2 text-xl lg:text-sm text-slate-300 hover:text-lime-400 hover:bg-white/5 rounded-xl transition-all"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {service.name}
                 </Link>
               </li>
             ))}
+            {dynamicServices.length === 0 && (
+              <li className="px-4 py-2 text-sm text-slate-500 italic">Exploring the jungle...</li>
+            )}
           </ul>
         </li>
 
-        {/* BOTÓN RESERVACIONES */}
-        <li className="w-full lg:w-auto">
+        <li>
           <Link 
             href="/reserva" 
-            className="block lg:inline-block bg-white text-black px-6 py-2.5 rounded-full font-bold text-center hover:scale-105 hover:bg-lime-400 transition-all shadow-lg active:scale-95"
+            className="bg-lime-500 text-black px-8 py-3 rounded-full font-bold uppercase text-sm tracking-widest hover:bg-white transition-all shadow-[0_0_20px_rgba(132,204,22,0.3)]"
             onClick={() => setIsMobileMenuOpen(false)}
           >
             Reservations

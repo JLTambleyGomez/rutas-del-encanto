@@ -4,6 +4,7 @@ import Image from 'next/image';
 // Interfaz ajustada para coincidir exactamente con lo que devuelve Prisma
 interface Service {
   id: number; // Cambiado de string a number
+  slug: string;
   name: string;
   description: string | null; // Permitimos null para evitar errores de tipado
   price: number;
@@ -33,7 +34,7 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
           {services.map((service, index) => (
             <Link
               key={service.id}
-              href={`/services/${service.id}`}
+              href={`/services/${service.slug}`}
               className="group bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-2 hover:bg-black/60 hover:shadow-2xl"
               data-aos="fade-up"
               data-aos-delay={index * 100}
