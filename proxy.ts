@@ -13,8 +13,12 @@ if (pathname === "/") {
     if (boldStatus && boldOrderId) {
       // Clonamos la URL y cambiamos el destino a /reserva
       const url = request.nextUrl.clone();
+if (boldOrderId.startsWith("DON-")) {
+      url.pathname = "/thank-you";
+    } else {
+      // Si es una reserva normal, va a /reserva
       url.pathname = "/reserva";
-      
+    }      
       // Retornamos la redirección inmediata
       return NextResponse.redirect(url);
     }

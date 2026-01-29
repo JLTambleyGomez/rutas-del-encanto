@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from "@/lib/prisma";
+import { siteUrl } from '@/lib/seo';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    console.log('📦 Webhook received from Bold:', JSON.stringify(body, null, 2));
 
     // 1. Verificar si el pago fue aprobado
     // Bold usa 'SALE_APPROVED' para transacciones exitosas
     const isApproved = body.type === 'SALE_APPROVED';
     const orderId = body.data?.metadata?.reference;
+
+    const baseUrl = siteUrl;
 
     if (!isApproved) {
       console.log(`⚠️ Transaction not approved or different event type: ${body.type}`);
@@ -21,6 +23,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing reference' }, { status: 400 });
     }
 
+    
     // 2. Buscar la reserva previa en nuestra base de datos
     const booking = await prisma.booking.findUnique({ 
       where: { orderId: orderId } 
@@ -41,7 +44,6 @@ export async function POST(req: NextRequest) {
         data: { status: 'APPROVED' }
       });
 
-      const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://iku-reserva.vercel.app';
 
       // 4. Ejecutar integraciones externas (Calendar y Email)
       // Usamos Promise.allSettled para que si una falla, no bloquee la otra

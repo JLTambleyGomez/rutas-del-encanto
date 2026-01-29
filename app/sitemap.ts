@@ -5,23 +5,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://reservaiku.com';
 
   // 1. Páginas estáticas
-  const staticPages = [
+const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(),
-      changeFrequency: 'daily' as const,
-      priority: 1, // La home es lo más importante
+      changeFrequency: 'daily',
+      priority: 1,
     },
     {
       url: `${baseUrl}/reserva`,
       lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
+      changeFrequency: 'monthly',
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/donation`, // ¡Muy importante para el SEO de la causa!
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9, // Prioridad alta para captar donantes
+    },
+    {
+      url: `${baseUrl}/privacy`, // Genera confianza técnica
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
       lastModified: new Date(),
-      changeFrequency: 'yearly' as const,
+      changeFrequency: 'yearly',
       priority: 0.3,
     },
   ];
