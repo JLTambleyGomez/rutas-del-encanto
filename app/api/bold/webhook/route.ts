@@ -47,16 +47,16 @@ export async function POST(req: NextRequest) {
       // Usamos Promise.allSettled para que si una falla, no bloquee la otra
       const results = await Promise.allSettled([
         // Bloquear en Google Calendar
-        // fetch(`${baseUrl}/api/calendar`, {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify({ 
-        //     cabanaId: booking.cabanaId, 
-        //     startDate: booking.startDate, 
-        //     endDate: booking.endDate, 
-        //     summary: `Booking: ${booking.userName} - ${booking.userEmail}` 
-        //   }),
-        // }),
+        fetch(`${baseUrl}/api/calendar`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            cabanaId: booking.cabanaId, 
+            startDate: booking.startDate, 
+            endDate: booking.endDate, 
+            summary: `Booking: ${booking.userName} - ${booking.userEmail}` 
+          }),
+        }),
 
         // Enviar confirmación por Email
         fetch(`${baseUrl}/api/send-email`, {
@@ -86,7 +86,36 @@ export async function POST(req: NextRequest) {
               </div>
             `
           }),
+        }),
+
+        fetch(`${baseUrl}/api/send-email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            to: "ikuamazonas@gmail.com",
+            subject: 'tienes una nueva reserva!',
+            message: `
+              <div style="font-family: 'Helvetica', sans-serif; color: #1c1917; max-width: 600px; margin: auto; border: 1px solid #e7e5e4; padding: 40px; border-radius: 20px;">
+                <h1 style="font-style: italic; font-weight: 300; color: #a3e635;">Your jungle escape awaits</h1>
+                <p>la reserva para  <strong>${booking.userName}</strong>,</p>
+                <p>a sido confirmada.</p>
+                
+                <div style="background-color: #f5f5f4; padding: 20px; border-radius: 12px; margin: 20px 0;">
+                  <p style="margin: 5px 0;"><strong>Cabin:</strong> Cabin #${booking.cabanaId}</p>
+                  <p style="margin: 5px 0;"><strong>Check-in:</strong> ${new Date(booking.startDate).toLocaleDateString('en-US', { dateStyle: 'full' })}</p>
+                  <p style="margin: 5px 0;"><strong>Check-out:</strong> ${new Date(booking.endDate).toLocaleDateString('en-US', { dateStyle: 'full' })}</p>
+                  <p style="margin: 5px 0;"><strong>Total Paid:</strong> $${booking.totalAmount.toLocaleString()} COP</p>
+                  <p style="margin: 5px 0;"><strong>Order ID:</strong> ${booking.orderId}</p>
+                </div>
+
+                <p>Puedes ver en el calendario en la página web.</p>
+                
+                <p style="font-weight: bold; color: #a3e635;">Îkü Amazonas Team</p>
+              </div>
+            `
+          }),
         })
+
       ]);
 
       // Log de resultados de las promesas
