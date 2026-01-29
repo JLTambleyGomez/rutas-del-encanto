@@ -93,7 +93,7 @@ const About = ({ id }: AboutProps) => {
         {/* CTA FINAL */}
         <div className="text-center mt-12" data-aos="fade-up">
           <Link 
-            href="/reservations/reserve" 
+            href="/reserva" 
             className="inline-block bg-lime-400 hover:bg-lime-300 text-slate-950 px-10 py-4 text-xl font-bold rounded-full transition-all duration-300 hover:scale-105 shadow-[0_0_20px_rgba(163,230,53,0.3)]"
           >
             Book Your Cabin

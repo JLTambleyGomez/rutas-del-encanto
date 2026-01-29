@@ -112,7 +112,7 @@ const Navbar = () => {
         {/* BOTÓN RESERVACIONES */}
         <li className="w-full lg:w-auto">
           <Link 
-            href="/reservations/reserve" 
+            href="/reserva" 
             className="block lg:inline-block bg-white text-black px-6 py-2.5 rounded-full font-bold text-center hover:scale-105 hover:bg-lime-400 transition-all shadow-lg active:scale-95"
             onClick={() => setIsMobileMenuOpen(false)}
           >
