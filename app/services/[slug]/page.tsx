@@ -127,8 +127,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             },
             "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": -4.1378, // Reemplaza con tus coordenadas reales
-                "longitude": -69.9406
+                "latitude": -4.0954, // Reemplaza con tus coordenadas reales
+                "longitude": -70.0163
             }
         },
         "offers": {
