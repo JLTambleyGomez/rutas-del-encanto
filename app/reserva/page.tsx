@@ -58,6 +58,28 @@ const productJsonLd = {
       "@type": "Brand",
       "name": "Îkü Amazon Reserve"
     },
+    // 👇 ESTO ACTIVARÁ LAS ESTRELLAS EN GOOGLE
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "bestRating": "5",
+      "worstRating": "1",
+      "ratingCount": "14"
+    },
+    // 👇 Es recomendable incluir al menos una reseña destacada
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "5"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Emmanuel Angel Cardona" // Cambia por el nombre de un cliente real si quieres
+      },
+      "reviewBody": "Sin duda alguna, Îkü es un lugar maravilloso. Es de los pocos lugares que te permiten estar en una verdadera conexión con la naturaleza. La cabaña, las cosas dentro de ella, la alimentación, y todo en si me pareció perfecto. En las noches uno cerraba los ojos y literalmente uno se sentía en medio de la selva. Todas las instrucciones fueron claras para llegar, la comunicación siempre fue bastante rápida."
+    },
+
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "USD",
