@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { siteUrl } from "@/lib/seo";
+import { siteUrl,telephone } from "@/lib/seo";
 import Link from "next/link";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -105,7 +105,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ]
     };
 
-    const jsonLd = {
+ const jsonLd = {
         "@context": "https://schema.org",
         "@type": "Service",
         "name": service.name,
@@ -114,20 +114,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             "@type": "LodgingBusiness",
             "name": "Îkü Amazon Reserve",
             "url": siteUrl,
+            "telephone": telephone,
+            "priceRange": "$$$", // 👈 Define el rango ($-economico, $$-medio, $$$-lujo)
             "sameAs": [
-                "https://www.instagram.com/amazonas_iku/" // 👈 Esto conecta tu marca
+                "https://www.instagram.com/amazonas_iku/"
             ],
             "image": service.images,
             "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "KM 18 vía Leticia-Tarapacá", // Ajusta si tienes una dirección más exacta
+                "streetAddress": "KM 18 vía Leticia-Tarapacá",
                 "addressLocality": "Leticia",
                 "addressRegion": "Amazonas",
                 "addressCountry": "CO"
             },
             "geo": {
                 "@type": "GeoCoordinates",
-                "latitude": -4.0954, // Reemplaza con tus coordenadas reales
+                "latitude": -4.0954,
                 "longitude": -70.0163
             }
         },
