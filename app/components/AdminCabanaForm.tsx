@@ -12,7 +12,7 @@ export default function AdminCabanaForm({ cabana, onClose, onRefresh }: any) {
 
     // Si es edición, enviamos a la ruta con ID, si es nuevo a la base
     const url = cabana ? `/api/cabins/${cabana.id}` : '/api/cabins';
-    const method = cabana ? 'PATCH' : 'POST';
+    const method = cabana ? 'PUT' : 'POST';
 
     try {
       const res = await fetch(url, { method, body: formData });
@@ -63,7 +63,7 @@ export default function AdminCabanaForm({ cabana, onClose, onRefresh }: any) {
             </div>
 
             <div>
-              <label className="block text-xs uppercase tracking-widest font-semibold text-slate-500 mb-2">Price per Night (USD)</label>
+              <label className="block text-xs uppercase tracking-widest font-semibold text-slate-500 mb-2">Price per Night (COP)</label>
               <div className="relative">
                 <DollarSign className="absolute left-3 top-3.5 text-slate-500" size={18} />
                 <input 

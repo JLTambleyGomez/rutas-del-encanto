@@ -12,11 +12,11 @@ import {
   Calendar as CalendarIcon 
 } from 'lucide-react';
 
-// Loader interno sencillo
+// Simplified internal loader
 const InternalLoader = () => (
   <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/60 backdrop-blur-sm">
     <Loader2 className="w-12 h-12 text-lime-400 animate-spin mb-4" />
-    <p className="text-white font-mono text-xs tracking-widest uppercase">Consultando disponibilidad...</p>
+    <p className="text-white font-mono text-xs tracking-widest uppercase">Checking availability...</p>
   </div>
 );
 
@@ -128,11 +128,11 @@ export default function CalendarPicker({
           <div className="flex flex-col items-center animate-in fade-in slide-in-from-bottom-4 duration-500">
             <Users className="text-lime-400 mb-6 w-12 h-12 opacity-80" />
             <h2 className="text-3xl md:text-4xl font-serif font-light text-white text-center mb-8 italic">
-              ¿Cuántas personas?
+              How many guests?
             </h2>
 
             <div className="flex flex-col items-center gap-8 w-full">
-              {/* Selector Numérico */}
+              {/* Numeric Selector */}
               <div className="flex items-center gap-6 bg-black/30 p-2 rounded-full border border-white/5">
                 <button
                   type="button"
@@ -155,7 +155,7 @@ export default function CalendarPicker({
                 </button>
               </div>
 
-              {/* Iconos de personas visuales */}
+              {/* Visual person icons */}
               <div className="flex flex-wrap justify-center gap-2 min-h-[40px]">
                 {Array.from({ length: localPeople }).map((_, index) => (
                   <Users key={index} className="text-lime-400/60 w-6 h-6 animate-in zoom-in duration-300" />
@@ -163,11 +163,11 @@ export default function CalendarPicker({
               </div>
 
               <p className="text-stone-500 text-xs uppercase tracking-[0.2em] font-medium">
-                Selecciona entre 1 y 10 huéspedes
+                Select between 1 and 10 guests
               </p>
             </div>
 
-            {/* Navegación */}
+            {/* Navigation */}
             <div className="flex justify-between w-full mt-12 border-t border-white/5 pt-8">
               <button onClick={onBack} className="text-stone-500 hover:text-white transition-colors">
                 <ArrowLeftCircle size={45} strokeWidth={1} />
@@ -181,12 +181,12 @@ export default function CalendarPicker({
           <div className="flex flex-col items-center animate-in fade-in zoom-in duration-500">
             <CalendarIcon className="text-lime-400 mb-6 w-12 h-12 opacity-80" />
             <h2 className="text-3xl md:text-4xl font-serif font-light text-white text-center mb-6 italic">
-              Elige tus fechas
+              Choose your dates
             </h2>
 
             {noAvailability && (
               <div className="bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm text-center mb-6 w-full">
-                Lo sentimos, no hay disponibilidad total para {localPeople} personas en los próximos meses.
+                Sorry, there is no total availability for {localPeople} guests in the coming months.
               </div>
             )}
 
@@ -209,7 +209,7 @@ export default function CalendarPicker({
                 onClick={() => setStep('people')} 
                 className="flex items-center gap-2 text-stone-500 hover:text-white transition-colors text-sm uppercase tracking-widest font-bold"
               >
-                <ArrowLeftCircle size={24} /> Volver a huéspedes
+                <ArrowLeftCircle size={24} /> Back to guests
               </button>
             </div>
           </div>

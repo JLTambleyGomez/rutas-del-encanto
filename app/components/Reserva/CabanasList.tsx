@@ -125,7 +125,7 @@ export default function CabanasList({
                         <h3 className="text-2xl font-bold tracking-tight">{cabana.name}</h3>
                         <div className="text-right">
                           <p className="text-2xl font-mono text-lime-400">${cabana.pricePerNight}</p>
-                          <p className="text-[10px] text-stone-500 uppercase tracking-tighter">por noche</p>
+                          <p className="text-[10px] text-stone-500 uppercase tracking-tighter">per night & per person</p>
                         </div>
                       </div>
                       <p className="text-stone-400 text-sm leading-relaxed mb-6 line-clamp-3">
@@ -136,7 +136,7 @@ export default function CabanasList({
                     <div className="space-y-6">
                       <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-stone-500">
                         <span className="flex items-center gap-2 bg-white/5 px-3 py-1 rounded-full">
-                          <Users size={14} /> Capacidad: {cabana.capacity}
+                          <Users size={14} /> Capacity: {cabana.capacity}
                         </span>
                       </div>
 
@@ -148,7 +148,7 @@ export default function CabanasList({
                             : 'bg-white text-black hover:bg-lime-400'
                         }`}
                       >
-                        {isSelected ? 'SELECCIONADA' : 'AÑADIR CABAÑA'}
+                        {isSelected ? 'SELECTED' : 'ADD CABIN'}
                       </button>
                     </div>
                   </div>
@@ -165,7 +165,7 @@ export default function CabanasList({
           
           {/* Indicador de Capacidad */}
           <div className="flex flex-col items-center md:items-start gap-2">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-bold">Capacidad del grupo</p>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-bold">Group Capacity</p>
             <div className="flex gap-2">
               {Array.from({ length: numberOfPeople }).map((_, index) => (
                 <div 
@@ -196,7 +196,7 @@ export default function CabanasList({
             onClick={onNext}
             className="group flex items-center gap-3 bg-lime-500 disabled:bg-stone-800 disabled:text-stone-600 text-black px-10 py-4 rounded-full font-black transition-all hover:scale-105 active:scale-95"
           >
-            CONTINUAR 
+            NEXT 
             <ArrowRight className="group-hover:translate-x-1 transition-transform" />
           </button>
         </div>

@@ -118,7 +118,7 @@ function ServiceCard({ service, onEdit, onDelete }: any) {
       </div>
       <div className="p-6">
         <h3 className="text-xl font-bold mb-1">{service.name}</h3>
-        <p className="text-lime-400 font-mono text-sm mb-3">${service.price} USD</p>
+        <p className="text-lime-400 font-mono text-sm mb-3">${service.price} COP</p>
         <p className="text-slate-400 text-sm line-clamp-2 italic">"{service.description}"</p>
       </div>
     </div>
@@ -145,7 +145,7 @@ function CabanaCard({ cabana, onEdit, onDelete, onToggleStatus }: any) {
           <h3 className="text-xl font-bold">{cabana.name}</h3>
           <span className="text-xs bg-white/5 px-2 py-1 rounded text-slate-400">Cap: {cabana.capacity}</span>
         </div>
-        <p className="text-lime-400 font-mono text-sm mb-3">${cabana.pricePerNight} USD / night</p>
+        <p className="text-lime-400 font-mono text-sm mb-3">${cabana.pricePerNight} COP / night</p>
       </div>
     </div>
   );

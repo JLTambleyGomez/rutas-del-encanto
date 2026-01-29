@@ -52,6 +52,7 @@ export async function PUT(req: NextRequest, context: { params: Promise<{ id: str
     const description = (form.get("description") as string) ?? existing.description;
     const capacity = parseInt(form.get("capacity") as string) || existing.capacity;
     const pricePerNight = parseFloat(form.get("pricePerNight") as string) || existing.pricePerNight;
+    const active = form.get("active") as string === "on";
 
     // Manejo de Array de imágenes (toKeep son las que el usuario no borró)
     const toKeepRaw = form.get("toKeep") as string;
@@ -85,6 +86,7 @@ export async function PUT(req: NextRequest, context: { params: Promise<{ id: str
         description,
         capacity,
         pricePerNight,
+        active,
         images: [...toKeep, ...newUrls],
       },
     });

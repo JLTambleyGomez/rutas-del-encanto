@@ -134,7 +134,7 @@ export default function Checkout({
                         <p className="text-[10px] uppercase tracking-widest text-stone-400 mb-1 font-bold">Total COP</p>
                         <div className="flex items-baseline gap-2">
                             <span className="text-5xl font-black text-stone-900 tracking-tighter">
-                                ${(totalPrice * 4000).toLocaleString()}
+                                ${(totalPrice).toLocaleString()}
                             </span>
                         </div>
                     </div>

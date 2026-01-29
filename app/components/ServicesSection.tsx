@@ -47,7 +47,7 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                 />
                 <div className="absolute top-3 right-3 bg-lime-500 text-black text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                  ${service.price} USD
+                  ${service.price} COP
                 </div>
               </div>
 

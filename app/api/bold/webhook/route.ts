@@ -5,6 +5,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { status, order_id, metadata } = body;
 
+    console.log(body)
     // Solo actuamos si el pago fue aprobado
     if (status === 'approved' && metadata) {
       console.log(`✅ Pago aprobado: ${order_id}. Procesando reserva y email...`);
@@ -43,6 +44,7 @@ export async function POST(req: NextRequest) {
       // Ejecutamos ambos en paralelo para no perder tiempo
       await Promise.all([calendarPromise, emailPromise]);
       
+      console.log(calendarPromise, emailPromise)
       console.log(`🚀 Todo procesado para la orden ${order_id}`);
     }
 

@@ -46,7 +46,7 @@ export default function AdminServiceForm({ service, onClose, onRefresh }: any) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-400 mb-1">Price (USD)</label>
+            <label className="block text-sm font-medium text-slate-400 mb-1">Price (COP)</label>
             <input 
               name="price" 
               type="number" 

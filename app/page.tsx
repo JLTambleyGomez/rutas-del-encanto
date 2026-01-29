@@ -68,7 +68,7 @@ export default async function HomePage() {
           "description": s.description
         },
         "price": s.price,
-        "priceCurrency": "USD"
+        "priceCurrency": "COP"
       }))
     },
     "containsPlace": cabins.map((c) => ({
@@ -79,7 +79,7 @@ export default async function HomePage() {
         "@type": "QuantitativeValue",
         "maxValue": c.capacity
       },
-      "priceRange": `$${c.pricePerNight} USD`
+      "priceRange": `$${c.pricePerNight} COP`
     }))
   };
 
