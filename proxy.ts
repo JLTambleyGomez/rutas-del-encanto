@@ -3,7 +3,25 @@ import type { NextRequest } from "next/server";
 
 
 export async function proxy(request: NextRequest) {
-  
+
+const { searchParams, pathname } = request.nextUrl;
+
+if (pathname === "/") {
+    const boldStatus = searchParams.get("bold-tx-status");
+    const boldOrderId = searchParams.get("bold-order-id");
+
+    if (boldStatus && boldOrderId) {
+      // Clonamos la URL y cambiamos el destino a /reserva
+      const url = request.nextUrl.clone();
+      url.pathname = "/reserva";
+      
+      // Retornamos la redirección inmediata
+      return NextResponse.redirect(url);
+    }
+
+
+  }
+
 //     if (request.nextUrl.pathname === "/") {
 
 //     const acceptLanguage = request.headers.get("accept-language") || "";

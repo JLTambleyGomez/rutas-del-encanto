@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import CabanasList from './CabanasList';
 import CalendarPicker from './CalendarPicker';
 import ServicesPicker from './ServicesPicker';
 import UserForm from './UserForm';
 import Checkout from './Checkout';
-import PaymentSuccess from './PaymentSuccess';
+import PaymentStatusView from './PaymentSuccess';
 
 export default function ReservaFlow() {
   const [step, setStep] = useState(1);
@@ -23,6 +23,7 @@ export default function ReservaFlow() {
   const [calendar, setCalendar] = useState([]);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
 
   const nextStep = () => setStep((prev) => prev + 1);
   const prevStep = () => setStep((prev) => prev - 1);
@@ -48,52 +49,62 @@ export default function ReservaFlow() {
     setCabanas(activeCabanas);
   };
 
- const fetchCalendar = async (activeCabanas: any[]) => {
-  try {
-    const calendarData = await Promise.all(
-      activeCabanas.map(async (cabana) => {
-        const ids = calendarIds[cabana.id as keyof typeof calendarIds];
-        if (!ids || ids.length === 0) return null;
+  const fetchCalendar = async (activeCabanas: any[]) => {
+    try {
+      const calendarData = await Promise.all(
+        activeCabanas.map(async (cabana) => {
+          const ids = calendarIds[cabana.id as keyof typeof calendarIds];
+          if (!ids || ids.length === 0) return null;
 
-        // Usamos Promise.all pero con manejo de errores interno por cada ID
-        const eventsByCalendar = await Promise.all(
-          ids.map(async (calendarId) => {
-            try {
-              const response = await fetch(`/api/calendar?calendarId=${calendarId}`);
-              
-              if (!response.ok) {
-                console.warn(`Error en calendario ${calendarId}: Status ${response.status}`);
-                return []; // Retorna array vacío si el API falla (400, 500, etc)
+          // Usamos Promise.all pero con manejo de errores interno por cada ID
+          const eventsByCalendar = await Promise.all(
+            ids.map(async (calendarId) => {
+              try {
+                const response = await fetch(`/api/calendar?calendarId=${calendarId}`);
+
+                if (!response.ok) {
+                  console.warn(`Error en calendario ${calendarId}: Status ${response.status}`);
+                  return []; // Retorna array vacío si el API falla (400, 500, etc)
+                }
+
+                const data = await response.json();
+                return Array.isArray(data) ? data : [];
+              } catch (err) {
+                console.error(`Fallo crítico al conectar con /api/calendar para el ID: ${calendarId}`, err);
+                return []; // Si el fetch falla (timeout o red), ignoramos este calendario
               }
+            })
+          );
 
-              const data = await response.json();
-              return Array.isArray(data) ? data : []; 
-            } catch (err) {
-              console.error(`Fallo crítico al conectar con /api/calendar para el ID: ${calendarId}`, err);
-              return []; // Si el fetch falla (timeout o red), ignoramos este calendario
-            }
-          })
-        );
+          // Al usar .flat(), los arrays vacíos de calendarios fallidos simplemente desaparecen
+          return {
+            cabanaId: cabana.id,
+            calendar: eventsByCalendar.flat()
+          };
+        })
+      );
 
-        // Al usar .flat(), los arrays vacíos de calendarios fallidos simplemente desaparecen
-        return { 
-          cabanaId: cabana.id, 
-          calendar: eventsByCalendar.flat() 
-        };
-      })
-    );
-
-    setCalendar(calendarData.filter(Boolean) as any);
-  } catch (error) {
-    console.error('Error general al procesar la lista de cabañas:', error);
-  }
-};
+      setCalendar(calendarData.filter(Boolean) as any);
+    } catch (error) {
+      console.error('Error general al procesar la lista de cabañas:', error);
+    }
+  };
 
   const fetchServices = async () => {
     const res = await fetch('/api/services');
     const data = await res.json();
     if (data.length > 0) setServices(data);
   };
+
+  useEffect(() => {
+    const status = searchParams.get('bold-tx-status');
+    const orderId = searchParams.get('bold-order-id');
+
+    if (status) {
+      setStep(6);
+    }
+
+  }, [searchParams]);
 
   useEffect(() => {
     if (step !== 1) return;
@@ -125,7 +136,7 @@ export default function ReservaFlow() {
       {/* Imagen de Fondo con Overlay */}
       <div className="fixed inset-0 z-0">
         <Image
-          src="/images/background1.jpg"
+          src="/background1.jpg"
           alt="Fondo Reserva"
           fill
           priority
@@ -214,9 +225,12 @@ export default function ReservaFlow() {
             onNext={nextStep}
           />
         )}
-
         {step === 6 && (
-          <PaymentSuccess />
+          <PaymentStatusView
+            status={searchParams.get('bold-tx-status') || ''}
+            orderId={searchParams.get('bold-order-id') || ''}
+            onRetry={() => setStep(5)} // Permite volver al checkout si falló
+          />
         )}
       </section>
     </main>

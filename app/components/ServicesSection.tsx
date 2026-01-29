@@ -18,7 +18,7 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
   return (
     <section 
       className="relative bg-fixed bg-center bg-cover text-white"
-      style={{ backgroundImage: "url('/images/background1.jpg')" }}
+      style={{ backgroundImage: "url('/background1.jpg')" }}
     >
       <div className="bg-black/60 py-20 px-6 md:px-12 lg:px-24">
         
