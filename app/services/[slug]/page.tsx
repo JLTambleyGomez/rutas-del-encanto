@@ -125,6 +125,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 "addressRegion": "Amazonas",
                 "addressCountry": "CO"
             },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": -4.1378, // Reemplaza con tus coordenadas reales
+                "longitude": -69.9406
+            }
         },
         "offers": {
             "@type": "Offer",
