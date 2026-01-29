@@ -48,10 +48,11 @@ export default function ReservaPage() {
   };
 
   // 2. Esquema de Producto/Servicio para la Reserva
-  const productJsonLd = {
+const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     "name": "Jungle Stay Reservation - Îkü Reserve",
+    "image": "https://www.reservaiku.com/cabana.jpg", // Added required field
     "description": "Reservation for eco-friendly cabins and ancestral experiences in Leticia, Amazonas.",
     "brand": {
       "@type": "Brand",
@@ -60,6 +61,9 @@ export default function ReservaPage() {
     "offers": {
       "@type": "AggregateOffer",
       "priceCurrency": "USD",
+      "lowPrice": "30", // 👈 Critical: Add your minimum price
+      "highPrice": "350", // 👈 Add your maximum price
+      "offerCount": "3", // Number of cabins/options available
       "availability": "https://schema.org/InStock"
     }
   };
