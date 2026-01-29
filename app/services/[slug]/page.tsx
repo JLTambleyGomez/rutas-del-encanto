@@ -117,7 +117,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             "sameAs": [
                 "https://www.instagram.com/amazonas_iku/" // 👈 Esto conecta tu marca
             ],
-            "image": service.images
+            "image": service.images,
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "KM 18 vía Leticia-Tarapacá", // Ajusta si tienes una dirección más exacta
+                "addressLocality": "Leticia",
+                "addressRegion": "Amazonas",
+                "addressCountry": "CO"
+            },
         },
         "offers": {
             "@type": "Offer",

@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     "@context": "https://schema.org",
     "@type": "Hotel",
     "@id": `${siteUrl}/#organization`,
-    "name": "Reserva Îkü",
+    "name": "Îkü Reserve",
     "alternateName": "Iku Amazon Reserve",
     "url": siteUrl,
     "logo": `${siteUrl}/logo.png`,
@@ -69,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     "checkoutTime": "11:00:00",
     "knowsLanguage": ["Spanish", "English"],
     "sameAs": [
-      "https://www.instagram.com/reservaiku",
+      "https://www.instagram.com/amazonas_iku",
       "https://www.facebook.com/reservaiku"
     ]
   };
