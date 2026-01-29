@@ -125,6 +125,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 "streetAddress": "KM 18 vía Leticia-Tarapacá",
                 "addressLocality": "Leticia",
                 "addressRegion": "Amazonas",
+                "postalCode": "910001", // 👈 Esto elimina el último aviso de Google
                 "addressCountry": "CO"
             },
             "geo": {
