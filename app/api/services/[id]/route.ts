@@ -16,17 +16,34 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     const existing = await prisma.service.findUnique({ where: { id } });
     if (!existing) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
 
+    // 1. Helper de Slugify
+    const slugify = (text: string) => 
+      text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .normalize('NFD') // Quita acentos (Amazonía -> amazonia)
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/\s+/g, "-")
+        .replace(/[^\w-]+/g, "");
+
     const name = (formData.get("name") as string) || existing.name;
     const description = (formData.get("description") as string) || existing.description;
     const price = formData.get("price") ? parseFloat(formData.get("price") as string) : existing.price;
     const cabanaIdsRaw = formData.get("cabanaIds") as string;
     
+    // 2. Generar el nuevo slug basado en el nombre actualizado
+    const slug = name !== existing.name ? slugify(name) : existing.slug;
+
     let imageUrl = existing.images;
     const newImageFile = formData.get("images") as File | null;
 
-    // Si hay imagen nueva, borrar anterior y subir
     if (newImageFile && newImageFile.size > 0) {
-      await deleteImage(`iku/services/${extractPublicId(existing.images)}`);
+      // Intenta extraer el publicId solo si existe la imagen
+      const publicId = extractPublicId(existing.images);
+      if (publicId) {
+        await deleteImage(`iku/services/${publicId}`);
+      }
       
       const bytes = await newImageFile.arrayBuffer();
       const buffer = Buffer.from(bytes);
@@ -41,6 +58,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       where: { id },
       data: {
         name,
+        slug, // 3. Guardamos el slug actualizado
         description,
         price,
         images: imageUrl,
@@ -52,6 +70,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
     return NextResponse.json(updated);
   } catch (error: any) {
+    console.error("Error en PUT service:", error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-
+import { getToken } from "next-auth/jwt";
 
 export async function proxy(request: NextRequest) {
 
@@ -22,28 +22,28 @@ if (pathname === "/") {
 
   }
 
-//     if (request.nextUrl.pathname === "/") {
+  const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
+  const isAdmin = token?.admin === true;
 
-//     const acceptLanguage = request.headers.get("accept-language") || "";
-//     let lang = "en"; // 🌍 fallback por defecto
+if (pathname.startsWith("/api/users")) {
+    if (!isAdmin) {
+      return NextResponse.json({ message: "No autorizado" }, { status: 401 });
+    }
+  }
 
-//     // Normalizamos a minúsculas para evitar errores
-//     const lowerLang = acceptLanguage.toLowerCase();
+const isWriteMethod = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method);
+  const isProtectedPath = pathname.startsWith("/api/services") || pathname.startsWith("/api/cabins");
 
-//     if (lowerLang.startsWith("es")) {
-//       lang = "es";
-//     } else if (lowerLang.startsWith("de")) {
-//       lang = "de";
-//     }
+  if (isProtectedPath && isWriteMethod) {
+    if (!isAdmin) {
+      return NextResponse.json({ message: "No autorizado: Se requiere rol de Admin" }, { status: 401 });
+    }
+  }
 
-// return NextResponse.redirect(new URL(`/${lang}`, request.url), { status: 308 });
-//   }
-//   return NextResponse.next();
-// }
-
-// ✅ Solo en la raíz
-
+  return NextResponse.next();
 }
+
+
 export const config = {
-  matcher: ["/"],
+   matcher: ["/","/api/:path*"],
 };

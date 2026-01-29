@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Book Your Adventure at Îkü Reserve',
     description: 'Experience the magic of the Amazon. Reserve your stay today with total security.',
-    images: [{ url: '/images/og-reserva.jpg', width: 1200, height: 630 }],
+    images: [{ url: '/cabana.jpg', width: 1200, height: 630 }],
     type: 'website',
   },
 };

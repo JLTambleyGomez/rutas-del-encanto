@@ -1,55 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-
-// 1. Helpers de Validación (Todo en el mismo archivo)
-const validateUserData = (data: any) => {
-  const errors: string[] = [];
-  const emailRegex = /^\S+@\S+\.\S+$/;
-
-  if (!data.name || typeof data.name !== 'string' || data.name.trim().length < 2) {
-    errors.push("El nombre es requerido y debe tener al menos 2 caracteres.");
-  }
-
-  if (!data.email || !emailRegex.test(data.email)) {
-    errors.push("Se requiere un email con formato válido.");
-  }
-
-  if (data.admin !== undefined && typeof data.admin !== 'boolean') {
-    errors.push("El campo 'admin' debe ser un valor booleano.");
-  }
-
-  return errors;
-};
-
-// --- HANDLERS ---
-
-export async function GET() {
-  try {
-    const users = await prisma.user.findMany({
-      orderBy: { createdAt: 'desc' }
-    });
-    return NextResponse.json(users);
-  } catch (err: any) {
-    return NextResponse.json({ message: "Error al obtener usuarios" }, { status: 500 });
-  }
-}
+import bcrypt from "bcrypt"; // Importante para encriptar
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
+    const { email, name, password, admin } = body;
 
-    // 2. Ejecutar validaciones manuales
-    const validationErrors = validateUserData(body);
-    if (validationErrors.length > 0) {
+    // 1. Validar que venga la contraseña
+    if (!password || password.length < 6) {
       return NextResponse.json(
-        { message: validationErrors.join(" ") }, 
+        { message: "La contraseña es obligatoria y debe tener al menos 6 caracteres." }, 
         { status: 400 }
       );
     }
 
-    const { email, name, admin } = body;
-
-    // 3. Verificar si el email ya existe en la DB
+    // 2. Verificar si ya existe el usuario
     const existingUser = await prisma.user.findUnique({
       where: { email: email.toLowerCase() },
     });
@@ -61,22 +27,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Crear usuario
+    // 3. ENCRIPTAR LA CONTRASEÑA (Paso vital)
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // 4. Crear el usuario con la contraseña hasheada
     const newUser = await prisma.user.create({
       data: {
         email: email.toLowerCase(),
-        name: name.trim(),
-        admin: admin === true, // Forzamos booleano
+        name: name?.trim(),
+        password: hashedPassword, // <--- Guardamos el hash, no el texto plano
+        admin: admin === true,
       },
     });
 
-    return NextResponse.json(newUser, { status: 201 });
+    // 5. No devolver la contraseña en la respuesta por seguridad
+    const { password: _, ...userWithoutPassword } = newUser;
+    return NextResponse.json(userWithoutPassword, { status: 201 });
 
   } catch (err: any) {
-    console.error("🔥 Error en POST User:", err);
-    return NextResponse.json(
-      { message: "Error interno del servidor" }, 
-      { status: 500 }
-    );
+    console.error("🔥 Error:", err);
+    return NextResponse.json({ message: "Error interno" }, { status: 500 });
   }
 }

@@ -136,7 +136,7 @@ export default function ReservaFlow() {
       {/* Imagen de Fondo con Overlay */}
       <div className="fixed inset-0 z-0">
         <Image
-          src="/background1.jpg"
+          src="/amazonas.jpg"
           alt="Fondo Reserva"
           fill
           priority

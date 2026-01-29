@@ -11,7 +11,7 @@ const About = ({ id }: AboutProps) => {
       {/* Background Image con Overlay */}
       <div className="absolute inset-0 -z-10">
         <Image
-          src="/background.jpg"
+          src="/amazonas.jpg"
           alt="Rainforest background"
           fill
           priority

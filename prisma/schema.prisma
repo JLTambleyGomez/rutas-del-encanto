@@ -16,13 +16,12 @@ datasource db {
 }
 
 model User {
-  id         Int        @id @default(autoincrement()) 
-  email      String     @unique 
-  name       String?    
-   image      String?
-  admin      Boolean    @default(false) 
-  createdAt  DateTime   @default(now()) 
-  updatedAt  DateTime   @updatedAt 
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String   // 👈 Añadimos este campo
+  admin     Boolean  @default(false)
+  createdAt DateTime @default(now())
 }
 
 model Cabana {

@@ -2,22 +2,33 @@
 import { useState, useEffect } from 'react';
 import { 
   Plus, Edit2, Trash2, LayoutDashboard, Utensils, 
-  Home, EyeOff, Eye, ClipboardList 
+  Home, EyeOff, Eye, ClipboardList ,LogOut
 } from 'lucide-react';
-
+import { signOut, useSession } from 'next-auth/react'; // Importa esto
 // Componentes locales
 import AdminServiceForm from '@/app/components/AdminServiceForm';
 import AdminCabanaForm from '@/app/components/AdminCabanaForm';
 import AdminCalendar from '@/app/components/AdminCalendar';
+import { useRouter } from 'next/navigation'; // Importa el rout er
+
 
 export default function AdminPage() {
+    const { data: session, status } = useSession();
   const [activeTab, setActiveTab] = useState<'services' | 'cabanas' | 'bookings'>('bookings');
   const [services, setServices] = useState([]);
   const [cabanas, setCabanas] = useState([]);
-  
+const router = useRouter();  
   // Estados para Modales
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
+useEffect(() => {
+  // Si terminó de cargar y no hay sesión O la sesión no tiene rol admin
+  if (status === "unauthenticated" || (status === "authenticated" && !session?.user?.admin)) {
+    router.push('/login');
+  }
+}, [status, session, router]);
+
+
 
   const fetchData = async () => {
     try {
@@ -56,10 +67,24 @@ export default function AdminPage() {
     });
     fetchData();
   };
-
+  if (status === "loading") return <div className="bg-black h-screen flex items-center justify-center text-lime-400">Loading Access...</div>
+  if (!session) return null;
   return (
     <div className="min-h-screen mt-20 bg-black text-white p-6 md:p-12">
       {/* HEADER */}
+      <div className="flex justify-end mb-4">
+          <div className="bg-zinc-900 px-4 py-2 rounded-full border border-white/5 flex items-center gap-4">
+             <span className="text-xs text-slate-400">Admin: <b className="text-white">{session.user?.name}</b></span>
+             <button 
+               onClick={() => signOut()} 
+               className="text-slate-400 hover:text-red-500 transition-colors"
+               title="Sign Out"
+             >
+               <LogOut size={16} />
+             </button>
+          </div>
+       </div>
+
       <header className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 border-b border-white/10 pb-6 gap-4">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-3">

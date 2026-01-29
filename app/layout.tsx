@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteUrl, telephone } from "@/lib/seo";
 import AOSProvider from "@/app/AOSProvider";
+import { Providers } from "@/app/AuthProvider";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { prisma } from "@/lib/prisma";
@@ -82,7 +83,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <Navbar dynamicServices={services} />
         <AOSProvider>
+          <Providers>
           {children}
+          </Providers>
         </AOSProvider>
         <Footer id="contact" />
       </body>
