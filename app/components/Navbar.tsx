@@ -29,6 +29,7 @@ const Navbar = ({ dynamicServices = [] }: { dynamicServices?: Service[] }) => {
     { name: 'Best time to visit', href: '/travel-guide/best-time' },
     { name: 'Wildlife Guide', href: '/travel-guide/wildlife' },
     { name: 'Safety & Health', href: '/travel-guide/safety-health' },
+    { name: 'Practical Info', href: '/travel-guide/practical-info' },
 
   ];
 
