@@ -169,7 +169,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                         </nav>
 
                         <h1 className="text-5xl font-bold mb-6 text-lime-400">{service.name}</h1>
-                        <p className="text-2xl font-semibold mb-4 text-white">${service.price} USD</p>
+                        <p className="text-2xl font-semibold mb-4 text-white">${service.price} COP</p>
 
                         <article
                             itemProp="description"
