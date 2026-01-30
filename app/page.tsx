@@ -12,12 +12,12 @@ export const metadata: Metadata = {
   title: "Îkü Reserve | Eco-Lodges, Tours & Amazon Logistics in Leticia",
   description: "Experience the Amazon with Îkü Reserve. We manage your full itinerary: Pink Dolphin watching, Triple Frontier, Zip-lining, Kayaking, and seamless jungle logistics.",
   keywords: [
-    "Amazon Eco-lodge", 
-    "Leticia Colombia Cabins", 
-    "Sustainable Tourism Amazon", 
+    "Amazon Eco-lodge",
+    "Leticia Colombia Cabins",
+    "Sustainable Tourism Amazon",
     "Leticia transport logistics",
     "Pink Dolphin watching Leticia",
-    "Triple Frontier Amazon tour", 
+    "Triple Frontier Amazon tour",
     "Puerto Nariño day trip",
     "Jungle trekking Leticia",
     "Zip-lining Amazon",
@@ -41,9 +41,9 @@ async function getData() {
     prisma.cabana.findMany({ where: { active: true } }),
     prisma.service.findMany({ include: { cabanas: true } }),
   ]);
-  return { 
-    cabins: cabins ?? [], 
-    services: services ?? [] 
+  return {
+    cabins: cabins ?? [],
+    services: services ?? []
   };
 }
 
@@ -59,10 +59,13 @@ export default async function HomePage() {
     "description": "Luxury eco-friendly cabins in Leticia. We manage your full Amazon adventure: tours, activities, and reliable jungle transportation.",
     "url": siteUrl,
     "telephone": telephone,
+    "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Kilómetro 18, Sector El Pichuna", // Aquí va la descripción de la ubicación
       "addressLocality": "Leticia",
       "addressRegion": "Amazonas",
+      "postalCode": "910001", // Código postal general para Leticia, Amazonas
       "addressCountry": "CO"
     },
     "geo": {
