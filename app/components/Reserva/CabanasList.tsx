@@ -4,7 +4,7 @@ import { useState, useMemo } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import Image from 'next/image';
 import { toast, ToastContainer } from 'react-toastify';
-import { ArrowLeft, ArrowRight, XCircle, Users, CheckCircle2 } from 'lucide-react'; // Usamos Lucide para iconos consistentes
+import { ArrowLeft, ArrowRight, XCircle, Users } from 'lucide-react';
 import 'swiper/css';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -43,12 +43,12 @@ export default function CabanasList({
   const handleSelectCabana = (cabana: Cabana) => {
     const alreadySelected = selectedCabanas.some(s => s.id === cabana.id);
     if (alreadySelected) {
-      toast.info('Esta cabaña ya está seleccionada.');
+      toast.info('This cabin is already selected.');
       return;
     }
 
     if (assignedPeople >= numberOfPeople) {
-      toast.success('¡Ya tienes capacidad suficiente!');
+      toast.success('You already have enough capacity!');
       return;
     }
 
@@ -57,13 +57,13 @@ export default function CabanasList({
 
     setSelectedCabanas(newSelection);
     if (newAssignedPeople >= numberOfPeople) {
-      toast.success('¡Capacidad completa!');
+      toast.success('Capacity reached!');
     }
   };
 
   const handleRemoveCabana = (cabanaId: number) => {
     setSelectedCabanas(selectedCabanas.filter(c => c.id !== cabanaId));
-    toast.info('Cabaña eliminada.');
+    toast.info('Cabin removed.');
   };
 
   const handleBackAction = () => {
@@ -77,18 +77,18 @@ export default function CabanasList({
       <ToastContainer theme="dark" position="top-center" />
       
       <div className="max-w-4xl mx-auto px-6 pt-10">
-        {/* Botón Volver */}
+        {/* Back Button */}
         <button 
           onClick={handleBackAction}
           className="group flex items-center gap-2 text-stone-400 hover:text-lime-400 transition-colors mb-8"
         >
           <ArrowLeft className="group-hover:-translate-x-1 transition-transform" />
-          <span className="uppercase tracking-widest text-xs font-bold">Volver al calendario</span>
+          <span className="uppercase tracking-widest text-xs font-bold">Back to calendar</span>
         </button>
 
-        <h2 className="text-4xl md:text-5xl font-serif font-light mb-12">Elige tu <span className="italic text-lime-400">refugio</span></h2>
+        <h2 className="text-4xl md:text-5xl font-serif font-light mb-12">Choose your <span className="italic text-lime-400">refuge</span></h2>
 
-        {/* Listado de Cabañas */}
+        {/* Cabins Listing */}
         <div className="grid gap-12">
           {cabanas.map((cabana) => {
             const isSelected = selectedCabanas.some(s => s.id === cabana.id);
@@ -100,7 +100,7 @@ export default function CabanasList({
                 }`}
               >
                 <div className="flex flex-col lg:flex-row">
-                  {/* Slider de Imágenes */}
+                  {/* Image Slider */}
                   <div className="lg:w-1/2 h-72 lg:h-auto relative">
                     <Swiper spaceBetween={0} slidesPerView={1} loop={cabana.images.length > 1} className="h-full w-full">
                       {cabana.images.map((image, index) => (
@@ -118,7 +118,7 @@ export default function CabanasList({
                     </Swiper>
                   </div>
 
-                  {/* Detalles */}
+                  {/* Details */}
                   <div className="lg:w-1/2 p-8 lg:p-10 flex flex-col justify-between">
                     <div>
                       <div className="flex justify-between items-start mb-4">
@@ -159,11 +159,11 @@ export default function CabanasList({
         </div>
       </div>
 
-      {/* Footer Fijo con Resumen de Selección */}
+      {/* Sticky Footer with Selection Summary */}
       <div className="fixed bottom-0 left-0 w-full bg-stone-950/80 backdrop-blur-xl border-t border-white/10 z-50 p-6 shadow-2xl">
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           
-          {/* Indicador de Capacidad */}
+          {/* Capacity Indicator */}
           <div className="flex flex-col items-center md:items-start gap-2">
             <p className="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-bold">Group Capacity</p>
             <div className="flex gap-2">
@@ -178,7 +178,7 @@ export default function CabanasList({
             </div>
           </div>
 
-          {/* Cabañas Seleccionadas (Chips) */}
+          {/* Selected Cabins (Chips) */}
           <div className="flex flex-wrap justify-center gap-2">
             {selectedCabanas.map((cab) => (
               <div key={cab.id} className="flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-xs animate-in fade-in zoom-in">
@@ -190,7 +190,7 @@ export default function CabanasList({
             ))}
           </div>
 
-          {/* Botón Siguiente */}
+          {/* Next Button */}
           <button 
             disabled={assignedPeople < numberOfPeople}
             onClick={onNext}

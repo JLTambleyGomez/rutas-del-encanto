@@ -44,7 +44,8 @@ export default function ServicesPicker({
     selectedServices.find(s => s.name.toLowerCase() === serviceName.toLowerCase())?.quantity || 0;
 
   const updateQuantity = (service: any, delta: number) => {
-    const extendedServices = ['desayuno', 'pesca', "caminata"];
+    // Keywords to allow one extra unit (e.g., breakfast on check-out day)
+    const extendedServices = ['breakfast', 'fishing', 'trek', 'hiking', 'walk'];
     const max = extendedServices.some(keyword =>
       service.name.toLowerCase().includes(keyword)
     ) ? nightsCount + 1 : nightsCount;
@@ -70,10 +71,10 @@ export default function ServicesPicker({
   return (
     <div className="min-h-screen flex flex-col items-center justify-center py-24 px-4 sm:px-6">
       <div className="text-center mb-10 animate-in fade-in slide-in-from-top-4 duration-700">
-        <h2 className="text-4xl md:text-5xl font-serif italic text-white mb-3">Servicios Adicionales</h2>
+        <h2 className="text-4xl md:text-5xl font-serif italic text-white mb-3">Additional Services</h2>
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/10 text-lime-400 text-sm backdrop-blur-md">
           <Info size={14} />
-          <span>Para {numberOfPeople} personas durante {nightsCount} {nightsCount === 1 ? 'noche' : 'noches'}</span>
+          <span>For {numberOfPeople} guests during {nightsCount} {nightsCount === 1 ? 'night' : 'nights'}</span>
         </div>
       </div>
 
@@ -145,7 +146,7 @@ export default function ServicesPicker({
           <div className="relative w-full max-w-4xl h-[70vh]">
             <Image 
               src={zoomedImage} 
-              alt="Zoom" 
+              alt="Zoomed view" 
               fill 
               className="object-contain rounded-2xl" 
             />
@@ -164,7 +165,7 @@ export default function ServicesPicker({
             strokeWidth={1} 
             className="text-stone-500 group-hover:text-white transition-all group-hover:scale-110" 
           />
-          <span className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-bold">Volver</span>
+          <span className="text-[10px] uppercase tracking-[0.3em] text-stone-500 font-bold">Back</span>
         </button>
 
         <button 
@@ -176,7 +177,7 @@ export default function ServicesPicker({
             strokeWidth={1} 
             className="text-lime-500 group-hover:text-lime-400 transition-all group-hover:scale-110" 
           />
-          <span className="text-[10px] uppercase tracking-[0.3em] text-lime-500 font-bold">Siguiente</span>
+          <span className="text-[10px] uppercase tracking-[0.3em] text-lime-500 font-bold">Next</span>
         </button>
       </div>
     </div>
