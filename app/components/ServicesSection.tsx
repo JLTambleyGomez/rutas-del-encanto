@@ -17,7 +17,7 @@ interface ServicesSectionProps {
 
 export default function ServicesSection({ services }: ServicesSectionProps) {
   return (
-    <section 
+    <section id="services"
       className="relative bg-fixed bg-center bg-cover text-white"
       style={{ backgroundImage: "url('/amazonas.jpg')" }}
     >

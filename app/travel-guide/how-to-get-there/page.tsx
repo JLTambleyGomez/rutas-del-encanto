@@ -65,7 +65,8 @@ export default function HowToGetThere() {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": siteUrl },
-        { "@type": "ListItem", "position": 2, "name": "How to get there", "item": `${siteUrl}/how-to-get-there` }
+        { "@type": "ListItem", "position": 2, "name": "Travel Guide", "item": `${siteUrl}/travel-guide` },
+        { "@type": "ListItem", "position": 3, "name": "How to get there", "item": `${siteUrl}/travel-guide/how-to-get-there` }
       ]
     },
     {

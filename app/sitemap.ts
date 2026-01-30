@@ -25,11 +25,43 @@ const staticPages: MetadataRoute.Sitemap = [
       priority: 0.9, // Prioridad alta para captar donantes
     },
     {
-      url: `${baseUrl}/how-to-get-there`,
+      url: `${baseUrl}/travel-guide/how-to-get-there`,
       lastModified: new Date(),
-      changeFrequency: 'yearly',
+      changeFrequency: 'monthly',
       priority: 0.7,
     },
+ {
+      url: `${baseUrl}/travel-guide/what-to-pack`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+     {
+      url: `${baseUrl}/travel-guide/best-time`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+     {
+      url: `${baseUrl}/travel-guide/wildlife`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+     {
+      url: `${baseUrl}/travel-guide/safety-health`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+     {
+      url: `${baseUrl}/travel-guide/practical-info`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+
+
     {
       url: `${baseUrl}/privacy`, // Genera confianza técnica
       lastModified: new Date(),
