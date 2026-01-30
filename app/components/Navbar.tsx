@@ -19,6 +19,7 @@ const Navbar = ({ dynamicServices = [] }: { dynamicServices?: Service[] }) => {
     { name: 'Home', href: '/' },
     { name: 'IKU Project', href: '/#about' }, // Usar /# para asegurar que funcione desde otras páginas
     { name: 'Donation', href: '/donation' }, // Nuevo link de donación
+    { name: 'How to get there', href: '/how-to-get-there' },
     { name: 'Contact', href: '/#contact' },
   ];
 

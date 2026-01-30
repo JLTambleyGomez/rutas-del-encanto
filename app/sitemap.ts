@@ -25,6 +25,12 @@ const staticPages: MetadataRoute.Sitemap = [
       priority: 0.9, // Prioridad alta para captar donantes
     },
     {
+      url: `${baseUrl}/how-to-get-there`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/privacy`, // Genera confianza técnica
       lastModified: new Date(),
       changeFrequency: 'yearly',

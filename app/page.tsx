@@ -6,6 +6,7 @@ import PuzzleGallery from "./components/PuzzleGallery";
 import ServicesSection from "./components/ServicesSection";
 import Founders from "./components/Founders";
 import ExtraServices from "./components/ExtraServices";
+import ArrivalExperience from "./components/ArrivalExperience";
 import { siteUrl, telephone } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -171,6 +172,7 @@ export default async function HomePage() {
       <PuzzleGallery />
       <ServicesSection services={services} />
       <ExtraServices />
+      <ArrivalExperience />
       <Founders />
     </main>
   );
