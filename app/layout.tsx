@@ -4,6 +4,7 @@ import AOSProvider from "@/app/AOSProvider";
 import { Providers } from "@/app/AuthProvider";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { prisma } from "@/lib/prisma";
 import "./globals.css";
 
@@ -53,7 +54,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       "latitude": "-4.0954",
       "longitude": "-70.0163"
     },
-    "hasMap": "https://maps.app.goo.gl/4xPbkkPCLaa98pfw8",
+    "hasMap": "https://maps.app.goo.gl/uhqu7wgQP1sCcGAR9",
+
     "starRating": {
       "@type": "Rating",
       "ratingValue": "5"
@@ -87,6 +89,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
           </Providers>
         </AOSProvider>
+        <SpeedInsights />
         <Footer id="contact" />
       </body>
     </html>
