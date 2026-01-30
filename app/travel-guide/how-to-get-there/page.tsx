@@ -83,14 +83,19 @@ export default function HowToGetThere() {
   return (
     <main className="pt-32 pb-20 bg-stone-950 text-white px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      
+
       <div className="max-w-4xl mx-auto">
-        {/* Breadcrumb Visual */}
+
+
+        {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-stone-500 mb-8 font-bold">
           <Link href="/" className="hover:text-lime-400 transition-colors">Home</Link>
           <ChevronRight size={10} />
+          <span className="text-stone-500">Travel Guide</span>
+          <ChevronRight size={10} />
           <span className="text-stone-300">How to get there</span>
         </nav>
+
 
         <h1 className="text-5xl md:text-6xl font-black uppercase tracking-tighter mb-8 leading-none">
           The Journey to <span className="text-lime-400">Paradise</span>
