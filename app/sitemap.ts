@@ -69,12 +69,6 @@ const staticPages: MetadataRoute.Sitemap = [
 
 
     {
-      url: `${baseUrl}/privacy`, // Genera confianza técnica
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
       url: `${baseUrl}/terms`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
