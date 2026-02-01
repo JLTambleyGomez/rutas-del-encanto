@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from "@/lib/prisma";
-import { siteUrl } from '@/lib/seo';
+import { siteUrl,telephone} from '@/lib/seo';
 
 export async function POST(req: NextRequest) {
   try {
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
                   <p style="margin: 5px 0;"><strong>Order ID:</strong> ${booking.orderId}</p>
                 </div>
 
-                <p>Our team is already preparing everything for your arrival. If you have any questions or need special assistance, please reply to this email.</p>
+                <p>Our team is already preparing everything for your arrival. If you have any questions or need special assistance, contact us at whatsapp: <strong>${telephone}</strong>.</p>
                 
                 <p style="margin-top: 30px;">See you in the Amazon,</p>
                 <p style="font-weight: bold; color: #a3e635;">Îkü Amazonas Team</p>

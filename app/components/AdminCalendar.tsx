@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import { EventInput } from '@fullcalendar/core';
@@ -10,43 +10,64 @@ export default function AdminCalendar() {
   const [events, setEvents] = useState<EventInput[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Colores vibrantes para que resalten en el fondo oscuro
   const calendarColors = ['#3b82f6', '#f59e0b', '#a855f7', '#10b981', '#ef4444'];
   const calendarLabels = ['iku-C1', 'Booking', 'Airbnb', 'iku-C2', 'iku-C3'];
 
+  const calendarIds = useMemo(() => [
+    process.env.NEXT_PUBLIC_CALENDAR_ID_CABANA1,
+    process.env.NEXT_PUBLIC_ICAL_CALENDAR_BOOKING_CABANA1,
+    process.env.NEXT_PUBLIC_ICAL_CALENDAR_AIRNB_CABANA1,
+    process.env.NEXT_PUBLIC_CALENDAR_ID_CABANA2,
+    process.env.NEXT_PUBLIC_CALENDAR_ID_CABANA3,
+  ], []);
+
   useEffect(() => {
-    const loadData = async () => {
+    const loadAllCalendars = async () => {
+      setLoading(true);
       try {
-        const res = await fetch('/api/bookings');
-        const data = await res.json();
-        console.log(data)
-        if (data.googleEvents) {
-          const allEvents: EventInput[] = [];
-          data.googleEvents.forEach((cal: any, i: number) => {
-            const calEvents = cal.items.map((e: any) => ({
-              id: e.id,
-              title: `[${calendarLabels[i] || 'Ext'}] ${e.summary || 'Reserved'}`,
-              start: e.start.dateTime || e.start.date,
-              end: e.end.dateTime || e.end.date,
-              backgroundColor: calendarColors[i],
-              borderColor: 'transparent',
-              textColor: '#ffffff', // Forzamos texto blanco en eventos
-            }));
-            allEvents.push(...calEvents);
-          });
-          setEvents(allEvents);
-        }
+        const allEventsResults = await Promise.all(
+          calendarIds.map(async (id, index) => {
+            if (!id) return [];
+            try {
+              const res = await fetch(`/api/calendar?calendarId=${encodeURIComponent(id)}`);
+              if (!res.ok) return [];
+              const data = await res.json();
+              
+              if (!Array.isArray(data)) return [];
+
+              return data.map((e: any) => ({
+                // Usamos un ID único combinando el index para evitar colisiones
+                id: `${index}-${e.id}`, 
+                title: `[${calendarLabels[index] || 'Ext'}] ${e.summary || 'Reserved'}`,
+                // NORMALIZACIÓN: FullCalendar prefiere strings planos 'YYYY-MM-DD' o ISO
+                start: e.start?.dateTime || e.start?.date || e.start,
+                end: e.end?.dateTime || e.end?.date || e.end,
+                backgroundColor: calendarColors[index],
+                borderColor: 'transparent',
+                textColor: '#ffffff',
+                display: 'block' // Asegura que se renderice como bloque sólido
+              }));
+            } catch (err) {
+              console.error(`Error en fetch de ${id}:`, err);
+              return [];
+            }
+          })
+        );
+
+        const flatEvents = allEventsResults.flat();
+        setEvents(flatEvents);
       } catch (err) {
-        console.error('Error loading calendar:', err);
+        console.error('Error general:', err);
       } finally {
         setLoading(false);
       }
     };
-    loadData();
-  }, []);
+
+    loadAllCalendars();
+  }, [calendarIds]);
 
   if (loading) return (
-    <div className="flex flex-col items-center justify-center p-20">
+    <div className="flex flex-col items-center justify-center p-20 bg-zinc-900 rounded-[2rem]">
       <Loader2 className="animate-spin text-lime-400 w-10 h-10 mb-4" />
       <p className="text-stone-400 font-mono text-xs uppercase tracking-widest">Syncing Calendars...</p>
     </div>
@@ -55,37 +76,31 @@ export default function AdminCalendar() {
   return (
     <div className="admin-calendar-container bg-zinc-900 p-6 rounded-[2rem] border border-white/10 shadow-2xl">
       <style jsx global>{`
-        /* Forzar colores de texto para que se vean en fondo oscuro */
+        /* Ajuste de altura mínima para asegurar visibilidad */
+        .fc { min-height: 600px; }
         .admin-calendar-container .fc {
-          color: #e2e8f0 !important; /* Texto general gris claro */
+          color: #e2e8f0 !important;
           --fc-border-color: rgba(255, 255, 255, 0.1);
           --fc-button-bg-color: #27272a;
           --fc-button-border-color: rgba(255, 255, 255, 0.1);
           --fc-button-hover-bg-color: #3f3f46;
-          --fc-today-bg-color: rgba(163, 230, 53, 0.1); /* Lime-500 con opacidad */
+          --fc-today-bg-color: rgba(163, 230, 53, 0.2);
         }
         .admin-calendar-container .fc-col-header-cell-cushion,
         .admin-calendar-container .fc-daygrid-day-number {
-          color: #f8fafc !important; /* Números de días y cabeceras en blanco */
+          color: #f8fafc !important;
           text-decoration: none !important;
-          padding: 8px !important;
+          padding: 5px !important;
         }
         .admin-calendar-container .fc-toolbar-title {
-          color: #a3e635 !important; /* Título en color Lima */
-          font-family: serif;
-          font-style: italic;
-        }
-        .admin-calendar-container .fc-button-primary:disabled {
-          background-color: #18181b !important;
-          opacity: 0.5;
-        }
-        .admin-calendar-container .fc-event-title {
-          font-weight: 600 !important;
-          font-size: 0.75rem !important;
+          color: #a3e635 !important;
+          font-family: serif; font-style: italic;
         }
       `}</style>
 
+      {/* La key={events.length} fuerza al componente a reconstruirse cuando llegan los datos */}
       <FullCalendar
+        key={events.length} 
         plugins={[dayGridPlugin]}
         initialView="dayGridMonth"
         events={events}
@@ -95,10 +110,9 @@ export default function AdminCalendar() {
           center: 'title',
           right: 'dayGridMonth'
         }}
-        eventClassNames="rounded-md px-2 py-0.5 border-none shadow-md"
+        eventClassNames="rounded-md px-2 py-0.5 border-none shadow-md text-[10px]"
       />
       
-      {/* Legend */}
       <div className="mt-8 flex flex-wrap gap-4 pt-6 border-t border-white/5">
         {calendarLabels.map((label, i) => (
           <div key={label} className="flex items-center gap-2 bg-black/40 px-3 py-1.5 rounded-full border border-white/5">
