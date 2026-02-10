@@ -90,14 +90,45 @@ const About = ({ id }: AboutProps) => {
           </div>
         </div>
 
-        {/* CTA FINAL */}
-        <div className="text-center mt-12" data-aos="fade-up">
-          <Link 
-            href="/reserva" 
-            className="inline-block bg-lime-400 hover:bg-lime-300 text-slate-950 px-10 py-4 text-xl font-bold rounded-full transition-all duration-300 hover:scale-105 shadow-[0_0_20px_rgba(163,230,53,0.3)]"
-          >
-            Book Your Cabin
-          </Link>
+  <div className="mt-20 p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-lg max-w-3xl mx-auto text-center" data-aos="zoom-in">
+          <h3 className="text-2xl font-bold mb-6">Choose your way to stay</h3>
+          
+          <div className="flex flex-col md:flex-row items-stretch justify-center gap-6">
+            
+            {/* Opción Web Directa */}
+            <Link 
+              href="/reserva" 
+              className="flex-1 flex flex-col items-center justify-center bg-lime-400 hover:bg-lime-300 text-slate-950 p-6 rounded-2xl transition-all duration-300 hover:scale-105 shadow-lg group"
+            >
+              <span className="text-sm font-bold uppercase tracking-widest mb-1">Direct Booking</span>
+              <span className="text-2xl font-black">SAVE 5% OFF</span>
+              <span className="mt-2 text-xs font-medium opacity-80 italic">Secure payment via website</span>
+            </Link>
+
+            {/* Opción Airbnb */}
+            <a 
+              href="TU_LINK_DE_AIRBNB"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex flex-col items-center justify-center bg-white/10 hover:bg-white/20 text-white p-6 rounded-2xl border border-white/20 transition-all"
+            >
+              <span className="text-xs uppercase tracking-widest mb-3 opacity-70">Or book via</span>
+              <Image 
+                src="/airbnb-logo.png" // Asegúrate de tener este logo en public/
+                alt="Airbnb"
+                width={100}
+                height={32}
+                className="brightness-0 invert opacity-80"
+              />
+              <span className="mt-2 text-[10px] opacity-50 italic text-center">Standard platform rates apply</span>
+            </a>
+            
+          </div>
+
+          <p className="mt-6 text-slate-400 text-sm">
+            Interested in <strong>spiritual healings</strong> or <strong>mystical conversations</strong>? 
+            <br className="hidden md:block"/> Let us know in your booking notes.
+          </p>
         </div>
 
       </div>

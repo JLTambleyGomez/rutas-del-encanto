@@ -20,6 +20,7 @@ export default function Checkout({
     onNext
 }: any) {
     const [isScriptLoaded, setIsScriptLoaded] = useState(false);
+    const [subTotal, setSubTotal] = useState(0);
 
     // 1. Cargar el SDK de Bold dinámicamente
     useEffect(() => {
@@ -46,7 +47,8 @@ export default function Checkout({
     const totalPrice = useMemo(() => {
         const cabanasSubtotal = selectedCabanas.reduce((acc: number, cabana: any) => acc + (nights * cabana.pricePerNight * numberOfPeople), 0);
         const servicesSubtotal = selectedServices.reduce((acc: number, s: any) => acc + (s.price * s.quantity * numberOfPeople), 0);
-        return cabanasSubtotal + servicesSubtotal;
+        setSubTotal(cabanasSubtotal + servicesSubtotal);
+        return (cabanasSubtotal + servicesSubtotal) * 0.95
     }, [selectedCabanas, selectedServices, nights, numberOfPeople]);
 
     // 2. Función para abrir Bold Corregida
@@ -78,17 +80,17 @@ export default function Checkout({
             const { signature } = await res.json();
 
             await fetch('/api/bookings', {
-            method: 'POST',
-            body: JSON.stringify({
-                orderId,
-                cabanaId,
-                amount,
-                userEmail: userData.email,
-                userName: userData.name,
-                startDate: selectedDates.startDate,
-                endDate: selectedDates.endDate,
-            })
-        });
+                method: 'POST',
+                body: JSON.stringify({
+                    orderId,
+                    cabanaId,
+                    amount,
+                    userEmail: userData.email,
+                    userName: userData.name,
+                    startDate: selectedDates.startDate,
+                    endDate: selectedDates.endDate,
+                })
+            });
 
             const checkout = new window.BoldCheckout({
                 orderId: orderId,
@@ -97,7 +99,7 @@ export default function Checkout({
                 apiKey: process.env.NEXT_PUBLIC_BOLD_API_KEY,
                 integritySignature: signature,
                 description: `Reserva Cabaña ${selectedCabanas[0]?.name}`,
-              metadata: { reference: orderId },
+                metadata: { reference: orderId },
                 onResponse: (response: any) => {
                     if (response.status === 'approved') onNext();
                 }
@@ -136,11 +138,26 @@ export default function Checkout({
                         </div>
                     </div>
 
+                    {/* PANEL IZQUIERDO: RESUMEN ACTUALIZADO */}
                     <div className="mt-12 pt-8 border-t border-stone-200">
+                        <div className="flex justify-between items-end mb-2">
+                            <div>
+                                <p className="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Subtotal</p>
+                                <span className="text-xl text-stone-500 line-through decoration-red-400">
+                                    ${subTotal.toLocaleString()}
+                                </span>
+                            </div>
+                            <div className="text-right">
+                                <span className="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded-full font-bold">
+                                    -5% WEB DISCOUNT
+                                </span>
+                            </div>
+                        </div>
+
                         <p className="text-[10px] uppercase tracking-widest text-stone-400 mb-1 font-bold">Total COP</p>
                         <div className="flex items-baseline gap-2">
                             <span className="text-5xl font-black text-stone-900 tracking-tighter">
-                                ${(totalPrice).toLocaleString()}
+                                ${totalPrice.toLocaleString()}
                             </span>
                         </div>
                     </div>

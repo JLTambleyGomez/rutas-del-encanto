@@ -43,7 +43,7 @@ export default function TermsPage() {
                     <h2 className="text-2xl font-semibold text-white mb-4">1. Booking and Payments</h2>
                     <p className="text-slate-300">
                         By booking a stay at Îkü Amazon Reserve, you agree to pay the total amount specified during the checkout process.
-                        Payments are processed securely via Bold or PayPal. Your reservation is only confirmed once the payment is successfully processed.
+                        Payments are processed securely via Bold. Your reservation is only confirmed once the payment is successfully processed.
                     </p>
                 </section>
 

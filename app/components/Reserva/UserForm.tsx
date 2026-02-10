@@ -168,7 +168,7 @@ export default function UserForm({
             <div className="space-y-4 text-stone-400 text-sm max-h-[60vh] overflow-y-auto pr-4 custom-scrollbar">
               <section>
                 <h4 className="text-white font-bold mb-1">1. Booking and Payments</h4>
-                <p>Reservations are confirmed only after successful payment via Bold or PayPal.</p>
+                <p>Reservations are confirmed only after successful payment via Bold.</p>
               </section>
               
               <section>

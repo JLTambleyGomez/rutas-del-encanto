@@ -69,7 +69,6 @@ const Footer = ({ id }: FooterProps) => {
             <a href="https://instagram.com/amazonas_iku" target="_blank" className="text-slate-400 hover:text-lime-400 transition-colors">
                 Instagram
             </a>
-            {/* Aquí podrías poner iconos pequeños de PayPal/Visa para generar confianza visual */}
         </div>
         
         <p className="text-xs text-slate-500">

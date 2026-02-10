@@ -27,7 +27,7 @@ export default function PrivacyPage() {
         <section className="mb-10">
           <h2 className="text-2xl font-semibold text-white mb-4">2. Payment Security</h2>
           <p className="text-slate-300">
-            We do not store your credit card information on our servers. All payments are processed through <strong>Bold</strong> or <strong>PayPal</strong>, which are PCI-DSS compliant. Your financial data is encrypted and handled only by these secure providers.
+            We do not store your credit card information on our servers. All payments are processed through <strong>Bold</strong>, PCI-DSS compliant. Your financial data is encrypted and handled only by these secure providers.
           </p>
         </section>
 
