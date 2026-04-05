@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { uploadImage } from "@/lib/cloudinary/cloudinaryService";
 
-// Helper Base64 consistente con tus otros módulos
+// Helper para Cloudinary
 const uploadIfFile = async (file: File | null, folder: string) => {
   if (!file || !(file instanceof File) || file.size === 0) return null;
   const bytes = await file.arrayBuffer();
@@ -13,13 +13,13 @@ const uploadIfFile = async (file: File | null, folder: string) => {
   );
 };
 
-// Helper para generar slugs
-const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, "-");
+const slugify = (text: string) => 
+  text.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, "-").replace(/[^\w-]+/g, "");
 
 export async function GET() {
   try {
     const services = await prisma.service.findMany({
-      include: { cabanas: true },
+      orderBy: { createdAt: 'desc' }
     });
     return NextResponse.json(services);
   } catch (error: any) {
@@ -32,26 +32,21 @@ export async function POST(req: NextRequest) {
     const formData = await req.formData();
     const name = formData.get("name") as string;
     const description = formData.get("description") as string;
-    const price = parseFloat(formData.get("price") as string);
-    const cabanaIdsRaw = formData.get("cabanaIds") as string;
-    const cabanaIds: number[] = cabanaIdsRaw ? JSON.parse(cabanaIdsRaw) : [];
-    
-    const imageFile = formData.get("images") as File | null;
+    const category = formData.get("category") as string;
+    const active = formData.get("active") === "true";
+    const imageFile = formData.get("image") as File | null;
 
-    // Subir imagen
-    const uploaded = await uploadIfFile(imageFile, "iku/services");
-    if (!uploaded) return NextResponse.json({ error: "Imagen requerida" }, { status: 400 });
+    // Subida a Cloudinary en carpeta de la agencia
+    const uploaded = await uploadIfFile(imageFile, "encanto/services");
 
     const newService = await prisma.service.create({
       data: {
         name,
         description,
+        category,
+        active,
         slug: slugify(name),
-        price,
-        images: uploaded.url,
-        cabanas: {
-          connect: cabanaIds.map(id => ({ id })),
-        },
+        image: uploaded?.url || null,
       },
     });
 

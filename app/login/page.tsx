@@ -40,7 +40,7 @@ export default function LoginPage() {
           <div className="bg-lime-500/20 p-4 rounded-full mb-4">
             <TreeDeciduous className="text-lime-400 w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">IKU Reserve</h2>
+          <h2 className="text-2xl font-bold text-white tracking-tight">Rutas del Encanto</h2>
           <p className="text-slate-400 text-sm">Administrative Access</p>
         </div>
 
@@ -58,7 +58,7 @@ export default function LoginPage() {
               <input 
                 type="email" 
                 className="w-full bg-black/50 border border-white/5 rounded-2xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-lime-500 transition-all"
-                placeholder="admin@ikuamazonas.com"
+                placeholder="admin@rutasdelencanto.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

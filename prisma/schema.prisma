@@ -1,63 +1,50 @@
-
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// This is your Prisma schema file
 
 generator client {
   provider = "prisma-client"
   output   = "../lib/generated/prisma"
 }
 
-
 datasource db {
   provider = "postgresql"
 }
 
+// 1. Usuarios / Admin
 model User {
   id        Int      @id @default(autoincrement())
   email     String   @unique
   name      String?
-  password  String   // 👈 Añadimos este campo
+  password  String   
   admin     Boolean  @default(false)
   createdAt DateTime @default(now())
 }
 
-model Cabana {
-  id           Int        @id @default(autoincrement()) 
-  name         String     
-  description  String     
-  capacity     Int        
-  pricePerNight Float      
-  images       String[]   
-  active       Boolean    @default(false)
-  services     Service[] @relation("CabanaServices")  // <- relaciona con servicios
-  createdAt    DateTime   @default(now()) 
-  updatedAt    DateTime   @updatedAt 
+// 2. Tours (Con precio y detalles comerciales)
+model Tour {
+  id            Int       @id @default(autoincrement())
+  name          String    // Ej: "Bogotá Esencial: Historia y Altura"
+  slug          String    @unique
+  description   String    @db.Text
+  price         Float     // Precio comercial
+  duration      String    // Ej: "8 horas" o "Día completo"
+  location      String    // Ej: "Zipaquirá", "Medellín"
+  images        String[]  // Array de URLs (Cloudinary, etc.)
+  included      String[]  // Lista: ["Transporte privado", "Almuerzo típico", "Guía"]
+  notIncluded   String[]  // Lista: ["Propinas", "Gastos no especificados"]
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 }
 
+// 3. Servicios (Traslados, Visas, Logística - Sin precio público)
 model Service {
-  id          Int        @id @default(autoincrement()) 
-  name        String     
-  slug        String     @unique
-  description String?    
-  price       Float    
-  images      String
-  cabanas     Cabana[] @relation("CabanaServices")    // <- relaciona con cabañas
-  createdAt   DateTime   @default(now()) 
-  updatedAt   DateTime   @updatedAt 
-}
-
-model Booking {
-  id            String   @id @default(cuid())
-  orderId       String   @unique 
-  cabanaId      Int
-  userEmail     String
-  userName      String
-  startDate     DateTime
-  endDate       DateTime
-  totalAmount   Float
-  status        String   @default("PENDING") 
-  createdAt     DateTime @default(now())
+  id          Int      @id @default(autoincrement())
+  name        String   // Ej: "Trámites de Visado" o "Transporte de Lujo VIP"
+  slug        String   @unique
+  description String?  @db.Text
+  image       String?  
+  category    String   // Ej: "TRÁMITES", "TRANSPORTE", "HOTELES"
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

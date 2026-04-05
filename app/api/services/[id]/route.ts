@@ -2,10 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { uploadImage, deleteImage } from "@/lib/cloudinary/cloudinaryService";
 
-function extractPublicId(url: string) {
+function extractPublicId(url: string | null) {
+  if (!url) return null;
   const parts = url.split("/");
   return parts[parts.length - 1].split(".")[0];
 }
+
+const slugify = (text: string) => 
+  text.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, "-").replace(/[^\w-]+/g, "");
 
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
@@ -16,40 +20,28 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     const existing = await prisma.service.findUnique({ where: { id } });
     if (!existing) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
 
-    // 1. Helper de Slugify
-    const slugify = (text: string) => 
-      text
-        .toString()
-        .toLowerCase()
-        .trim()
-        .normalize('NFD') // Quita acentos (Amazonía -> amazonia)
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/\s+/g, "-")
-        .replace(/[^\w-]+/g, "");
-
     const name = (formData.get("name") as string) || existing.name;
     const description = (formData.get("description") as string) || existing.description;
-    const price = formData.get("price") ? parseFloat(formData.get("price") as string) : existing.price;
-    const cabanaIdsRaw = formData.get("cabanaIds") as string;
+    const category = (formData.get("category") as string) || existing.category;
+    const active = formData.has("active") ? formData.get("active") === "true" : existing.active;
     
-    // 2. Generar el nuevo slug basado en el nombre actualizado
     const slug = name !== existing.name ? slugify(name) : existing.slug;
 
-    let imageUrl = existing.images;
-    const newImageFile = formData.get("images") as File | null;
+    let imageUrl = existing.image;
+    const newImageFile = formData.get("image") as File | null;
 
     if (newImageFile && newImageFile.size > 0) {
-      // Intenta extraer el publicId solo si existe la imagen
-      const publicId = extractPublicId(existing.images);
-      if (publicId) {
-        await deleteImage(`iku/services/${publicId}`);
+      // Borrar imagen anterior si existía
+      const oldPublicId = extractPublicId(existing.image);
+      if (oldPublicId) {
+        await deleteImage(`encanto/services/${oldPublicId}`);
       }
       
       const bytes = await newImageFile.arrayBuffer();
       const buffer = Buffer.from(bytes);
       const uploaded = await uploadImage(
         `data:${newImageFile.type};base64,${buffer.toString("base64")}`,
-        "iku/services"
+        "encanto/services"
       );
       imageUrl = uploaded.url;
     }
@@ -58,19 +50,16 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       where: { id },
       data: {
         name,
-        slug, // 3. Guardamos el slug actualizado
+        slug,
         description,
-        price,
-        images: imageUrl,
-        cabanas: {
-          set: cabanaIdsRaw ? JSON.parse(cabanaIdsRaw).map((id: number) => ({ id })) : undefined,
-        },
+        category,
+        active,
+        image: imageUrl,
       },
     });
 
     return NextResponse.json(updated);
   } catch (error: any) {
-    console.error("Error en PUT service:", error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
@@ -81,7 +70,10 @@ export async function DELETE(_: Request, { params }: { params: Promise<{ id: str
     const service = await prisma.service.findUnique({ where: { id: parseInt(id) } });
 
     if (service) {
-      await deleteImage(`iku/services/${extractPublicId(service.images)}`);
+      const publicId = extractPublicId(service.image);
+      if (publicId) {
+        await deleteImage(`encanto/services/${publicId}`);
+      }
       await prisma.service.delete({ where: { id: parseInt(id) } });
     }
 

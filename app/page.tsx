@@ -2,33 +2,29 @@ import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import Hero from "@/app/components/Hero";
 import About from "@/app/components/About";
-import PuzzleGallery from "./components/PuzzleGallery";
+import ToursSection from "./components/ToursSection";
 import ServicesSection from "./components/ServicesSection";
-import Founders from "./components/Founders";
-import ExtraServices from "./components/ExtraServices";
-import ArrivalExperience from "./components/ArrivalExperience";
+import ContactSection from "./components/ContactSection";
 import { siteUrl, telephone } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Îkü Reserve | Eco-Lodges, Tours & Amazon Logistics in Leticia",
-  description: "Experience the Amazon with Îkü Reserve. We manage your full itinerary: Pink Dolphin watching, Triple Frontier, Zip-lining, Kayaking, and seamless jungle logistics.",
+  title: "Rutas del Encanto | Tours Privados en Bogotá, Medellín y San Andrés",
+  description: "Descubre lo mejor de Colombia con experiencias personalizadas. Tours a la Catedral de Sal de Zipaquirá, Guatapé, Comuna 13 y gestión de visas para México y Canadá.",
   keywords: [
-    "Amazon Eco-lodge",
-    "Leticia Colombia Cabins",
-    "Sustainable Tourism Amazon",
-    "Leticia transport logistics",
-    "Pink Dolphin watching Leticia",
-    "Triple Frontier Amazon tour",
-    "Puerto Nariño day trip",
-    "Jungle trekking Leticia",
-    "Zip-lining Amazon",
-    "Monkey Island Leticia",
-    "Herping tours Amazonas"
+    "Tours privados Bogotá",
+    "Excursión Zipaquirá desde Bogotá",
+    "Tour Comuna 13 Medellín",
+    "Guatapé y Piedra del Peñol",
+    "Planes San Andrés Islas",
+    "Trámite visa mexicana Colombia",
+    "Agencia de viajes Bogotá",
+    "Experiencias VIP Colombia",
+    "Turismo personalizado para mexicanos"
   ],
   openGraph: {
-    title: "Îkü Reserve | Sustainable Amazon Lodging & Tailor-Made Tours",
-    description: "Bioclimatic cabins and full adventure management in the heart of the jungle.",
-    images: ["/cabana.jpg"],
+    title: "Rutas del Encanto | Tu Agencia de Experiencias VIP en Colombia",
+    description: "Viajes a medida, transporte de lujo y asistencia personalizada en los destinos más icónicos de Colombia.",
+    images: ["/banner2.png"], // Imagen representativa de Colombia
     type: "website",
     url: siteUrl,
   },
@@ -38,123 +34,79 @@ export const metadata: Metadata = {
 };
 
 async function getData() {
-  const [cabins, services] = await Promise.all([
-    prisma.cabana.findMany({ where: { active: true } }),
-    prisma.service.findMany({ include: { cabanas: true } }),
+  // Obtenemos Tours y Servicios Logísticos de la DB
+  const [tours, services] = await Promise.all([
+    prisma.tour.findMany({ where: { active: true }, take: 6 }),
+    prisma.service.findMany({}), 
   ]);
   return {
-    cabins: cabins ?? [],
+    tours: tours ?? [],
     services: services ?? []
   };
 }
 
 export default async function HomePage() {
-  const { cabins, services } = await getData();
+  const { tours, services } = await getData();
 
+  // JSON-LD para SEO (TravelAgency)
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LodgingBusiness",
-    "name": "Îkü Reserve",
-    "alternateName": "Iku Amazon Reserve",
-    "image": [`${siteUrl}/cabana.jpg`],
-    "description": "Luxury eco-friendly cabins in Leticia. We manage your full Amazon adventure: tours, activities, and reliable jungle transportation.",
+    "@type": "TravelAgency",
+    "name": "Rutas del Encanto Col Travel",
+    "alternateName": "Rutas del Encanto",
+    "image": [`${siteUrl}/logo-rutas-del-encanto.png`],
+    "description": "Agencia de viajes especializada en tours privados y logística de viajes en Bogotá, Medellín y el Caribe colombiano.",
     "url": siteUrl,
     "telephone": telephone,
-    "priceRange": "$$",
+    "priceRange": "$$$",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Kilómetro 18, Sector El Pichuna", // Aquí va la descripción de la ubicación
-      "addressLocality": "Leticia",
-      "addressRegion": "Amazonas",
-      "postalCode": "910001", // Código postal general para Leticia, Amazonas
+      "addressLocality": "Bogotá",
       "addressCountry": "CO"
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": "-4.0954",
-      "longitude": "-70.0163"
-    },
-    "amenityFeature": [
-      { "@type": "LocationFeatureSpecification", "name": "Transportation Logistics Management", "value": "true" },
-      { "@type": "LocationFeatureSpecification", "name": "Adventure Tour Concierge", "value": "true" },
-      { "@type": "LocationFeatureSpecification", "name": "Eco-friendly Bioclimatic Cabins", "value": "true" }
-    ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Îkü Amazon Experience Catalog",
+      "name": "Catálogo de Experiencias Rutas del Encanto",
       "itemListElement": [
-        // 1. Servicios de la DB (Cabañas/Planes propios)
-        ...services.map((s) => ({
+        ...tours.map((t) => ({
           "@type": "Offer",
           "itemOffered": {
-            "@type": "Service",
-            "name": s.name,
-            "description": s.description ?? "Authentic Amazonian experience."
+            "@type": "Trip",
+            "name": t.name,
+            "description": t.description,
+            "itinerary": {
+              "@type": "City",
+              "name": t.location
+            }
           },
-          "price": s.price,
+          "price": t.price,
           "priceCurrency": "COP"
         })),
-        // 2. Gestión de Actividades de Aventura (EXTRA_ACTIVITIES)
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Amazon Adventure Management",
-            "description": "We coordinate Zip-lining, Kayaking, Jungle Camping, and Monkey Island visits with trusted local providers."
-          }
-        },
-        // 3. Gestión de Tours de Naturaleza y Fronteras
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Wildlife & Cultural Tours",
-            "description": "Logistics for Pink Dolphin watching, Bird Watching, Herping, Triple Frontier, and Puerto Nariño tours."
-          }
-        },
-        // 4. Gestión de Transporte
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Leticia - Reserve Logistics",
-            "description": "Private transport coordination from Leticia to the Reserve and tour departure points."
+            "name": "Asesoría Migratoria y Visas",
+            "description": "Gestión especializada de visas para México y Canadá."
           }
         }
       ]
     },
-    "containsPlace": cabins.map((c) => ({
-      "@type": "Accommodation",
-      "name": c.name,
-      "description": c.description ?? "Sustainable luxury cabin.",
-      "occupancy": {
-        "@type": "QuantitativeValue",
-        "maxValue": c.capacity
-      }
-    })),
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "How do I get to Îkü Reserve from Leticia?",
+        "name": "¿Los tours son privados?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We act as your local concierge, coordinating private transport from Leticia to the Reserve with our network of trusted drivers."
+          "text": "Sí, todos nuestros servicios operan en servicio privado con vehículos de lujo y guías profesionales certificados."
         }
       },
       {
         "@type": "Question",
-        "name": "Can you organize activities like Zip-lining or Dolphin watching?",
+        "name": "¿Qué incluyen las experiencias?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Absolutely. We manage all logistics for a wide range of activities including Zip-lining, Kayaking, Pink Dolphin watching, Triple Frontier tours, and Jungle Camping."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is there a service for Bird Watching or Herping?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we connect our guests with specialized guides for Bird Watching and Herpetology (Reptiles & Amphibians) tours."
+          "text": "Nuestras experiencias incluyen transporte privado, entradas, almuerzo típico, hidratación, tarjeta de asistencia médica y un souvenir de bienvenida."
         }
       }
     ]
@@ -169,11 +121,9 @@ export default async function HomePage() {
 
       <Hero />
       <About id="about" />
-      <PuzzleGallery />
+      <ToursSection tours={tours} />
       <ServicesSection services={services} />
-      <ExtraServices />
-      <ArrivalExperience />
-      <Founders />
+      <ContactSection  />
     </main>
   );
 }
