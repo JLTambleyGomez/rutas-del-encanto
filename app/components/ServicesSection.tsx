@@ -1,16 +1,18 @@
 'use client';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ShieldCheck, ArrowUpRight, Globe, Car, Plane } from 'lucide-react';
+import Link from 'next/link';
 
 interface Service {
   name: string;
   slug: string;
+  description: string;
   category: string;
   image?: string | null;
 }
 
 const ServicesSection = ({ services }: { services: Service[] }) => {
+  console.log(services)
   
   const getIcon = (category: string) => {
     switch (category.toUpperCase()) {
@@ -31,12 +33,12 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
         {/* Encabezado Impactante */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8" data-aos="fade-up">
           <div className="max-w-2xl">
-            <h2 className="text-[#EB268F] text-sm font-black uppercase tracking-[0.5em] mb-6 flex items-center gap-4">
-              <span className="w-8 h-[2px] bg-[#EB268F]" /> Logística Elite
+            <h2 className="text-yellow-200 text-sm font-black uppercase tracking-[0.5em] mb-6 flex items-center gap-4">
+              <span className="w-8 h-[2px] bg-[#fda0d2]" /> Logística Elite
             </h2>
             <h3 className="text-white text-5xl md:text-7xl font-black leading-tight">
-              Soluciones <br /> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F0C65A] to-yellow-200">Sin Fronteras</span>
+              Te orientamos <br /> 
+              <span className=" text-yellow-100">en lo que necesites</span>
             </h3>
           </div>
           <p className="text-slate-400 font-medium md:max-w-xs text-lg border-l-2 border-[#EB268F] pl-6">
@@ -51,8 +53,7 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
             
             return (
    <Link
-  href={`/services/${service.slug}`}
-  key={service.slug}
+   href={`#contact`}
   className={`
     group relative overflow-hidden rounded-[3.5rem] bg-slate-900 border border-white/10 
     hover:border-[#EB268F]/50 transition-all duration-700
@@ -102,7 +103,7 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
       
       <div className="max-h-0 opacity-0 group-hover:max-h-32 group-hover:opacity-100 transition-all duration-700 overflow-hidden">
         <p className="text-slate-200 font-medium text-lg mb-8 max-w-[90%]">
-          Soluciones premium de {service.name.toLowerCase()} con el respaldo y seguridad de Rutas del Encanto.
+          {service.description}
         </p>
       </div>
 
@@ -126,10 +127,7 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
 
         {/* Banner Inferior de Confianza */}
         <div className="mt-20 flex flex-wrap items-center justify-center gap-12 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-           <div className="flex items-center gap-3 text-white">
-              <span className="text-2xl font-black italic">RNT</span>
-              <span className="text-sm font-bold tracking-[0.2em]">272928</span>
-           </div>
+      
            <div className="h-8 w-[1px] bg-white/20 hidden md:block" />
            <p className="text-white text-[10px] font-black uppercase tracking-[0.5em]">Operador Autorizado Col Travel</p>
            <div className="h-8 w-[1px] bg-white/20 hidden md:block" />

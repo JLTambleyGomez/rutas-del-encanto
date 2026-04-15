@@ -70,9 +70,7 @@ export default function Hero() {
           </a>
         </div>
 
-        <p className="mt-6 text-sm font-medium italic text-slate-200 drop-shadow-md">
-          ¿Dudas sobre horarios o transporte? Escríbenos ahora mismo.
-        </p>
+       
       </div>
     </section>
   );

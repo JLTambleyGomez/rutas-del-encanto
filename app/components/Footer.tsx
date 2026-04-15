@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Instagram, Facebook, MessageCircle, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { Instagram, Facebook, MessageCircle, Mail, Phone, ShieldCheck, AlertTriangle } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -17,7 +17,7 @@ const Footer = () => {
           {/* 1. Brand Identity */}
           <div className="lg:col-span-4 space-y-8">
             <div className="space-y-2">
-              <h3 className="text-3xl font-black tracking-tighter">
+              <h3 className="text-3xl font-black tracking-tighter text-white">
                 RUTAS DEL <br />
                 <span className="text-[#EB268F]">ENCANTO</span>
               </h3>
@@ -26,60 +26,55 @@ const Footer = () => {
               </p>
             </div>
             <p className="text-slate-100/80 text-sm leading-relaxed max-w-sm">
-              Especialistas en experiencias de viaje personalizadas y gestión logística integral. 
-              Conectamos tus sueños con los mejores destinos de Colombia y el mundo.
+              Rutas del Encanto actúa como intermediario profesional entre el viajero y los prestadores de servicios turísticos. Conectamos sueños con los mejores destinos de Colombia.
             </p>
             <div className="flex gap-5">
-              <Link href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
+              <Link href="https://instagram.com" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
                 <Instagram size={18} className="group-hover:scale-110 transition-transform" />
               </Link>
-              <Link href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
+              <Link href="https://facebook.com" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
                 <Facebook size={18} className="group-hover:scale-110 transition-transform" />
               </Link>
-              <Link href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
+              <Link href="https://wa.me/573015862245" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
                 <MessageCircle size={18} className="group-hover:scale-110 transition-transform" />
               </Link>
             </div>
           </div>
 
-          {/* 2. Quick Navigation */}
-          <div className="lg:col-span-2 space-y-8">
+          {/* 2. Legal & Políticas (Ley 1581) */}
+          <div className="lg:col-span-4 space-y-8">
             <h4 className="text-white font-black uppercase text-xs tracking-[0.2em] border-l-2 border-[#F0C65A] pl-4">
-              Explorar
+              Políticas y Legal
             </h4>
             <nav className="flex flex-col gap-4 text-sm font-bold text-slate-100">
-              <Link href="/tours" className="hover:text-[#EB268F] transition-colors">Nuestros Tours</Link>
-              <Link href="/services" className="hover:text-[#EB268F] transition-colors">Servicios VIP</Link>
-              <Link href="/#about" className="hover:text-[#EB268F] transition-colors">Sobre Nosotros</Link>
-              <Link href="/#contact" className="hover:text-[#EB268F] transition-colors">Contacto</Link>
+              <Link href="/privacidad" className="hover:text-[#EB268F] transition-colors">Política de privacidad</Link>
+              <Link href="/terminos-y-condiciones" className="hover:text-[#EB268F] transition-colors">Términos y condiciones</Link>
+              <Link href="/politica-de-cancelacion" className="hover:text-[#EB268F] transition-colors">Política de cancelación</Link>
+              <Link href="/tratamiento-de-datos" className="hover:text-[#EB268F] transition-colors">Tratamiento de datos</Link>
             </nav>
+            <div className="pt-4 border-t border-white/10">
+               <p className="text-[10px] font-bold text-slate-100/60 uppercase leading-relaxed">
+                 RNT: 272928 — 204336 <br />
+                 NIT: 1152184418-7 — 1030526028-4
+               </p>
+            </div>
           </div>
 
-          {/* 3. Legal & Trust */}
-          <div className="lg:col-span-2 space-y-8">
-            <h4 className="text-white font-black uppercase text-xs tracking-[0.2em] border-l-2 border-[#F0C65A] pl-4">
-              Legal
-            </h4>
-            <nav className="flex flex-col gap-4 text-sm font-bold text-slate-100">
-              <Link href="/terms" className="hover:text-[#EB268F] transition-colors">Términos y Condiciones</Link>
-              <Link href="/privacy" className="hover:text-[#EB268F] transition-colors">Privacidad</Link>
-              <Link href="/cookies" className="hover:text-[#EB268F] transition-colors">Política de Cookies</Link>
-            </nav>
-          </div>
-
-          {/* 4. Contact Info Direct */}
+          {/* 3. Contact Info Direct (Doble Teléfono) */}
           <div className="lg:col-span-4 space-y-8">
             <div className="bg-white/10 rounded-[2.5rem] p-8 border border-white/20 space-y-6">
               <h4 className="text-white font-black uppercase text-xs tracking-[0.2em]">Atención Inmediata</h4>
               <div className="space-y-4">
-                <a href="mailto:rutasdelencantocoltravel@gmail.com" className="flex items-center gap-4 group">
+                <a href="mailto:info@rutasdelencanto.com" className="flex items-center gap-4 group">
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#EB268F]">
                     <Mail size={16} />
                   </div>
                   <span className="text-xs font-bold text-white group-hover:text-[#F0C65A] transition-colors break-all">
-                    rutasdelencantocoltravel@gmail.com
+                    info@rutasdelencanto.com
                   </span>
                 </a>
+                
+                {/* Teléfono 1 */}
                 <a href="tel:+573015862245" className="flex items-center gap-4 group">
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#F0C65A]">
                     <Phone size={16} />
@@ -88,16 +83,34 @@ const Footer = () => {
                     +57 301 586 2245
                   </span>
                 </a>
+
+                {/* Teléfono 2 */}
+                <a href="tel:+573000000000" className="flex items-center gap-4 group">
+                  <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#F0C65A]">
+                    <Phone size={16} />
+                  </div>
+                  <span className="text-xs font-bold text-white group-hover:text-[#F0C65A] transition-colors">
+                    +57 300 000 0000
+                  </span>
+                </a>
               </div>
               <div className="pt-4 border-t border-white/10 flex items-center gap-3">
-                <ShieldCheck className="text-[#F0C65A]" size={18} />
-                <span className="text-[10px] font-black uppercase text-white">RNT 272928 • Certificado</span>
+                <ShieldCheck className="text-[#ffffff]" size={18} />
+                <span className="text-[10px] font-black uppercase text-white">Operador Legal Colombia</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar con Logos de Colombia y México */}
+        {/* Mensaje ESCNNA y Prevención */}
+        <div className="mb-12 p-6 bg-red-900/20 border border-red-900/30 rounded-3xl text-center">
+          <p className="text-[10px] md:text-xs font-black text-red-100 uppercase tracking-tighter flex items-center justify-center gap-2">
+            <AlertTriangle size={14} className="text-[#F0C65A]" />
+            “Rechazamos la explotación sexual de menores y el uso indebido del turismo para actividades ilícitas”
+          </p>
+        </div>
+
+        {/* Bottom Bar con Logos */}
         <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
           <p className="text-[10px] font-bold text-white/50 uppercase tracking-widest text-center md:text-left">
             © {currentYear} RUTAS DEL ENCANTO COL TRAVEL. TODOS LOS DERECHOS RESERVADOS.
@@ -105,7 +118,7 @@ const Footer = () => {
           
           <div className="flex items-center gap-8 bg-white/5 px-6 py-3 rounded-2xl backdrop-blur-sm border border-white/5">
             <div className="flex items-center gap-6">
-               <div className="relative w-12 h-8   cursor-help" title="Marca País Colombia">
+               <div className="relative w-12 h-8 cursor-help" title="Marca País Colombia">
                   <Image 
                     src="/colombia.png" 
                     alt="Logo Colombia" 
@@ -114,7 +127,7 @@ const Footer = () => {
                   />
                </div>
                <div className="w-[1px] h-6 bg-white/20" />
-               <div className="relative w-16 h-8    cursor-help" title="Sello México">
+               <div className="relative w-16 h-8 cursor-help" title="Sello México">
                   <Image 
                     src="/mexico.png" 
                     alt="Logo México" 
@@ -124,8 +137,6 @@ const Footer = () => {
                </div>
             </div>
           </div>
-
-        
         </div>
       </div>
     </footer>

@@ -14,7 +14,7 @@ interface Tour {
 
 const ToursSection = ({ tours }: { tours: Tour[] }) => {
   return (
-    <section className="relative overflow-hidden bg-[#FF898B] py-20 lg:py-32">
+    <section id="tours" className="relative overflow-hidden bg-[#FF898B] py-20 lg:py-32">
       <div className="absolute top-0 left-0 w-72 h-72 bg-[#EB268F] rounded-full blur-3xl opacity-20 -ml-36 -mt-36" />
       
       <div className="relative z-10 container mx-auto px-6">
@@ -22,7 +22,7 @@ const ToursSection = ({ tours }: { tours: Tour[] }) => {
           <div data-aos="fade-right">
             <h2 className="text-yellow-200 text-sm font-black uppercase tracking-[0.3em] mb-4">Experiencias Privadas</h2>
             <h3 className="text-white text-5xl md:text-6xl font-black leading-tight">
-              Tours que <br /> <span className="text-[#F0C65A]">Enamoran</span>
+              Tours que <br /> <span className="text-yellow-100">Enamoran</span>
             </h3>
           </div>
           <Link href="/tours" className="group flex items-center gap-3 text-white font-black uppercase tracking-widest hover:text-[#F0C65A] transition-colors">
@@ -71,9 +71,9 @@ const ToursSection = ({ tours }: { tours: Tour[] }) => {
 
                   <Link 
                     href={`/tours/${tour.slug}`}
-                    className="inline-flex items-center justify-center w-full bg-[#F0C65A] hover:bg-[#EB268F] hover:text-white text-slate-900 py-4 rounded-2xl font-black transition-all uppercase tracking-widest text-xs"
+                    className="inline-flex items-center justify-center w-full bg-[#EB268F] hover:bg-[#EB268F] hover:text-white text-slate-100 py-4 rounded-2xl font-black transition-all uppercase tracking-widest text-xs"
                   >
-                    Reservar Ahora
+                    Ver Tour
                   </Link>
                 </div>
               </div>

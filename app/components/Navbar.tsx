@@ -22,9 +22,9 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
   const mainLinks = [
-    { name: 'Inicio', href: '/' },
     { name: 'Sobre Nosotros', href: '/#about' },
     { name: 'Contacto', href: '/#contact' },
+    
   ];
 
   return (
@@ -61,22 +61,10 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
       <ul className={`
         absolute lg:static top-0 left-0 w-full h-screen lg:h-auto lg:w-auto
         flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-8 lg:gap-10
-        bg-black lg:bg-transparent transition-all duration-500
+        bg-[#FF898B] lg:bg-transparent transition-all duration-500
         ${isMobileMenuOpen ? 'left-0 opacity-100' : 'left-full lg:left-0 opacity-0 lg:opacity-100'}
       `}>
-        {mainLinks.map((link) => (
-          <li key={link.name}>
-            <Link 
-              href={link.href} 
-              className="text-2xl lg:text-sm font-medium hover:text-[#FF898B] transition-colors uppercase tracking-widest" 
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {link.name}
-            </Link>
-          </li>
-        ))}
-
-        {/* DROPDOWN: TOURS */}
+          {/* DROPDOWN: TOURS */}
         <li
           className="relative group cursor-pointer"
           onMouseEnter={() => setIsToursOpen(true)}
@@ -98,7 +86,7 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
               <li key={item.slug}>
                 <Link 
                   href={`/tours/${item.slug}`} 
-                  className="block px-4 py-3 lg:py-2 text-xl lg:text-sm text-slate-300 hover:text-[#FF898B] hover:bg-white/5 rounded-xl transition-all" 
+                  className="block px-4 py-3 lg:py-2 text-xl lg:text-sm text-slate-100 hover:text-white hover:bg-white/5 rounded-xl transition-all" 
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
@@ -107,9 +95,22 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
             ))}
           </ul>
         </li>
+        {mainLinks.map((link) => (
+          <li key={link.name}>
+            <Link 
+              href={link.href} 
+              className="text-2xl lg:text-sm font-medium hover:text-white transition-colors uppercase tracking-widest" 
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              {link.name}
+            </Link>
+          </li>
+        ))}
+
+      
 
         {/* DROPDOWN: SERVICIOS */}
-        <li
+        {/* <li
           className="relative group cursor-pointer"
           onMouseEnter={() => setIsServicesOpen(true)}
           onMouseLeave={() => setIsServicesOpen(false)}
@@ -138,7 +139,7 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
               </li>
             ))}
           </ul>
-        </li>
+        </li> */}
       </ul>
     </nav>
   );

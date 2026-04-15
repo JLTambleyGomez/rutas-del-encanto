@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { prisma } from "@/lib/prisma";
-import "./globals.css";
+import "@/app/globals.css";
 
 // 1. CONFIGURACIÓN DE METADATOS (SEO)
 export const metadata: Metadata = {

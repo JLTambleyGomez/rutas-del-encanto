@@ -61,8 +61,10 @@ export async function POST(req: NextRequest) {
       },
     });
 
+
     return NextResponse.json(newTour, { status: 201 });
   } catch (error: any) {
+    console.error("❌ ERROR EN API/TOURS:", error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }
