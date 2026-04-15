@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Instagram, Facebook, MessageCircle, Mail, Phone, ShieldCheck, AlertTriangle } from 'lucide-react';
-
+import { telephone,telephone2 } from '@/lib/seo';
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -75,22 +75,22 @@ const Footer = () => {
                 </a>
                 
                 {/* Teléfono 1 */}
-                <a href="tel:+573015862245" className="flex items-center gap-4 group">
+                <a href={`tel:${telephone}`} className="flex items-center gap-4 group">
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#F0C65A]">
                     <Phone size={16} />
                   </div>
                   <span className="text-xs font-bold text-white group-hover:text-[#F0C65A] transition-colors">
-                    +57 301 586 2245
+                     {telephone}
                   </span>
                 </a>
 
                 {/* Teléfono 2 */}
-                <a href="tel:+573000000000" className="flex items-center gap-4 group">
+                <a href={`tel:${telephone2}`} className="flex items-center gap-4 group">
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#F0C65A]">
                     <Phone size={16} />
                   </div>
                   <span className="text-xs font-bold text-white group-hover:text-[#F0C65A] transition-colors">
-                    +57 300 000 0000
+                    {telephone2}
                   </span>
                 </a>
               </div>
