@@ -6,7 +6,7 @@ import Link from 'next/link';
 interface Service {
   name: string;
   slug: string;
-  description: string;
+  description: string | null;
   category: string;
   image?: string | null;
 }
