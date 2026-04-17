@@ -87,49 +87,76 @@ export default async function TourPage({ params }: Props) {
       />
 
       {/* HERO SECTION */}
-      <section className="relative h-[65vh] md:h-[75vh] w-full">
-        
-<div className={`absolute inset-0 z-0 ${tour.images.length > 1 ? 'columns-2 md:columns-3 lg:columns-4 gap-2 p-2' : ''}`}>
-    {tour.images.length > 1 
-      ? tour.images.slice(1).map((img, i) => (
-          <div key={i} className="relative w-full mb-2 overflow-hidden rounded-xl break-inside-avoid shadow-2xl">
-            <Image
-              src={img}
-              alt={`${tour.name} gallery ${i}`}
-              width={800}
-              height={1200}
-              className="w-full h-auto object-cover  transition-opacity duration-500"
-            />
-          </div>
-        ))
-      : (
+{/* HERO SECTION */}
+{/* HERO SECTION */}
+<section className="relative h-[70vh] md:h-[85vh] w-full overflow-hidden bg-slate-900">
+  {/* Contenedor de Imágenes - Saltamos la [0] */}
+  <div className="absolute inset-0 z-0 flex gap-1.5 p-1.5">
+    {tour.images && tour.images.length > 1 ? (
+      <>
+        {/* IMAGEN PRINCIPAL DEL HERO (La segunda del array [1]) */}
+        <div className="relative flex-[1.5] md:flex-[2] h-full overflow-hidden rounded-2xl md:rounded-[3rem]">
           <Image
-            src={tour.images[0]}
+            src={tour.images[1]}
             alt={tour.name}
             fill
-            className="object-cover "
+            className="object-cover hover:scale-105 transition-transform duration-1000"
             priority
           />
-        )
-    }
-  </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end">
-          <div className="max-w-7xl mx-auto px-6 pb-20 w-full text-white">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="bg-[#EB268F] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
-                Experiencia Privada
-              </span>
-              <span className="bg-[#F0C65A] text-slate-900 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
-                VIP
-              </span>
-            </div>
-            <h1 className="text-4xl md:text-7xl font-black tracking-tighter uppercase italic leading-[0.9]">
-              {tour.name}
-            </h1>
-          </div>
         </div>
-      </section>
 
+        {/* COLUMNA DE APOYO (Imágenes [2] y [3]) */}
+        {tour.images.length > 2 && (
+          <div className="flex-1 flex flex-col gap-1.5 h-full">
+            {/* Imagen [2] */}
+            <div className="relative flex-1 w-full overflow-hidden rounded-2xl md:rounded-[3rem]">
+              <Image
+                src={tour.images[2]}
+                alt={`${tour.name} detail`}
+                fill
+                className="object-cover hover:scale-110 transition-transform duration-700"
+              />
+            </div>
+            
+            {/* Imagen [3] - Solo aparece si existe */}
+            {tour.images[3] && (
+              <div className="relative flex-1 w-full overflow-hidden rounded-2xl md:rounded-[3rem]">
+                <Image
+                  src={tour.images[3]}
+                  alt={`${tour.name} vibe`}
+                  fill
+                  className="object-cover hover:scale-110 transition-transform duration-700"
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </>
+    ) : (
+      /* Fallback si no hay fotos suficientes después de la de portada */
+      <div className="w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center">
+         <p className="text-white/20 font-black italic uppercase tracking-widest">Rutas del Encanto</p>
+      </div>
+    )}
+  </div>
+
+  {/* Overlay de Gradiente y Texto */}
+  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent flex items-end">
+    <div className="max-w-7xl mx-auto px-6 pb-16 md:pb-24 w-full text-white">
+      <div className="flex items-center gap-2 mb-6">
+        <span className="bg-[#EB268F] px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-lg">
+          Experiencia Privada
+        </span>
+        <span className="bg-[#F0C65A] text-slate-900 px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] shadow-lg">
+          VIP
+        </span>
+      </div>
+     <h1 className="text-5xl md:text-6xl font-black tracking-tighter uppercase italic leading-[0.85] drop-shadow-2xl">
+        {tour.name}
+      </h1>
+    </div>
+  </div>
+</section>
       {/* CONTENIDO */}
       <section className="max-w-7xl mx-auto px-6 py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">

@@ -5,6 +5,7 @@ import About from "@/app/components/About";
 import ToursSection from "./components/ToursSection";
 import ServicesSection from "./components/ServicesSection";
 import ContactSection from "./components/ContactSection";
+import ExperiencesSection from "./components/ExperiencesSection";
 import { siteUrl, telephone } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -35,18 +36,20 @@ export const metadata: Metadata = {
 
 async function getData() {
   // Obtenemos Tours y Servicios Logísticos de la DB
-  const [tours, services] = await Promise.all([
+  const [tours, services,experiences] = await Promise.all([
     prisma.tour.findMany({ where: { active: true }, take: 6 }),
     prisma.service.findMany({}), 
+    prisma.experience.findMany()
   ]);
   return {
     tours: tours ?? [],
-    services: services ?? []
+    services: services ?? [],
+    experiences: experiences ?? []
   };
 }
 
 export default async function HomePage() {
-  const { tours, services } = await getData();
+  const { tours, services, experiences } = await getData();
 
   // JSON-LD para SEO (TravelAgency)
   const jsonLd = {
@@ -122,6 +125,7 @@ export default async function HomePage() {
       <Hero />
       <About id="about" />
       <ToursSection tours={tours} />
+      <ExperiencesSection experiences={experiences} />
       <ServicesSection services={services} />
       <ContactSection  />
     </main>

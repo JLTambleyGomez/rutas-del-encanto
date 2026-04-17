@@ -35,6 +35,15 @@ model Tour {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
+// 4. Experiencias (Galería visual con descripción)
+model Experience {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String   @db.Text
+  images      String[] // Array de URLs de Cloudinary
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
 
 // 3. Servicios (Traslados, Visas, Logística - Sin precio público)
 model Service {

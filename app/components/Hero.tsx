@@ -48,9 +48,7 @@ export default function Hero() {
           </a>
           
           <a
-            href={`https://wa.me/${telephone}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
             className="bg-[#25D366] hover:bg-[#20ba5a] px-10 py-4 rounded-full font-extrabold transition-all shadow-xl flex items-center gap-2 animate-bounce-subtle uppercase text-sm tracking-widest"
           >
             <svg

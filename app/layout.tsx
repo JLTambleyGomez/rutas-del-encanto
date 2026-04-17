@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   
   // 2. OBTENCIÓN DE DATOS PARA COMPONENTES GLOBALES
-  const [services, tours] = await Promise.all([
+  const [services, tours,] = await Promise.all([
     prisma.service.findMany({ select: { name: true, slug: true } }),
     prisma.tour.findMany({ where: { active: true }, select: { name: true, slug: true } })
   ]);
