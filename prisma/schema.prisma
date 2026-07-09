@@ -1,0 +1,66 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// 1. Usuarios / Admin
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  password  String   
+  admin     Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// 2. Tours (Con precio y detalles comerciales)
+model Tour {
+  id            Int       @id @default(autoincrement())
+  name          String    // Ej: "Bogotá Esencial: Historia y Altura"
+  slug          String    @unique
+  description   String    @db.Text
+  price         Float     // Precio comercial
+  duration      String    // Ej: "8 horas" o "Día completo"
+  location      String    // Ej: "Zipaquirá", "Medellín"
+  images        String[]  // Array de URLs (Cloudinary, etc.)
+  included      String[]  // Lista: ["Transporte privado", "Almuerzo típico", "Guía"]
+  notIncluded   String[]  // Lista: ["Propinas", "Gastos no especificados"]
+  active        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+// 4. Experiencias (Galería visual con descripción)
+model Experience {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String   @db.Text
+  images      String[] // Array de URLs de Cloudinary
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 3. Servicios (Traslados, Visas, Logística - Sin precio público)
+model Service {
+  id          Int      @id @default(autoincrement())
+  name        String   // Ej: "Trámites de Visado" o "Transporte de Lujo VIP"
+  slug        String   @unique
+  description String?  @db.Text
+  image       String?
+  category    String   // Ej: "TRÁMITES", "TRANSPORTE", "HOTELES"
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 5. Suscriptores del newsletter (popup de promociones)
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
