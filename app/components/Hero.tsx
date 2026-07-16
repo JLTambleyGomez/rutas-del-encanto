@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Sparkles } from 'lucide-react';
 import { telephone } from '@/lib/seo';
 
 export default function Hero() {
@@ -20,7 +21,15 @@ export default function Hero() {
 
       {/* Contenido Principal */}
       <div className="relative z-10 text-center px-8 max-w-5xl">
-        <h1 
+        <a
+          href="#tour-destacado"
+          className="inline-flex items-center gap-2 bg-[#F0C65A] text-[#7a5a10] px-5 py-2 rounded-full font-black uppercase tracking-widest text-xs mb-6 shadow-xl hover:scale-105 transition-transform"
+          data-aos="fade-down"
+        >
+          <Sparkles size={14} /> Especial Agosto: Tour de los Silleteros
+        </a>
+
+        <h1
           className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight drop-shadow-2xl uppercase tracking-tighter" 
           data-aos="fade-down"
         >

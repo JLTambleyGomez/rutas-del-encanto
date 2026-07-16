@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import Hero from "@/app/components/Hero";
+import FeaturedTour from "@/app/components/FeaturedTour";
 import StatsStrip from "@/app/components/StatsStrip";
 import WhyChooseUs from "@/app/components/WhyChooseUs";
 import HowItWorks from "@/app/components/HowItWorks";
@@ -123,6 +124,7 @@ export default async function HomePage() {
       />
 
       <Hero />
+      <FeaturedTour />
       <StatsStrip />
       <WhyChooseUs />
       <About id="about" />

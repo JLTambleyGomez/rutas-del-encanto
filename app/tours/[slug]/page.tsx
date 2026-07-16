@@ -176,11 +176,14 @@ export default async function TourPage({ params }: Props) {
                 <span className="text-[10px] font-black uppercase text-slate-400">Ubicación</span>
                 <span className="font-bold text-slate-800">{tour.location}</span>
               </div>
-              <div className="p-6 bg-slate-50 rounded-[2rem] border border-slate-100 flex flex-col items-center text-center">
-                <DollarSign className="text-[#EB268F] mb-3" size={28} />
-                <span className="text-[10px] font-black uppercase text-slate-400">Precio</span>
-                <span className="font-bold text-slate-800">${tour.price.toLocaleString()} COP</span>
-              </div>
+              <a
+                href={`https://wa.me/${telephone}?text=Hola! Quiero cotizar el tour: ${tour.name}`}
+                className="p-6 bg-[#EB268F] rounded-[2rem] border border-[#EB268F] flex flex-col items-center text-center hover:bg-[#F0C65A] hover:border-[#F0C65A] transition-colors group"
+              >
+                <DollarSign className="text-white group-hover:text-slate-900 mb-3" size={28} />
+                <span className="text-[10px] font-black uppercase text-white/70 group-hover:text-slate-900/60">Precio</span>
+                <span className="font-bold text-white group-hover:text-slate-900">Cotiza aquí</span>
+              </a>
               <div className="p-6 bg-slate-50 rounded-[2rem] border border-slate-100 flex flex-col items-center text-center">
                 <Calendar className="text-[#EB268F] mb-3" size={28} />
                 <span className="text-[10px] font-black uppercase text-slate-400">Salidas</span>
@@ -246,10 +249,10 @@ export default async function TourPage({ params }: Props) {
                   className="flex items-center justify-center gap-3 w-full bg-white text-[#EB268F] py-5 rounded-full font-black uppercase tracking-widest text-sm hover:bg-[#F0C65A] hover:text-slate-900 transition-all shadow-lg"
                 >
                   <MessageCircle size={20} />
-                  Chatear con asesor
+                  ¡Quiero este tour!
                 </a>
                 <p className="text-[10px] text-center font-bold text-white/60 uppercase">
-                  Atención personalizada inmediata
+                  Respuesta inmediata • Sin compromiso
                 </p>
               </div>
 
