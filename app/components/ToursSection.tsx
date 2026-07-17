@@ -51,7 +51,7 @@ const ToursSection = ({ tours }: { tours: Tour[] }) => {
                     className="object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-[#EB268F] px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg z-20">
-                    ${tour.price.toLocaleString('es-CO')} COP
+                    Cotiza aquí
                   </div>
                 </div>
 
