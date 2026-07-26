@@ -8,7 +8,7 @@ interface AboutProps {
 
 const About = ({ id }: AboutProps) => {
   return (
-    <section id={id} className="relative overflow-hidden bg-[#FF898B] py-20 lg:py-32">
+    <section id={id} className="relative overflow-hidden bg-[#D46E70] py-20 lg:py-32">
       {/* Decoración de fondo estilo orgánico */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-32 -mt-32" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#EB268F] rounded-full blur-3xl opacity-10 -ml-48 -mb-48" />
@@ -51,10 +51,10 @@ const About = ({ id }: AboutProps) => {
             <div className="pt-4">
               <Link 
                 href="/sobre-nosotros" 
-                className="inline-flex items-center gap-3 bg-white/10 hover:bg-white text-white hover:text-[#EB268F] border-2 border-white px-8 py-4 rounded-full font-black transition-all group shadow-lg"
+                className="inline-flex items-center gap-3 bg-white/10 hover:bg-white text-white hover:text-[#C41C66] border-2 border-white px-8 py-4 rounded-full font-black transition-all group shadow-lg"
               >
                 CONOCER NUESTRA MISIÓN
-                <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
+                <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" aria-hidden="true" />
               </Link>
             </div>
 
@@ -66,7 +66,7 @@ const About = ({ id }: AboutProps) => {
         <div className="grid md:grid-cols-3 gap-8 mb-32">
           {[
             { t: "Pasión Local", d: "Conocemos cada rincón porque amamos nuestra tierra.", c: "bg-white/10 text-white" },
-            { t: "Experiencias Únicas", d: "Tours diseñados para salir de lo convencional.", c: "bg-[#F0C65A] text-[#7a5a10]" },
+            { t: "Experiencias Únicas", d: "Tours diseñados para salir de lo convencional.", c: "bg-[#F0C65A] text-[#3d2b00]" },
             { t: "Seguridad Total", d: "Tu bienestar es nuestra prioridad en cada ruta.", c: "bg-white/10 text-white" }
           ].map((card, i) => (
             <div key={i} className={`${card.c} p-8 rounded-3xl backdrop-blur-md border border-white/20 shadow-xl hover:-translate-y-2 transition-transform duration-300`} data-aos="fade-up" data-aos-delay={i * 100}>
@@ -88,20 +88,22 @@ const About = ({ id }: AboutProps) => {
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link 
                 href="#tours" 
-                className="bg-[#F0C65A] hover:bg-white text-[#EB268F] px-10 py-4 rounded-full font-black transition-all hover:scale-105 shadow-lg uppercase tracking-wider text-sm"
+                className="bg-[#F0C65A] hover:bg-white text-[#3d2b00] px-10 py-4 rounded-full font-black transition-all hover:scale-105 shadow-lg uppercase tracking-wider text-sm"
+                aria-label="Ir a la sección de catálogos de destinos turísticos"
               >
                 Ver Catálogos de Destinos
               </Link>
 
               <Link 
                 href="#contact"
-                className="bg-white/20 hover:bg-white/30 border-2 border-white text-white px-10 py-4 rounded-full font-black transition-all hover:scale-105 uppercase tracking-wider text-sm"
+                className="bg-white/20 hover:bg-white/40 border-2 border-white text-white px-10 py-4 rounded-full font-black transition-all hover:scale-105 uppercase tracking-wider text-sm"
+                aria-label="Contactar a un asesor de viajes por WhatsApp"
               >
                 Hablar con un Asesor
               </Link>
             </div>
             
-            <p className="mt-8 text-white/80 font-bold uppercase tracking-[0.2em] text-xs">
+            <p className="mt-8 text-white font-bold uppercase tracking-[0.2em] text-xs">
               Rutas del Encanto - Col Travel
             </p>
           </div>

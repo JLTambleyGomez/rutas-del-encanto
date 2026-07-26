@@ -218,12 +218,12 @@ export default async function TourPage({ params }: Props) {
             {/* CARDS DE INFO RÁPIDA */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-6 bg-slate-50 rounded-[2rem] border border-slate-100 flex flex-col items-center text-center">
-                <Clock className="text-[#EB268F] mb-3" size={28} />
+                <Clock className="text-[#EB268F] mb-3" size={28} aria-hidden="true" />
                 <span className="text-[10px] font-black uppercase text-slate-400">Duración</span>
                 <span className="font-bold text-slate-800">{tour.duration}</span>
               </div>
               <div className="p-6 bg-slate-50 rounded-[2rem] border border-slate-100 flex flex-col items-center text-center">
-                <MapPin className="text-[#EB268F] mb-3" size={28} />
+                <MapPin className="text-[#EB268F] mb-3" size={28} aria-hidden="true" />
                 <span className="text-[10px] font-black uppercase text-slate-400">Ubicación</span>
                 <span className="font-bold text-slate-800">{tour.location}</span>
               </div>
@@ -231,12 +231,12 @@ export default async function TourPage({ params }: Props) {
                 href={`https://wa.me/${telephone}?text=Hola! Quiero cotizar el tour: ${tour.name}`}
                 className="p-6 bg-[#EB268F] rounded-[2rem] border border-[#EB268F] flex flex-col items-center text-center hover:bg-[#F0C65A] hover:border-[#F0C65A] transition-colors group"
               >
-                <DollarSign className="text-white group-hover:text-slate-900 mb-3" size={28} />
+                <DollarSign className="text-white group-hover:text-slate-900 mb-3" size={28} aria-hidden="true" />
                 <span className="text-[10px] font-black uppercase text-white/70 group-hover:text-slate-900/60">Precio</span>
                 <span className="font-bold text-white group-hover:text-slate-900">Cotiza aquí</span>
               </a>
               <div className="p-6 bg-slate-50 rounded-[2rem] border border-slate-100 flex flex-col items-center text-center">
-                <Calendar className="text-[#EB268F] mb-3" size={28} />
+                <Calendar className="text-[#EB268F] mb-3" size={28} aria-hidden="true" />
                 <span className="text-[10px] font-black uppercase text-slate-400">Salidas</span>
                 <span className="font-bold text-slate-800">Diarias</span>
               </div>
@@ -256,7 +256,7 @@ export default async function TourPage({ params }: Props) {
             <div className="grid md:grid-cols-2 gap-8">
               <div className="bg-slate-900 p-10 rounded-[3rem] text-white shadow-xl">
                 <h3 className="text-[#F0C65A] font-black uppercase text-sm mb-8 flex items-center gap-3">
-                  <CheckCircle2 size={20} /> Lo que incluimos
+                  <CheckCircle2 size={20} aria-hidden="true" /> Lo que incluimos
                 </h3>
                 <ul className="space-y-4">
                   {tour.included.map((item, i) => (
@@ -270,7 +270,7 @@ export default async function TourPage({ params }: Props) {
 
               <div className="bg-white border-2 border-slate-100 p-10 rounded-[3rem]">
                 <h3 className="text-slate-400 font-black uppercase text-sm mb-8 flex items-center gap-3">
-                  <XCircle size={20} /> No incluye
+                  <XCircle size={20} aria-hidden="true" /> No incluye
                 </h3>
                 <ul className="space-y-4">
                   {tour.notIncluded.map((item, i) => (
@@ -286,7 +286,7 @@ export default async function TourPage({ params }: Props) {
 
           {/* COLUMNA DERECHA: CTA STICKY */}
           <div className="lg:col-span-4">
-            <div className="sticky top-32 bg-[#FF898B] p-10 rounded-[4rem] text-white shadow-2xl space-y-8">
+            <div className="sticky top-32 bg-[#D46E70] p-10 rounded-[4rem] text-white shadow-2xl space-y-8">
               <div className="space-y-2 text-center">
                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#F0C65A]">Reserva VIP</p>
                 <h3 className="text-3xl font-black uppercase tracking-tighter leading-none italic">
@@ -299,7 +299,7 @@ export default async function TourPage({ params }: Props) {
                   href={`https://wa.me/${telephone}?text=Hola! Quiero reservar el tour: ${tour.name}`}
                   className="flex items-center justify-center gap-3 w-full bg-white text-[#EB268F] py-5 rounded-full font-black uppercase tracking-widest text-sm hover:bg-[#F0C65A] hover:text-slate-900 transition-all shadow-lg"
                 >
-                  <MessageCircle size={20} />
+                  <MessageCircle size={20} aria-hidden="true" />
                   ¡Quiero este tour!
                 </a>
                 <p className="text-[10px] text-center font-bold text-white/60 uppercase">
@@ -309,7 +309,7 @@ export default async function TourPage({ params }: Props) {
 
               <div className="pt-8 border-t border-white/20">
                 <div className="flex items-center gap-4 text-white/80">
-                  <ShieldCheck size={32} className="text-[#F0C65A]" />
+                  <ShieldCheck size={32} className="text-[#F0C65A]" aria-hidden="true" />
                   <p className="text-[9px] font-black uppercase leading-tight">
                     Agencia con Registro Nacional de Turismo <br />
                     Garantía de seguridad y confianza

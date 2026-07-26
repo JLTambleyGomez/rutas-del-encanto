@@ -16,14 +16,14 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
   
   const getIcon = (category: string) => {
     switch (category.toUpperCase()) {
-      case 'TRÁMITES': return <Globe size={20} />;
-      case 'TRANSPORTE': return <Car size={20} />;
-      default: return <Plane size={20} />;
+      case 'TRÁMITES': return <Globe size={20} aria-hidden="true" />;
+      case 'TRANSPORTE': return <Car size={20} aria-hidden="true" />;
+      default: return <Plane size={20} aria-hidden="true" />;
     }
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#FF898B] py-24 lg:py-36">
+    <section className="relative overflow-hidden bg-[#D46E70] py-24 lg:py-36">
       {/* Luces de Neón de Fondo (Glow effects) */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#EB268F] rounded-full blur-[160px] opacity-10 -mr-64 -mt-64" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#F0C65A] rounded-full blur-[160px] opacity-5 -ml-64 -mb-64" />
@@ -91,7 +91,7 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
       
       {/* Icono de flecha minimalista arriba */}
       <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-[#EB268F] group-hover:border-[#EB268F] transition-all duration-500">
-        <ArrowUpRight size={24} />
+        <ArrowUpRight size={24} aria-hidden="true" />
       </div>
     </div>
 
@@ -109,7 +109,7 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
 
       <div className="flex items-center gap-4 border-t border-white/10 pt-6">
         <div className="flex items-center gap-3">
-          <ShieldCheck size={20} className="text-[#EB268F]" />
+          <ShieldCheck size={20} className="text-[#EB268F]" aria-hidden="true" />
           <span className="text-[11px] font-black text-white uppercase tracking-[0.2em]">
             Servicio Garantizado
           </span>

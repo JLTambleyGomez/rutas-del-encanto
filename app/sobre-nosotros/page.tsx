@@ -86,7 +86,7 @@ export default function SobreNosotrosPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FF898B] text-slate-900">
+    <main className="min-h-screen bg-[#D46E70] text-slate-900">
       {/* Script inyectado en el servidor */}
       <script
         type="application/ld+json"
@@ -109,7 +109,7 @@ export default function SobreNosotrosPage() {
           </span>
           <h1 className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-[0.85]">
             CONECTANDO <br />
-            <span className="text-[#FF898B]">HISTORIAS</span>
+            <span className="text-[#FFB8BA]">HISTORIAS</span>
           </h1>
         </div>
       </section>
@@ -135,7 +135,7 @@ export default function SobreNosotrosPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {['Experiencias Personalizadas', 'Aliados Locales de Confianza', 'Gestión Logística VIP', 'Compromiso Sostenible'].map((text) => (
                 <div key={text} className="flex items-center gap-3 font-bold text-sm text-slate-100 uppercase tracking-tight">
-                  <CheckCircle2 className="text-[#ffeda4]" size={20} />
+                  <CheckCircle2 className="text-[#ffeda4]" size={20} aria-hidden="true" />
                   {text}
                 </div>
               ))}
@@ -147,7 +147,7 @@ export default function SobreNosotrosPage() {
             <div className="bg-slate-50 p-8 rounded-[3rem] border-2 border-dashed border-slate-200">
               <div className="flex items-center gap-4 mb-6">
                 <div className="bg-[#EB268F] p-4 rounded-2xl text-white shadow-lg">
-                  <ShieldCheck size={32} />
+                  <ShieldCheck size={32} aria-hidden="true" />
                 </div>
                 <div>
                   <span className="text-xs font-black text-slate-800 uppercase tracking-widest">Agencia Legal</span>
@@ -168,14 +168,14 @@ export default function SobreNosotrosPage() {
       <section className="py-24 bg-slate-900 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
           <div className="group p-12 bg-white/5 border border-white/10 rounded-[4rem] hover:bg-white/10 transition-all">
-            <Target className="text-[#EB268F] mb-8" size={48} />
+            <Target className="text-[#EB268F] mb-8" size={48} aria-hidden="true" />
             <h3 className="text-3xl font-black text-white mb-6 uppercase">Misión</h3>
             <p className="text-slate-300 text-lg leading-relaxed">
               Diseñar y ofrecer experiencias de viaje inolvidables en Colombia, que conecten, inspiren y superen las expectativas a través de un servicio personalizado y de alta calidad.
             </p>
           </div>
           <div className="group p-12 bg-white/5 border border-white/10 rounded-[4rem] hover:bg-white/10 transition-all">
-            <Eye className="text-[#F0C65A] mb-8" size={48} />
+            <Eye className="text-[#F0C65A] mb-8" size={48} aria-hidden="true" />
             <h3 className="text-3xl font-black text-white mb-6 uppercase">Visión</h3>
             <p className="text-slate-300 text-lg leading-relaxed">
               Ser la agencia líder en turismo receptivo en Colombia, reconocida internacionalmente por la autenticidad de nuestras experiencias y compromiso sostenible.
@@ -189,12 +189,12 @@ export default function SobreNosotrosPage() {
         <h2 className="text-4xl font-black text-slate-100 mb-16 uppercase tracking-tighter italic">Nuestros Valores</h2>
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-12">
           {[
-            { t: 'Pasión por Colombia', i: <Heart className="text-[#EB268F]" /> },
-            { t: 'Excelencia', i: <Sparkles className="text-[#F0C65A]" /> },
-            { t: 'Autenticidad', i: <MapPin className="text-[#EB268F]" /> },
-            { t: 'Responsabilidad', i: <Leaf className="text-[#F0C65A]" /> },
-            { t: 'Confianza', i: <ShieldCheck className="text-[#EB268F]" /> },
-            { t: 'Conexiones', i: <Users className="text-[#F0C65A]" /> },
+            { t: 'Pasión por Colombia', i: <Heart className="text-[#EB268F]" aria-hidden="true" /> },
+            { t: 'Excelencia', i: <Sparkles className="text-[#F0C65A]" aria-hidden="true" /> },
+            { t: 'Autenticidad', i: <MapPin className="text-[#EB268F]" aria-hidden="true" /> },
+            { t: 'Responsabilidad', i: <Leaf className="text-[#F0C65A]" aria-hidden="true" /> },
+            { t: 'Confianza', i: <ShieldCheck className="text-[#EB268F]" aria-hidden="true" /> },
+            { t: 'Conexiones', i: <Users className="text-[#F0C65A]" aria-hidden="true" /> },
           ].map((v, index) => (
             <div key={index} className="flex flex-col items-center gap-4">
               <div className="p-6 bg-slate-50 rounded-full group-hover:bg-white transition-colors">
@@ -208,7 +208,7 @@ export default function SobreNosotrosPage() {
 
       {/* CTA FINAL */}
       <section className="pb-24 px-6">
-        <div className="max-w-5xl mx-auto bg-[#FF898B] p-12 md:p-20 rounded-[4rem] text-center shadow-2xl relative overflow-hidden">
+        <div className="max-w-5xl mx-auto bg-[#D46E70] p-12 md:p-20 rounded-[4rem] text-center shadow-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-[#EB268F]/20 to-transparent pointer-events-none" />
           <h2 className="text-4xl md:text-6xl font-black text-white mb-8 leading-[0.9]">
             ¿LISTO PARA ESCRIBIR <br /> TU PROPIA HISTORIA?
@@ -217,7 +217,7 @@ export default function SobreNosotrosPage() {
             href="/#contact"
             className="inline-flex items-center gap-4 bg-white text-[#EB268F] px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] shadow-xl hover:scale-105 transition-transform"
           >
-            Contáctanos <ArrowRight />
+            Contáctanos <ArrowRight aria-hidden="true" />
           </Link>
         </div>
       </section>

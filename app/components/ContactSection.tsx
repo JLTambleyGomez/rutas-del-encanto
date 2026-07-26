@@ -59,7 +59,7 @@ const ContactSection = () => {
                       <span className="text-[#F0C65A]">{agent.lastName}</span>
                     </h3>
                     <div className="mt-4 flex items-center justify-center md:justify-start gap-2 text-[#F0C65A]">
-                      <ShieldCheck size={16} />
+                      <ShieldCheck size={16} aria-hidden="true" />
                       <span className="text-[11px] font-black uppercase tracking-widest">RNT {agent.rnt}</span>
                     </div>
                   </div>
@@ -67,13 +67,13 @@ const ContactSection = () => {
                   <div className="space-y-3">
                     <Link href={agent.waLink} className="flex items-center gap-4 text-white hover:text-[#F0C65A] transition-all group/link">
                       <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center group-hover/link:bg-white group-hover/link:text-[#EB268F] transition-all">
-                        <Phone size={18} />
+                        <Phone size={18} aria-hidden="true" />
                       </div>
                       <span className="font-bold text-sm tracking-tight">{agent.phone}</span>
                     </Link>
                     <Link href={`mailto:${agent.email}`} className="flex items-center gap-4 text-white hover:text-[#F0C65A] transition-all group/link">
                       <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center group-hover/link:bg-white group-hover/link:text-[#EB268F] transition-all">
-                        <Mail size={18} />
+                        <Mail size={18} aria-hidden="true" />
                       </div>
                       <span className="font-bold text-[10px] md:text-xs truncate max-w-[180px] md:max-w-none">{agent.email}</span>
                     </Link>
@@ -118,7 +118,7 @@ const ContactSection = () => {
           </div>
 
           <div className="group bg-slate-900/40 backdrop-blur-xl px-10 py-4 rounded-full border border-white/10 flex items-center gap-4">
-            <MapPin size={16} className="text-[#F0C65A]" />
+            <MapPin size={16} className="text-[#F0C65A]" aria-hidden="true" />
             <div className="flex flex-col">
               <span className="text-white font-black uppercase tracking-[0.2em] text-[9px]">Bogotá, Colombia</span>
               <span className="text-slate-400 font-bold uppercase tracking-tighter text-[8px]">Operación Nacional e Internacional</span>

@@ -23,17 +23,17 @@ export default function Hero() {
       <div className="relative z-10 text-center px-8 max-w-5xl">
         <a
           href="#tour-destacado"
-          className="inline-flex items-center gap-2 bg-[#F0C65A] text-[#7a5a10] px-5 py-2 rounded-full font-black uppercase tracking-widest text-xs mb-6 shadow-xl hover:scale-105 transition-transform"
+          className="inline-flex items-center gap-2 bg-[#F0C65A] text-[#3d2b00] px-5 py-2 rounded-full font-black uppercase tracking-widest text-xs mb-6 shadow-xl hover:scale-105 transition-transform"
           data-aos="fade-down"
         >
-          <Sparkles size={14} /> Especial Agosto: Tour de los Silleteros
+          <Sparkles size={14} aria-hidden="true" /> Especial Agosto: Tour de los Silleteros
         </a>
 
         <h1
           className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight drop-shadow-2xl uppercase tracking-tighter" 
           data-aos="fade-down"
         >
-          RUTAS <span className="text-[#FF898B]">DEL ENCANTO</span>
+          RUTAS <span className="text-[#FFB8BA]">DEL ENCANTO</span>
         </h1>
 
         <p
@@ -58,14 +58,15 @@ export default function Hero() {
         >
           <a
             href={`https://wa.me/${telephone.replace(/\+/g, '')}?text=Hola! Quiero cotizar mi viaje`}
-            className="bg-[#FF7A00] text-white hover:bg-[#e66d00] px-10 py-4 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
+            className="bg-[#D46500] text-white hover:bg-[#b85700] px-10 py-4 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
           >
             Cotizar mi viaje
           </a>
 
           <a
             href="#tours"
-            className="bg-white text-[#FF4D8D] hover:bg-slate-100 px-10 py-4 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
+            className="bg-white text-[#C41C66] hover:bg-slate-100 px-10 py-4 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
+            aria-label="Ver todos los destinos disponibles en Colombia"
           >
             Ver destinos
           </a>

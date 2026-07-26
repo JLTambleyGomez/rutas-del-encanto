@@ -4,7 +4,7 @@ import { telephone } from '@/lib/seo';
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#FF898B] px-6 py-24 sm:py-32 lg:px-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#D46E70] px-6 py-24 sm:py-32 lg:px-8">
       <div className="text-center">
         <p className="text-8xl font-black text-[#F0C65A] drop-shadow-md">
           404
@@ -23,7 +23,7 @@ export default function NotFound() {
             href="/"
             className="inline-flex items-center gap-2 bg-[#EB268F] hover:bg-white hover:text-[#EB268F] text-white px-8 py-4 rounded-full font-black uppercase tracking-widest text-sm transition-all shadow-lg"
           >
-            <MapPin size={18} />
+            <MapPin size={18} aria-hidden="true" />
             Volver al inicio
           </Link>
 

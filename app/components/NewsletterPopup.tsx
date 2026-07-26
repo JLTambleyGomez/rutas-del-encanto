@@ -44,18 +44,18 @@ const NewsletterPopup = () => {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-6">
       <div className="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 pt-10 text-center overflow-hidden animate-in fade-in zoom-in-95 duration-300">
-        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#FF898B] to-[#F0C65A]" />
+        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#D46E70] to-[#F0C65A]" />
 
         <button
           onClick={close}
           aria-label="Cerrar"
           className="absolute top-6 right-4 text-slate-400 hover:text-[#EB268F] transition-colors"
         >
-          <X size={22} />
+          <X size={22} aria-hidden="true" />
         </button>
 
-        <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center rounded-full bg-[#FF898B]/10 text-[#EB268F]">
-          <Gift size={32} />
+        <div className="mx-auto mb-6 w-16 h-16 flex items-center justify-center rounded-full bg-[#D46E70]/10 text-[#EB268F]">
+          <Gift size={32} aria-hidden="true" />
         </div>
 
         {status === 'success' ? (
@@ -78,12 +78,13 @@ const NewsletterPopup = () => {
                 placeholder="tu@correo.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-5 py-3 rounded-full border border-[#FF898B]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
+                aria-label="Correo electrónico para suscribirse al newsletter"
+                className="w-full px-5 py-3 rounded-full border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
               />
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full bg-[#F0C65A] hover:bg-[#EB268F] hover:text-white text-[#7a5a10] px-8 py-3 rounded-full font-black uppercase tracking-wider text-sm transition-all disabled:opacity-60"
+                className="w-full bg-[#F0C65A] hover:bg-[#EB268F] hover:text-white text-[#3d2b00] px-8 py-3 rounded-full font-black uppercase tracking-wider text-sm transition-all disabled:opacity-60"
               >
                 {status === 'loading' ? 'Enviando...' : 'Suscribirme'}
               </button>

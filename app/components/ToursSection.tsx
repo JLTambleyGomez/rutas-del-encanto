@@ -14,7 +14,7 @@ interface Tour {
 
 const ToursSection = ({ tours }: { tours: Tour[] }) => {
   return (
-    <section id="tours" className="relative overflow-hidden bg-[#FF898B] py-20 lg:py-32">
+    <section id="tours" className="relative overflow-hidden bg-[#D46E70] py-20 lg:py-32">
       <div className="absolute top-0 left-0 w-72 h-72 bg-[#EB268F] rounded-full blur-3xl opacity-20 -ml-36 -mt-36" />
       
       <div className="relative z-10 container mx-auto px-6">
@@ -25,8 +25,8 @@ const ToursSection = ({ tours }: { tours: Tour[] }) => {
               Destinos que <br /> <span className="text-yellow-100">Enamoran</span>
             </h3>
           </div>
-          <Link href="/tours" className="group flex items-center gap-3 text-white font-black uppercase tracking-widest hover:text-[#F0C65A] transition-colors">
-            Explorar catálogo <ArrowRight className="group-hover:translate-x-2 transition-transform" />
+          <Link href="/tours" className="group flex items-center gap-3 text-white font-black uppercase tracking-widest hover:text-[#F0C65A] transition-colors" aria-label="Explorar el catálogo completo de tours y experiencias">
+            Explorar catálogo <ArrowRight className="group-hover:translate-x-2 transition-transform" aria-hidden="true" />
           </Link>
         </div>
 
@@ -58,10 +58,10 @@ const ToursSection = ({ tours }: { tours: Tour[] }) => {
                 <div className="p-8">
                   <div className="flex items-center gap-4 mb-4">
                     <span className="flex items-center gap-1 text-[10px] font-bold text-[#EB268F] uppercase tracking-tighter bg-pink-50 px-3 py-1 rounded-full">
-                      <MapPin size={12} /> {tour.location}
+                      <MapPin size={12} aria-hidden="true" /> {tour.location}
                     </span>
                     <span className="flex items-center gap-1 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
-                      <Clock size={12} /> {tour.duration}
+                      <Clock size={12} aria-hidden="true" /> {tour.duration}
                     </span>
                   </div>
                   
@@ -72,6 +72,7 @@ const ToursSection = ({ tours }: { tours: Tour[] }) => {
                   <Link 
                     href={`/tours/${tour.slug}`}
                     className="inline-flex items-center justify-center w-full bg-[#EB268F] hover:bg-[#EB268F] hover:text-white text-slate-100 py-4 rounded-2xl font-black transition-all uppercase tracking-widest text-xs"
+                    aria-label={`Ver detalle del tour ${tour.name}`}
                   >
                     Ver Destino
                   </Link>

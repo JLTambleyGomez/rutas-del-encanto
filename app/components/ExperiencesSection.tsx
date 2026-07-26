@@ -54,7 +54,7 @@ const ExperienceCard = ({ exp, index }: { exp: Experience; index: number }) => {
       <div className="absolute inset-0 p-10 flex flex-col justify-end">
         <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
           <div className="flex items-center gap-2 mb-3">
-             <Heart size={16} className="text-[#F0C65A] fill-[#F0C65A]" />
+             <Heart size={16} className="text-[#F0C65A] fill-[#F0C65A]" aria-hidden="true" />
              <span className="text-white/70 text-[10px] font-black uppercase tracking-widest">Momentos Rutas</span>
           </div>
           <h4 className="text-2xl font-black text-white uppercase italic leading-none mb-4">
@@ -91,8 +91,8 @@ const ExperiencesSection = ({ experiences }: { experiences: Experience[] }) => {
       <div className="relative z-10 container mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div data-aos="fade-up">
-            <h2 className="text-[#EB268F] text-sm font-black uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
-              <Camera size={18} /> Galería de Momentos
+            <h2 className="text-[#C41C66] text-sm font-black uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
+              <Camera size={18} aria-hidden="true" /> Galería de Momentos
             </h2>
             <h3 className="text-slate-200 text-5xl md:text-6xl font-black leading-[0.85] uppercase italic">
               Nuestras <br /> <span className="text-[#F0C65A]">Experiencias</span>

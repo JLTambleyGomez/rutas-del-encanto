@@ -98,7 +98,7 @@ export default function PrivacidadPage() {
             Los titulares podrán ejercer sus derechos o presentar consultas relacionadas con el tratamiento de sus datos personales a través de nuestros canales oficiales de atención.
           </p>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="bg-[#FF898B]/10 p-5 rounded-2xl">
+            <div className="bg-[#D46E70]/10 p-5 rounded-2xl">
               <p className="font-black text-slate-800">Rutas del Encanto</p>
               <p className="text-sm">Registro Nacional de Turismo (RNT): 272928</p>
             </div>

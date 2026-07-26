@@ -28,7 +28,7 @@ const PqrsForm = () => {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-5 py-3 rounded-2xl border border-[#FF898B]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
+            className="w-full px-5 py-3 rounded-2xl border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
           />
         </div>
         <div className="space-y-2">
@@ -38,7 +38,7 @@ const PqrsForm = () => {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-5 py-3 rounded-2xl border border-[#FF898B]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
+            className="w-full px-5 py-3 rounded-2xl border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
           />
         </div>
       </div>
@@ -52,7 +52,7 @@ const PqrsForm = () => {
               type="button"
               onClick={() => setType(t)}
               className={`px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wide transition-colors ${
-                type === t ? 'bg-[#EB268F] text-white' : 'bg-[#FF898B]/10 text-slate-700 hover:bg-[#FF898B]/20'
+                type === t ? 'bg-[#EB268F] text-white' : 'bg-[#D46E70]/10 text-slate-700 hover:bg-[#D46E70]/20'
               }`}
             >
               {t}
@@ -68,7 +68,7 @@ const PqrsForm = () => {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full px-5 py-3 rounded-2xl border border-[#FF898B]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A] resize-none"
+          className="w-full px-5 py-3 rounded-2xl border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A] resize-none"
         />
       </div>
 
