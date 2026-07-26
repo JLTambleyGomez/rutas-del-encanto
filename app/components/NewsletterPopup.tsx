@@ -72,13 +72,16 @@ const NewsletterPopup = () => {
             </h3>
 
             <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-3">
+              <label htmlFor="newsletter-email" className="sr-only">
+                Correo electrónico para suscribirse al newsletter
+              </label>
               <input
+                id="newsletter-email"
                 type="email"
                 required
                 placeholder="tu@correo.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                aria-label="Correo electrónico para suscribirse al newsletter"
                 className="w-full px-5 py-3 rounded-full border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
               />
               <button

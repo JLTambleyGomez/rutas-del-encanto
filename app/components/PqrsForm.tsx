@@ -22,22 +22,26 @@ const PqrsForm = () => {
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid sm:grid-cols-2 gap-5">
         <div className="space-y-2">
-          <label className="text-xs font-black uppercase tracking-widest text-slate-700">Nombre completo</label>
+          <label htmlFor="pqrs-name" className="text-xs font-black uppercase tracking-widest text-slate-700">Nombre completo</label>
           <input
+            id="pqrs-name"
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
+            aria-label="Nombre completo"
             className="w-full px-5 py-3 rounded-2xl border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
           />
         </div>
         <div className="space-y-2">
-          <label className="text-xs font-black uppercase tracking-widest text-slate-700">Correo electrónico</label>
+          <label htmlFor="pqrs-email" className="text-xs font-black uppercase tracking-widest text-slate-700">Correo electrónico</label>
           <input
+            id="pqrs-email"
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            aria-label="Correo electrónico"
             className="w-full px-5 py-3 rounded-2xl border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
           />
         </div>
@@ -45,11 +49,13 @@ const PqrsForm = () => {
 
       <div className="space-y-2">
         <label className="text-xs font-black uppercase tracking-widest text-slate-700">Tipo de solicitud</label>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3" role="radiogroup" aria-label="Tipo de solicitud">
           {types.map((t) => (
             <button
               key={t}
               type="button"
+              role="radio"
+              aria-checked={type === t}
               onClick={() => setType(t)}
               className={`px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wide transition-colors ${
                 type === t ? 'bg-[#EB268F] text-white' : 'bg-[#D46E70]/10 text-slate-700 hover:bg-[#D46E70]/20'
@@ -62,12 +68,14 @@ const PqrsForm = () => {
       </div>
 
       <div className="space-y-2">
-        <label className="text-xs font-black uppercase tracking-widest text-slate-700">Mensaje</label>
+        <label htmlFor="pqrs-message" className="text-xs font-black uppercase tracking-widest text-slate-700">Mensaje</label>
         <textarea
+          id="pqrs-message"
           required
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
+          aria-label="Mensaje de la solicitud"
           className="w-full px-5 py-3 rounded-2xl border border-[#D46E70]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A] resize-none"
         />
       </div>
