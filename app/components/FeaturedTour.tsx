@@ -44,7 +44,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
                 Vive la Feria de las Flores este agosto en Medellín. Cupos limitados para una experiencia única e inolvidable.
               </p>
               <Link
-                href="#contact"
+                href="/#contact"
                 className="group inline-flex items-center gap-3 bg-[#EB268F] hover:bg-white hover:text-[#EB268F] text-white px-10 py-4 rounded-full font-black uppercase tracking-widest text-sm transition-all hover:scale-105 shadow-2xl"
               >
                 Pídelo ya

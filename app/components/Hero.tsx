@@ -72,7 +72,7 @@ export default function Hero({ featuredTour }: HeroProps = {}) {
           </a>
 
           <a
-            href="#tours"
+            href="/tours"
             className="bg-white text-[#C41C66] hover:bg-slate-100 px-10 py-5 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
             aria-label="Ver todos los destinos disponibles en Colombia"
           >
