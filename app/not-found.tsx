@@ -4,7 +4,7 @@ import { telephone } from '@/lib/seo';
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#BF5557] px-6 py-24 sm:py-32 lg:px-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#9E4648] px-6 py-24 sm:py-32 lg:px-8">
       <div className="text-center">
         <p className="text-8xl font-black text-[#F0C65A] drop-shadow-md">
           404
@@ -14,7 +14,7 @@ export default function NotFound() {
           Ruta no encontrada
         </h1>
 
-        <p className="mt-6 text-base leading-7 text-white/90 font-medium max-w-md mx-auto">
+        <p className="mt-6 text-base leading-7 text-white font-medium max-w-md mx-auto">
           Parece que este destino no existe o cambió de dirección. Vuelve al inicio y sigamos planeando tu próximo viaje.
         </p>
 

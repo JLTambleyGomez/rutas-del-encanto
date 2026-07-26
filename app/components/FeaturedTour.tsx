@@ -17,7 +17,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
   // Si no hay tour destacado en la DB, mostramos el contenido por defecto
   if (!tour) {
     return (
-      <section id="tour-destacado" className="relative overflow-hidden bg-[#BF5557] py-20 lg:py-28">
+      <section id="tour-destacado" className="relative overflow-hidden bg-[#9E4648] py-20 lg:py-28">
         <div className="absolute top-0 right-0 w-72 h-72 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-36 -mt-36" />
         <div className="relative z-10 container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -40,7 +40,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
               <h2 className="text-white text-4xl md:text-5xl font-black leading-tight drop-shadow-md mb-4">
                 Tour de los <span className="text-yellow-100">Silleteros</span>
               </h2>
-              <p className="text-white/90 text-base md:text-lg font-semibold max-w-xl mx-auto lg:mx-0 mb-8">
+              <p className="text-white text-base md:text-lg font-semibold max-w-xl mx-auto lg:mx-0 mb-8">
                 Vive la Feria de las Flores este agosto en Medellín. Cupos limitados para una experiencia única e inolvidable.
               </p>
               <Link
@@ -59,7 +59,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
 
   // Tour destacado desde la base de datos
   return (
-    <section id="tour-destacado" className="relative overflow-hidden bg-[#BF5557] py-20 lg:py-28">
+    <section id="tour-destacado" className="relative overflow-hidden bg-[#9E4648] py-20 lg:py-28">
       <div className="absolute top-0 right-0 w-72 h-72 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-36 -mt-36" />
 
       <div className="relative z-10 container mx-auto px-6">
@@ -85,7 +85,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
               {tour.name}
             </h2>
 
-            <div className="flex items-center justify-center lg:justify-start gap-4 text-white/80 text-sm font-semibold mb-4">
+            <div className="flex items-center justify-center lg:justify-start gap-4 text-white text-sm font-semibold mb-4">
               <span className="flex items-center gap-1.5">
                 <MapPin size={16} aria-hidden="true" /> {tour.location}
               </span>
@@ -94,7 +94,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
               </span>
             </div>
 
-            <p className="text-white/90 text-base md:text-lg font-semibold max-w-xl mx-auto lg:mx-0 mb-8">
+            <p className="text-white text-base md:text-lg font-semibold max-w-xl mx-auto lg:mx-0 mb-8">
               {tour.description}
             </p>
 

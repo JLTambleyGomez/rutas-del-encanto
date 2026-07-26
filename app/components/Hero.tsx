@@ -45,7 +45,7 @@ export default function Hero() {
         </p>
 
         <p
-          className="text-sm md:text-base font-medium text-white/90 max-w-3xl mx-auto drop-shadow-lg mb-10 tracking-wide"
+          className="text-sm md:text-base font-medium text-white max-w-3xl mx-auto drop-shadow-lg mb-10 tracking-wide"
           data-aos="fade-up"
         >
           Viajes nacionales • Internacionales • Grupos • Peregrinaciones • Turismo corporativo • Experiencias a medida.

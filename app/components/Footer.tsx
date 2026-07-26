@@ -7,7 +7,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#BF5557] text-white pt-24 pb-12 px-6 overflow-hidden relative">
+    <footer className="bg-[#9E4648] text-white pt-24 pb-12 px-6 overflow-hidden relative">
       {/* Acentos de luz de marca */}
       <div className="absolute top-0 left-1/4 w-64 h-64 bg-[#EB268F] rounded-full blur-[120px] opacity-10 pointer-events-none" />
       
@@ -21,7 +21,7 @@ const Footer = () => {
                 RUTAS DEL <br />
                 <span className="text-white">ENCANTO</span>
               </h3>
-              <p className="text-white/90 text-[10px] font-black uppercase tracking-[0.4em]">
+              <p className="text-white text-[10px] font-black uppercase tracking-[0.4em]">
                 Travel & Logistics
               </p>
             </div>
@@ -57,7 +57,7 @@ const Footer = () => {
               <Link href="/pqrs" className="hover:text-[#EB268F] transition-colors">PQRS</Link>
             </nav>
             <div className="pt-4 border-t border-white/10">
-               <p className="text-[10px] font-bold text-white/90 uppercase leading-relaxed">
+               <p className="text-[10px] font-bold text-white uppercase leading-relaxed">
                  RNT: 272928 — 204336 <br />
                  NIT: 1152184418-7 — 1030526028-4
                </p>
@@ -116,15 +116,15 @@ const Footer = () => {
 
         {/* Marco Normativo */}
         <div className="mb-12 px-6 text-center">
-          <p className="text-[9px] font-bold text-white/90 uppercase tracking-widest mb-1">Marco Normativo</p>
-          <p className="text-[9px] text-white/80 leading-relaxed max-w-4xl mx-auto">
+          <p className="text-[9px] font-bold text-white uppercase tracking-widest mb-1">Marco Normativo</p>
+          <p className="text-[9px] text-white leading-relaxed max-w-4xl mx-auto">
             Las políticas de Rutas del Encanto y Colombia Voyages se desarrollan conforme a la legislación colombiana vigente, incluyendo la Ley General de Turismo (Ley 300 de 1996 y sus modificaciones), la Ley 679 de 2001, la Ley 1336 de 2009, la Ley 1098 de 2006, la Ley 1480 de 2011, la Ley 1581 de 2012 y el Decreto 1074 de 2015, entre otras normas aplicables.
           </p>
         </div>
 
         {/* Bottom Bar con Logos */}
         <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-[10px] font-bold text-white/90 uppercase tracking-widest text-center md:text-left">
+          <p className="text-[10px] font-bold text-white uppercase tracking-widest text-center md:text-left">
             © {currentYear} RUTAS DEL ENCANTO COL TRAVEL. TODOS LOS DERECHOS RESERVADOS.
           </p>
           

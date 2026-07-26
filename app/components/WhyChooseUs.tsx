@@ -10,7 +10,7 @@ const reasons = [
 ];
 
 const variants = [
-  { iconBg: 'bg-[#BF5557]/10', iconColor: 'text-[#EB268F]', hoverBg: 'group-hover:bg-[#EB268F]' },
+  { iconBg: 'bg-[#9E4648]/10', iconColor: 'text-[#EB268F]', hoverBg: 'group-hover:bg-[#EB268F]' },
   { iconBg: 'bg-[#F0C65A]/20', iconColor: 'text-[#c99a2e]', hoverBg: 'group-hover:bg-[#F0C65A]' },
 ];
 

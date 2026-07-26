@@ -286,7 +286,7 @@ export default async function TourPage({ params }: Props) {
 
           {/* COLUMNA DERECHA: CTA STICKY */}
           <div className="lg:col-span-4">
-            <div className="sticky top-32 bg-[#BF5557] p-10 rounded-[4rem] text-white shadow-2xl space-y-8">
+            <div className="sticky top-32 bg-[#9E4648] p-10 rounded-[4rem] text-white shadow-2xl space-y-8">
               <div className="space-y-2 text-center">
                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#F0C65A]">Reserva VIP</p>
                 <h3 className="text-3xl font-black uppercase tracking-tighter leading-none italic">
@@ -308,7 +308,7 @@ export default async function TourPage({ params }: Props) {
               </div>
 
               <div className="pt-8 border-t border-white/20">
-                <div className="flex items-center gap-4 text-white/80">
+                <div className="flex items-center gap-4 text-white">
                   <ShieldCheck size={32} className="text-[#F0C65A]" aria-hidden="true" />
                   <p className="text-[9px] font-black uppercase leading-tight">
                     Agencia con Registro Nacional de Turismo <br />

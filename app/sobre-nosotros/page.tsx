@@ -86,7 +86,7 @@ export default function SobreNosotrosPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#BF5557] text-slate-900">
+    <main className="min-h-screen bg-[#9E4648] text-slate-900">
       {/* Script inyectado en el servidor */}
       <script
         type="application/ld+json"
@@ -208,7 +208,7 @@ export default function SobreNosotrosPage() {
 
       {/* CTA FINAL */}
       <section className="pb-24 px-6">
-        <div className="max-w-5xl mx-auto bg-[#BF5557] p-12 md:p-20 rounded-[4rem] text-center shadow-2xl relative overflow-hidden">
+        <div className="max-w-5xl mx-auto bg-[#9E4648] p-12 md:p-20 rounded-[4rem] text-center shadow-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-[#EB268F]/20 to-transparent pointer-events-none" />
           <h2 className="text-4xl md:text-6xl font-black text-white mb-8 leading-[0.9]">
             ¿LISTO PARA ESCRIBIR <br /> TU PROPIA HISTORIA?

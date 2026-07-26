@@ -30,7 +30,7 @@ const PqrsForm = () => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             aria-label="Nombre completo"
-            className="w-full px-5 py-3 rounded-2xl border border-[#BF5557]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
+            className="w-full px-5 py-3 rounded-2xl border border-[#9E4648]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
           />
         </div>
         <div className="space-y-2">
@@ -42,7 +42,7 @@ const PqrsForm = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-label="Correo electrónico"
-            className="w-full px-5 py-3 rounded-2xl border border-[#BF5557]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
+            className="w-full px-5 py-3 rounded-2xl border border-[#9E4648]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A]"
           />
         </div>
       </div>
@@ -58,7 +58,7 @@ const PqrsForm = () => {
               aria-checked={type === t}
               onClick={() => setType(t)}
               className={`px-5 py-4 rounded-full text-sm font-bold uppercase tracking-wide transition-colors ${
-                type === t ? 'bg-[#EB268F] text-white' : 'bg-[#BF5557]/10 text-slate-700 hover:bg-[#BF5557]/20'
+                type === t ? 'bg-[#EB268F] text-white' : 'bg-[#9E4648]/10 text-slate-700 hover:bg-[#9E4648]/20'
               }`}
             >
               {t}
@@ -76,7 +76,7 @@ const PqrsForm = () => {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           aria-label="Mensaje de la solicitud"
-          className="w-full px-5 py-3 rounded-2xl border border-[#BF5557]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A] resize-none"
+          className="w-full px-5 py-3 rounded-2xl border border-[#9E4648]/30 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#F0C65A] resize-none"
         />
       </div>
 

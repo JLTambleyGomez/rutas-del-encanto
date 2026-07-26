@@ -10,7 +10,7 @@ const steps = [
 ];
 
 const variants = [
-  { cardBg: 'bg-[#BF5557]/5', border: 'border-[#FF898B]/20', iconBg: 'bg-white', iconColor: 'text-[#EB268F]', hoverBg: 'group-hover:bg-[#EB268F]' },
+  { cardBg: 'bg-[#9E4648]/5', border: 'border-[#FF898B]/20', iconBg: 'bg-white', iconColor: 'text-[#EB268F]', hoverBg: 'group-hover:bg-[#EB268F]' },
   { cardBg: 'bg-[#F0C65A]/10', border: 'border-[#F0C65A]/30', iconBg: 'bg-white', iconColor: 'text-[#c99a2e]', hoverBg: 'group-hover:bg-[#F0C65A]' },
 ];
 

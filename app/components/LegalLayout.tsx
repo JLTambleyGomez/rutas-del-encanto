@@ -24,7 +24,7 @@ export const Bullets = ({ items }: { items: string[] }) => (
 const LegalLayout = ({ eyebrow, title, subtitle, sections }: LegalLayoutProps) => {
   return (
     <main className="min-h-screen bg-white">
-      <section className="relative overflow-hidden bg-[#BF5557] pt-32 pb-24 px-6 text-center">
+      <section className="relative overflow-hidden bg-[#9E4648] pt-32 pb-24 px-6 text-center">
         <div className="absolute top-0 right-0 w-64 h-64 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-32 -mt-32" />
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#EB268F] rounded-full blur-3xl opacity-10 -ml-48 -mb-48" />
         <div className="relative z-10 max-w-4xl mx-auto">
@@ -42,7 +42,7 @@ const LegalLayout = ({ eyebrow, title, subtitle, sections }: LegalLayoutProps) =
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="text-xs font-bold uppercase tracking-wide text-slate-600 hover:text-white bg-[#BF5557]/10 hover:bg-[#EB268F] px-4 py-2 rounded-full transition-colors"
+              className="text-xs font-bold uppercase tracking-wide text-slate-600 hover:text-white bg-[#9E4648]/10 hover:bg-[#EB268F] px-4 py-2 rounded-full transition-colors"
             >
               {s.title}
             </a>

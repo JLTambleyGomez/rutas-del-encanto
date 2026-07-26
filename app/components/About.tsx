@@ -8,7 +8,7 @@ interface AboutProps {
 
 const About = ({ id }: AboutProps) => {
   return (
-    <section id={id} className="relative overflow-hidden bg-[#BF5557] py-20 lg:py-32">
+    <section id={id} className="relative overflow-hidden bg-[#9E4648] py-20 lg:py-32">
       {/* Decoración de fondo estilo orgánico */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-32 -mt-32" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#EB268F] rounded-full blur-3xl opacity-10 -ml-48 -mb-48" />
@@ -43,7 +43,7 @@ const About = ({ id }: AboutProps) => {
             <h4 className="text-3xl md:text-4xl font-bold text-white leading-tight">
               Más que viajes, creamos conexiones reales
             </h4>
-            <p className="text-lg font-medium leading-relaxed text-white/90">
+            <p className="text-lg font-medium leading-relaxed text-white">
               Somos una agencia apasionada por mostrar la cara más auténtica de Colombia. Desde la vibrante Medellín hasta los paisajes cafeteros y las costas caribeñas, nuestra misión es que vivas el país como un local.
             </p>
             
@@ -77,7 +77,7 @@ const About = ({ id }: AboutProps) => {
         </div>
 
         {/* Bloque de Cierre / CTA */}
-        <div className="relative bg-[#EB268F] rounded-[3rem] p-12 text-center overflow-hidden shadow-2xl" data-aos="flip-up">
+        <div className="relative bg-[#C41C66] rounded-[3rem] p-12 text-center overflow-hidden shadow-2xl" data-aos="flip-up">
           <div className="absolute -top-10 -left-10 w-40 h-40 bg-[#F0C65A] rounded-full opacity-20" />
           
           <div className="relative z-10 max-w-2xl mx-auto">
@@ -103,7 +103,7 @@ const About = ({ id }: AboutProps) => {
               </Link>
             </div>
             
-            <p className="mt-8 text-slate-900 font-bold uppercase tracking-[0.2em] text-xs">
+            <p className="mt-8 text-white font-bold uppercase tracking-[0.2em] text-xs">
               Rutas del Encanto - Col Travel
             </p>
           </div>

@@ -77,7 +77,7 @@ export default function AdminPage() {
   };
 
   if (status === "loading") return (
-    <div className="bg-[#BF5557] h-screen flex items-center justify-center text-white font-bold">
+    <div className="bg-[#9E4648] h-screen flex items-center justify-center text-white font-bold">
       Cargando Panel de Control...
     </div>
   );
@@ -85,7 +85,7 @@ export default function AdminPage() {
   if (!session) return null;
 
   return (
-    <div className="min-h-screen mt-20 bg-[#BF5557] text-white p-6 md:p-12">
+    <div className="min-h-screen mt-20 bg-[#9E4648] text-white p-6 md:p-12">
       {/* HEADER USUARIO */}
       <div className="flex justify-end mb-4">
           <div className="bg-white px-4 py-2 rounded-full border border-slate-200 flex items-center gap-4 shadow-sm">
