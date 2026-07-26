@@ -69,41 +69,85 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // 3. ESTRUCTURA DE DATOS (JSON-LD) PARA GOOGLE
   const agencySchema = {
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "@id": `${siteUrl}/#agency`,
-    "name": "Rutas del Encanto Col Travel",
-    "alternateName": "Rutas del Encanto",
-    "url": siteUrl,
-    "logo": `${siteUrl}/logo-rutas-del-encanto.png`,
-    "image": [`${siteUrl}/og-main.jpg`],
-    "telephone": telephone,
-    "email": "rutasdelencantocoltravel@gmail.com",
-    "priceRange": "$$$",
-    "currenciesAccepted": "COP, MXN, USD",
-    "paymentAccepted": "Efectivo, Transferencia, Tarjeta de Crédito",
-    "areaServed": [
-      { "@type": "City", "name": "Bogotá" },
-      { "@type": "City", "name": "Medellín" },
-      { "@type": "City", "name": "San Andrés" }
-    ],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Bogotá",
-      "addressRegion": "Cundinamarca",
-      "addressCountry": "CO"
-    },
-    "description": "Agencia especializada en tours privados, logística de transporte VIP y trámites de visa mexicana y canadiense.",
-    "openingHours": "Mo-Su 00:00-23:59", // Soporte 24/7 que mencionas en los PDFs
-    "sameAs": [
-      "https://www.instagram.com/rutasdelencanto", // Ajustar a los reales
-      "https://www.facebook.com/rutasdelencanto"
-    ],
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": telephone,
-      "contactType": "customer service",
-      "availableLanguage": ["Spanish", "English"]
-    }
+    "@graph": [
+      {
+        "@type": "TravelAgency",
+        "@id": `${siteUrl}/#agency`,
+        "name": "Rutas del Encanto Col Travel",
+        "alternateName": "Rutas del Encanto",
+        "url": siteUrl,
+        "logo": `${siteUrl}/logo-rutas-del-encanto.png`,
+        "image": `${siteUrl}/og-main.jpg`,
+        "telephone": telephone,
+        "email": "rutasdelencantocoltravel@gmail.com",
+        "priceRange": "$$$",
+        "currenciesAccepted": ["COP", "MXN", "USD"],
+        "paymentAccepted": ["Efectivo", "Transferencia Bancaria", "Tarjeta de Crédito", "Nequi", "Bold"],
+        "areaServed": [
+          { "@type": "City", "name": "Bogotá" },
+          { "@type": "City", "name": "Medellín" },
+          { "@type": "City", "name": "San Andrés" }
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bogotá",
+          "addressRegion": "Cundinamarca",
+          "addressCountry": "CO"
+        },
+        "description": "Agencia especializada en tours privados, logística de transporte VIP y trámites de visa mexicana y canadiense.",
+        "openingHours": "Mo-Su 00:00-23:59",
+        "sameAs": [
+          "https://www.instagram.com/rutasdelencanto",
+          "https://www.facebook.com/rutasdelencanto"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": telephone,
+          "contactType": "customer service",
+          "availableLanguage": ["Spanish", "English"]
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Tours y Experiencias en Colombia",
+          "itemListElement": tours.map(t => ({
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Trip",
+              "name": t.name
+            }
+          }))
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        "name": "Rutas del Encanto Col Travel",
+        "url": siteUrl,
+        "logo": `${siteUrl}/logo-rutas-del-encanto.png`,
+        "description": "Agencia de viajes colombiana especializada en turismo receptivo, tours privados y logística VIP.",
+        "foundingDate": "2023",
+        "numberOfEmployees": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 10
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bogotá",
+          "addressCountry": "CO"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": telephone,
+          "contactType": "customer service",
+          "availableLanguage": ["Spanish", "English"]
+        },
+        "sameAs": [
+          "https://www.instagram.com/rutasdelencanto",
+          "https://www.facebook.com/rutasdelencanto"
+        ]
+      }
+    ]
   };
 
   return (

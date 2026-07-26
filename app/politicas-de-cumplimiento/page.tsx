@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import LegalLayout, { Bullets } from '@/app/components/LegalLayout';
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Políticas de Cumplimiento | Rutas del Encanto',
@@ -151,12 +152,36 @@ export default function PoliticasCumplimientoPage() {
     },
   ];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": siteUrl },
+          { "@type": "ListItem", "position": 2, "name": "Políticas de Cumplimiento", "item": `${siteUrl}/politicas-de-cumplimiento` }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Políticas de Cumplimiento | Rutas del Encanto",
+        "description": "Políticas de prevención ESCNNA, prevención LA/FT, código de ética y transparencia empresarial.",
+        "url": `${siteUrl}/politicas-de-cumplimiento`,
+        "inLanguage": "es",
+        "isPartOf": { "@id": `${siteUrl}/#website` }
+      }
+    ]
+  };
+
   return (
-    <LegalLayout
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <LegalLayout
       eyebrow="Ética e integridad"
       title={<>Políticas de <span className="text-yellow-100">Cumplimiento</span></>}
       subtitle="Rutas del Encanto (RNT 272928) — Colombia Voyages (RNT 204336)"
       sections={sections}
     />
+    </>
   );
 }

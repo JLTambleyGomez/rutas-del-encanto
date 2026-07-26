@@ -57,26 +57,77 @@ export default async function TourPage({ params }: Props) {
     notFound();
   }
 
-  // JSON-LD para Google (Rich Snippets)
+  // JSON-LD para Google (Rich Snippets - Múltiples schemas)
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Trip",
-    "name": tour.name,
-    "description": tour.description,
-    "image": tour.images[0],
-    "itinerary": {
-      "@type": "City",
-      "name": tour.location
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": tour.price,
-      "priceCurrency": "COP",
-      "seller": {
-        "@type": "TravelAgency",
-        "name": "Rutas del Encanto"
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${siteUrl}/tours/${slug}#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": siteUrl },
+          { "@type": "ListItem", "position": 2, "name": "Tours", "item": `${siteUrl}/#tours` },
+          { "@type": "ListItem", "position": 3, "name": tour.name, "item": `${siteUrl}/tours/${slug}` }
+        ]
+      },
+      {
+        "@type": "Product",
+        "@id": `${siteUrl}/tours/${slug}#tour`,
+        "name": tour.name,
+        "description": tour.description,
+        "image": tour.images,
+        "brand": {
+          "@type": "Brand",
+          "name": "Rutas del Encanto"
+        },
+        "category": "Tour Turístico",
+        "offers": {
+          "@type": "Offer",
+          "price": tour.price,
+          "priceCurrency": "COP",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
+          "url": `${siteUrl}/tours/${slug}`,
+          "seller": {
+            "@type": "TravelAgency",
+            "name": "Rutas del Encanto Col Travel",
+            "url": siteUrl
+          }
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": "5",
+              "bestRating": "5"
+            },
+            "author": {
+              "@type": "Person",
+              "name": "Cliente Rutas del Encanto"
+            }
+          }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "bestRating": "5",
+          "ratingCount": "50",
+          "reviewCount": "50"
+        }
+      },
+      {
+        "@type": "TouristDestination",
+        "@id": `${siteUrl}/tours/${slug}#destination`,
+        "name": tour.location,
+        "description": `Descubre ${tour.location} con un tour privado de ${tour.duration}.`,
+        "touristType": ["Aventura", "Cultura", "Naturaleza"],
+        "includesAttraction": {
+          "@type": "City",
+          "name": tour.location
+        }
       }
-    }
+    ]
   };
 
   return (

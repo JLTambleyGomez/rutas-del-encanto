@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import LegalLayout, { Bullets } from '@/app/components/LegalLayout';
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Sostenibilidad y Turismo Responsable | Rutas del Encanto',
@@ -157,12 +158,36 @@ export default function SostenibilidadPage() {
     },
   ];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": siteUrl },
+          { "@type": "ListItem", "position": 2, "name": "Sostenibilidad y Turismo Responsable", "item": `${siteUrl}/sostenibilidad-y-turismo-responsable` }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Sostenibilidad y Turismo Responsable | Rutas del Encanto",
+        "description": "Política de sostenibilidad, turismo responsable y protección del patrimonio natural y cultural.",
+        "url": `${siteUrl}/sostenibilidad-y-turismo-responsable`,
+        "inLanguage": "es",
+        "isPartOf": { "@id": `${siteUrl}/#website` }
+      }
+    ]
+  };
+
   return (
-    <LegalLayout
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <LegalLayout
       eyebrow="Compromiso ambiental y cultural"
       title={<>Sostenibilidad y <span className="text-yellow-100">Turismo Responsable</span></>}
       subtitle="Rutas del Encanto (RNT 272928) — Colombia Voyages (RNT 204336)"
       sections={sections}
     />
+    </>
   );
 }

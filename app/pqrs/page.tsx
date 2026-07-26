@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import { Mail, Phone, Clock } from 'lucide-react';
 import PqrsForm from '@/app/components/PqrsForm';
-import { telephone, telephone2 } from '@/lib/seo';
+import { siteUrl, telephone, telephone2 } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'PQRS | Rutas del Encanto',
@@ -9,7 +9,30 @@ export const metadata: Metadata = {
 };
 
 export default function PqrsPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": siteUrl },
+          { "@type": "ListItem", "position": 2, "name": "PQRS", "item": `${siteUrl}/pqrs` }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "PQRS | Rutas del Encanto",
+        "description": "Radica tus Peticiones, Quejas, Reclamos y Sugerencias con Rutas del Encanto (RNT 272928) y Colombia Voyages (RNT 204336).",
+        "url": `${siteUrl}/pqrs`,
+        "inLanguage": "es",
+        "isPartOf": { "@id": `${siteUrl}/#website` }
+      }
+    ]
+  };
+
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <main className="min-h-screen bg-white">
       <section className="relative overflow-hidden bg-[#FF898B] pt-32 pb-24 px-6 text-center">
         <div className="absolute top-0 right-0 w-64 h-64 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-32 -mt-32" />
@@ -79,5 +102,6 @@ export default function PqrsPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

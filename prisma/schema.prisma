@@ -32,6 +32,7 @@ model Tour {
   included      String[]  // Lista: ["Transporte privado", "Almuerzo típico", "Guía"]
   notIncluded   String[]  // Lista: ["Propinas", "Gastos no especificados"]
   active        Boolean   @default(true)
+  featured      Boolean   @default(false)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }

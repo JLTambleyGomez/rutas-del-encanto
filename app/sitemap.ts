@@ -1,11 +1,12 @@
 import { MetadataRoute } from 'next';
 import { prisma } from "@/lib/prisma";
+import { siteUrl } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://rutasdelencanto.com';
+  const baseUrl = siteUrl || 'https://rutasdelencanto.com';
 
-  // 1. Páginas estáticas
-const staticPages: MetadataRoute.Sitemap = [
+  // 1. Páginas estáticas reales del sitio
+  const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
       lastModified: new Date(),
@@ -13,80 +14,56 @@ const staticPages: MetadataRoute.Sitemap = [
       priority: 1,
     },
     {
-      url: `${baseUrl}/reserva`,
+      url: `${baseUrl}/sobre-nosotros`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/donation`, // ¡Muy importante para el SEO de la causa!
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9, // Prioridad alta para captar donantes
-    },
-        {
-      url: `${baseUrl}/travel-guide`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/travel-guide/how-to-get-there`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
- {
-      url: `${baseUrl}/travel-guide/what-to-pack`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-     {
-      url: `${baseUrl}/travel-guide/best-time`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-     {
-      url: `${baseUrl}/travel-guide/wildlife`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-     {
-      url: `${baseUrl}/travel-guide/safety-health`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-     {
-      url: `${baseUrl}/travel-guide/practical-info`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-
-
-    {
-      url: `${baseUrl}/terms`,
+      url: `${baseUrl}/privacidad`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
     },
+    {
+      url: `${baseUrl}/terminos-y-condiciones`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/politicas-de-cumplimiento`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/sostenibilidad-y-turismo-responsable`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/pqrs`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
   ];
 
-  // 2. Páginas dinámicas de Servicios (SEO Increíble)
-  const services = await prisma.service.findMany({
-    select: { slug: true, updatedAt: true }
+  // 2. Páginas dinámicas de Tours
+  const tours = await prisma.tour.findMany({
+    where: { active: true },
+    select: { slug: true, updatedAt: true },
+    orderBy: { updatedAt: 'desc' },
   });
 
-  const servicePages = services.map((service) => ({
-    url: `${baseUrl}/services/${service.slug}`,
-    lastModified: service.updatedAt,
+  const tourPages: MetadataRoute.Sitemap = tours.map((tour) => ({
+    url: `${baseUrl}/tours/${tour.slug}`,
+    lastModified: tour.updatedAt,
     changeFrequency: 'weekly' as const,
-    priority: 0.7,
+    priority: 0.8,
   }));
 
-  return [...staticPages, ...servicePages];
+  return [...staticPages, ...tourPages];
 }

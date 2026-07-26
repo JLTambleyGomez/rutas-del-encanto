@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import LegalLayout, { Bullets } from '@/app/components/LegalLayout';
+import { siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Términos y Condiciones | Rutas del Encanto',
@@ -174,12 +175,36 @@ export default function TerminosPage() {
     },
   ];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": siteUrl },
+          { "@type": "ListItem", "position": 2, "name": "Términos y Condiciones", "item": `${siteUrl}/terminos-y-condiciones` }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "name": "Términos y Condiciones | Rutas del Encanto",
+        "description": "Términos y condiciones de contratación y prestación de servicios de Rutas del Encanto (RNT 272928) y Colombia Voyages (RNT 204336).",
+        "url": `${siteUrl}/terminos-y-condiciones`,
+        "inLanguage": "es",
+        "isPartOf": { "@id": `${siteUrl}/#website` }
+      }
+    ]
+  };
+
   return (
-    <LegalLayout
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <LegalLayout
       eyebrow="Marco contractual"
       title={<>Términos y <span className="text-yellow-100">Condiciones</span></>}
       subtitle="Vigente para todos los servicios turísticos de Rutas del Encanto y Colombia Voyages."
       sections={sections}
     />
+    </>
   );
 }

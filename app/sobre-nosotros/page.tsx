@@ -5,6 +5,7 @@ import {
   Target, Eye, Heart, ShieldCheck, Users, 
   Leaf, MapPin, Sparkles, ArrowRight, CheckCircle2 
 } from 'lucide-react';
+import { siteUrl, telephone } from '@/lib/seo';
 
 // --- SEO: METADATOS DINÁMICOS (SSR) ---
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   description: 'Conoce a Rutas del Encanto, agencia líder en turismo sostenible y personalizado en Colombia. RNT 272928. Expertos en experiencias auténticas y logística.',
   keywords: ['Agencia de viajes Colombia', 'Turismo sostenible', 'Rutas del Encanto', 'Viajes personalizados Colombia', 'RNT 272928'],
   alternates: {
-    canonical: 'https://rutasdelencanto.com/sobre-nosotros',
+    canonical: `${siteUrl}/sobre-nosotros`,
   },
   openGraph: {
     title: 'Descubre la Magia de Colombia con Rutas del Encanto',
@@ -29,22 +30,57 @@ export default function SobreNosotrosPage() {
     "@graph": [
       {
         "@type": "TravelAgency",
+        "@id": `${siteUrl}/#agency`,
         "name": "Rutas del Encanto Col Travel",
-        "url": "https://rutasdelencanto.com",
-        "image": "https://rutasdelencanto.com/logo-hero.png",
+        "alternateName": "Rutas del Encanto",
+        "url": siteUrl,
+        "image": `${siteUrl}/banner2.png`,
+        "logo": `${siteUrl}/logo-rutas-del-encanto.png`,
+        "telephone": telephone,
+        "email": "rutasdelencantocoltravel@gmail.com",
+        "priceRange": "$$$",
+        "description": "Agencia especializada en experiencias auténticas que revelan la verdadera esencia de Colombia.",
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "CO"
         },
-        "hasCertification": "RNT 272928 - 204336",
-        "description": "Agencia especializada en experiencias auténticas que revelan la verdadera esencia de Colombia."
+        "hasCertification": [
+          { "@type": "Certification", "name": "RNT 272928" },
+          { "@type": "Certification", "name": "RNT 204336" }
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Alejandra Montoya"
+        },
+        "foundingDate": "2023",
+        "numberOfEmployees": "2-10",
+        "areaServed": ["CO", "MX", "US", "CA"],
+        "sameAs": [
+          "https://www.instagram.com/rutasdelencanto",
+          "https://www.facebook.com/rutasdelencanto"
+        ]
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${siteUrl}/sobre-nosotros#breadcrumb`,
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://rutasdelencanto.com" },
-          { "@type": "ListItem", "position": 2, "name": "Sobre Nosotros", "item": "https://rutasdelencanto.com/sobre-nosotros" }
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": siteUrl },
+          { "@type": "ListItem", "position": 2, "name": "Sobre Nosotros", "item": `${siteUrl}/sobre-nosotros` }
         ]
+      },
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        "name": "Rutas del Encanto Col Travel",
+        "url": siteUrl,
+        "logo": `${siteUrl}/logo-rutas-del-encanto.png`,
+        "description": "Agencia de viajes colombiana con RNT 272928, especializada en turismo receptivo y experiencias auténticas.",
+        "foundingDate": "2023",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bogotá",
+          "addressCountry": "CO"
+        }
       }
     ]
   };

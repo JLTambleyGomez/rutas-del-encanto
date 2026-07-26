@@ -2,7 +2,8 @@
 import { useState, useEffect } from 'react';
 import { 
   Plus, Edit2, Trash2, LayoutDashboard, Utensils, 
-  Map, Star, LogOut, Clock, Image as ImageIcon
+  Map, Star, LogOut, Clock, Image as ImageIcon, 
+  Sparkles
 } from 'lucide-react';
 import { signOut, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -16,12 +17,13 @@ export default function AdminPage() {
   const { data: session, status } = useSession();
   const [activeTab, setActiveTab] = useState<'services' | 'tours' | 'experiences'>('tours');
   const [services, setServices] = useState([]);
-  const [tours, setTours] = useState([]);
+  const [tours, setTours] = useState<any[]>([]);
   const [experiences, setExperiences] = useState([]);
   const router = useRouter();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
+  const [featuredId, setFeaturedId] = useState<number | null>(null);
 
   // Redirección si no es admin
   useEffect(() => {
@@ -48,6 +50,23 @@ export default function AdminPage() {
   useEffect(() => { 
     if (status === "authenticated") fetchData(); 
   }, [activeTab, status]);
+
+  // Obtener el ID del tour destacado
+  useEffect(() => {
+    if (tours.length > 0) {
+      const featured = tours.find((t: any) => t.featured);
+      setFeaturedId(featured?.id || null);
+    }
+  }, [tours]);
+
+  const handleToggleFeatured = async (id: number) => {
+    try {
+      await fetch(`/api/tours/${id}/featured`, { method: 'PUT' });
+      fetchData();
+    } catch (error) {
+      console.error("Error al cambiar tour destacado:", error);
+    }
+  };
 
   const handleDelete = async (id: number) => {
     const labels = { services: 'servicio', tours: 'tour', experiences: 'experiencia' };
@@ -103,7 +122,14 @@ export default function AdminPage() {
       {/* GRID DE CONTENIDO */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {activeTab === 'tours' && tours.length > 0 && tours.map((t: any) => (
-          <TourCard key={t.id} tour={t} onEdit={() => { setEditingItem(t); setIsModalOpen(true); }} onDelete={() => handleDelete(t.id)} />
+          <TourCard 
+            key={t.id} 
+            tour={t} 
+            isFeatured={t.id === featuredId}
+            onEdit={() => { setEditingItem(t); setIsModalOpen(true); }} 
+            onDelete={() => handleDelete(t.id)}
+            onToggleFeatured={() => handleToggleFeatured(t.id)}
+          />
         ))}
         {activeTab === 'experiences' &&experiences.length > 0 && experiences.map((e: any) => (
           <ExperienceCard key={e.id} experience={e} onEdit={() => { setEditingItem(e); setIsModalOpen(true); }} onDelete={() => handleDelete(e.id)} />
@@ -138,12 +164,27 @@ function TabButton({ active, onClick, icon, label }: any) {
   );
 }
 
-function TourCard({ tour, onEdit, onDelete }: any) {
+function TourCard({ tour, isFeatured, onEdit, onDelete, onToggleFeatured }: any) {
   return (
-    <div className="bg-white rounded-3xl overflow-hidden shadow-md group hover:shadow-xl transition-all">
+    <div className={`bg-white rounded-3xl overflow-hidden shadow-md group hover:shadow-xl transition-all ${isFeatured ? 'ring-2 ring-[#F0C65A]' : ''}`}>
       <div className="relative h-52">
         <img src={tour.images?.[0] || '/placeholder.jpg'} alt={tour.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        
+        {/* Featured badge */}
+        {isFeatured && (
+          <div className="absolute top-4 left-4 bg-[#F0C65A] text-slate-900 text-[9px] font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5">
+            <Sparkles size={12} /> DESTACADO
+          </div>
+        )}
+
         <div className="absolute top-4 right-4 flex gap-2">
+          <button 
+            onClick={onToggleFeatured}
+            className={`p-2 rounded-xl transition-colors shadow-sm ${isFeatured ? 'bg-[#F0C65A] text-slate-900' : 'bg-white/90 text-slate-400 hover:text-[#F0C65A]'}`}
+            title={isFeatured ? 'Quitar destacado' : 'Marcar como destacado'}
+          >
+            <Sparkles size={16} />
+          </button>
           <button onClick={onEdit} className="p-2 bg-white/90 rounded-xl text-slate-600 hover:text-[#EB268F] transition-colors shadow-sm"><Edit2 size={16} /></button>
           <button onClick={onDelete} className="p-2 bg-white/90 rounded-xl text-slate-600 hover:text-red-500 transition-colors shadow-sm"><Trash2 size={16} /></button>
         </div>

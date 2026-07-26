@@ -38,80 +38,125 @@ export const metadata: Metadata = {
 };
 
 async function getData() {
-  // Obtenemos Tours y Experiencias de la DB
-  const [tours, experiences] = await Promise.all([
+  // Obtenemos Tours, Tour Destacado y Experiencias de la DB
+  const [tours, experiences, featuredTour] = await Promise.all([
     prisma.tour.findMany({ where: { active: true }, take: 6 }),
-    prisma.experience.findMany()
+    prisma.experience.findMany(),
+    prisma.tour.findFirst({ where: { featured: true, active: true } })
   ]);
   return {
     tours: tours ?? [],
-    experiences: experiences ?? []
+    experiences: experiences ?? [],
+    featuredTour: featuredTour ?? null
   };
 }
 
 export default async function HomePage() {
-  const { tours, experiences } = await getData();
+  const { tours, experiences, featuredTour } = await getData();
 
-  // JSON-LD para SEO (TravelAgency)
+  // JSON-LD para SEO (Homepage con múltiples schemas)
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    "name": "Rutas del Encanto Col Travel",
-    "alternateName": "Rutas del Encanto",
-    "image": [`${siteUrl}/logo-rutas-del-encanto.png`],
-    "description": "Agencia de viajes especializada en tours privados y logística de viajes en Bogotá, Medellín y el Caribe colombiano.",
-    "url": siteUrl,
-    "telephone": telephone,
-    "priceRange": "$$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Bogotá",
-      "addressCountry": "CO"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Catálogo de Experiencias Rutas del Encanto",
-      "itemListElement": [
-        ...tours.map((t) => ({
-          "@type": "Offer",
-          "itemOffered": {
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        "name": "Rutas del Encanto",
+        "url": siteUrl,
+        "description": "Agencia de viajes colombiana especializada en tours privados y experiencias VIP.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": `${siteUrl}/?s={search_term_string}`
+          },
+          "query-input": "required name=search_term_string"
+        },
+        "inLanguage": "es-CO"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${siteUrl}/#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": siteUrl }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/#faq`,
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Los tours son privados?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, todos nuestros servicios operan en servicio privado con vehículos de lujo y guías profesionales certificados."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué incluyen las experiencias?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nuestras experiencias incluyen transporte privado, entradas, almuerzo típico, hidratación, tarjeta de asistencia médica y un souvenir de bienvenida."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo puedo cotizar un tour?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Puedes cotizar tu tour contactándonos directamente por WhatsApp o llenando el formulario de contacto en nuestra página. Te responderemos en minutos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hacen gestión de visas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, ofrecemos asesoría y gestión especializada para visas de México y Canadá, incluyendo la revisión de requisitos y acompañamiento en el proceso."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${siteUrl}/#tour-list`,
+        "name": "Catálogo de Tours Destacados",
+        "description": "Nuestros tours privados más populares en Bogotá, Medellín y San Andrés.",
+        "numberOfItems": tours.length,
+        "itemListElement": tours.map((t, i) => ({
+          "@type": "ListItem",
+          "position": i + 1,
+          "item": {
             "@type": "Trip",
+            "@id": `${siteUrl}/tours/${t.slug}#tour`,
             "name": t.name,
             "description": t.description,
+            "url": `${siteUrl}/tours/${t.slug}`,
             "itinerary": {
               "@type": "City",
               "name": t.location
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": t.price,
+              "priceCurrency": "COP"
             }
-          },
-          "price": t.price,
-          "priceCurrency": "COP"
-        })),
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Asesoría Migratoria y Visas",
-            "description": "Gestión especializada de visas para México y Canadá."
           }
-        }
-      ]
-    },
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "¿Los tours son privados?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Sí, todos nuestros servicios operan en servicio privado con vehículos de lujo y guías profesionales certificados."
-        }
+        }))
       },
       {
-        "@type": "Question",
-        "name": "¿Qué incluyen las experiencias?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Nuestras experiencias incluyen transporte privado, entradas, almuerzo típico, hidratación, tarjeta de asistencia médica y un souvenir de bienvenida."
-        }
+        "@type": "TouristDestination",
+        "@id": `${siteUrl}/#colombia-destination`,
+        "name": "Colombia",
+        "description": "Destino turístico con experiencias únicas en Bogotá, Medellín, San Andrés y más.",
+        "touristType": ["Aventura", "Cultura", "Gastronomía", "Naturaleza", "Compras"],
+        "includesAttraction": [
+          { "@type": "City", "name": "Bogotá" },
+          { "@type": "City", "name": "Medellín" },
+          { "@type": "City", "name": "San Andrés" }
+        ]
       }
     ]
   };
@@ -124,7 +169,7 @@ export default async function HomePage() {
       />
 
       <Hero />
-      <FeaturedTour />
+      <FeaturedTour tour={featuredTour} />
       <StatsStrip />
       <WhyChooseUs />
       <About id="about" />
