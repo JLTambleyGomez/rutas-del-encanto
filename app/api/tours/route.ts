@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     
     const name = formData.get("name") as string;
     const description = formData.get("description") as string;
-    const price = parseFloat(formData.get("price") as string);
+    const price = formData.has("price") ? parseFloat(formData.get("price") as string) : 0;
     const duration = formData.get("duration") as string;
     const location = formData.get("location") as string;
     

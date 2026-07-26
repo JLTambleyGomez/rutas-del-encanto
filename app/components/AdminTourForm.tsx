@@ -205,10 +205,7 @@ export default function AdminTourForm({ tour, onClose, onRefresh }: any) {
                 <input name="name" defaultValue={tour?.name} className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-[#EB268F] transition-all text-slate-700 font-medium" placeholder="Ej: Aventura en el Cañón del Chicamocha" required />
               </div>
               
-              <div>
-                <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Precio Comercial (COP)</label>
-                <input name="price" type="number" defaultValue={tour?.price} className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 outline-none focus:border-[#EB268F] transition-all text-slate-700 font-mono" placeholder="0.00" required />
-              </div>
+              <input type="hidden" name="price" value="0" />
 
 <div>
       <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">Duración Estimada</label>

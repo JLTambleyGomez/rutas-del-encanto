@@ -70,6 +70,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
                 src={tour.images?.[0] || '/tour_silleteros.png'}
                 alt={tour.name}
                 fill
+                quality={50}
                 className="object-cover"
                 sizes="(max-width: 1024px) 90vw, 45vw"
               />

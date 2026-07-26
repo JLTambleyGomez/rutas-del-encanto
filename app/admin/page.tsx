@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { 
-  Plus, Edit2, Trash2, LayoutDashboard, Utensils, 
+  Plus, Edit2, Trash2, LayoutDashboard,
   Map, Star, LogOut, Clock, Image as ImageIcon, 
   Sparkles, HelpCircle, X, BookOpen, CheckCircle
 } from 'lucide-react';
@@ -9,14 +9,13 @@ import { signOut, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 
 // Componentes
-import AdminServiceForm from '@/app/components/AdminServiceForm';
+
 import AdminTourForm from '@/app/components/AdminTourForm';
 import AdminExperienceForm from '@/app/components/AdminExperienceForm';
 
 export default function AdminPage() {
   const { data: session, status } = useSession();
-  const [activeTab, setActiveTab] = useState<'services' | 'tours' | 'experiences'>('tours');
-  const [services, setServices] = useState([]);
+  const [activeTab, setActiveTab] = useState<'tours' | 'experiences'>('tours');
   const [tours, setTours] = useState<any[]>([]);
   const [experiences, setExperiences] = useState([]);
   const router = useRouter();
@@ -35,13 +34,11 @@ export default function AdminPage() {
 
   const fetchData = async () => {
     try {
-      const endpoint = activeTab === 'services' ? '/api/services' : 
-                       activeTab === 'tours' ? '/api/tours' : '/api/experiences';
+      const endpoint = activeTab === 'tours' ? '/api/tours' : '/api/experiences';
       const res = await fetch(endpoint);
       const data = await res.json();
       
-      if (activeTab === 'services') setServices(data);
-      else if (activeTab === 'tours') setTours(data);
+      if (activeTab === 'tours') setTours(data);
       else setExperiences(data);
     } catch (error) {
       console.error("Error fetching data:", error);
@@ -70,7 +67,7 @@ export default function AdminPage() {
   };
 
   const handleDelete = async (id: number) => {
-    const labels = { services: 'servicio', tours: 'tour', experiences: 'experiencia' };
+    const labels = { tours: 'tour', experiences: 'experiencia' };
     if (confirm(`¿Estás seguro? Esto eliminará el ${labels[activeTab]} y sus imágenes.`)) {
       await fetch(`/api/${activeTab}/${id}`, { method: 'DELETE' });
       fetchData();
@@ -102,7 +99,7 @@ export default function AdminPage() {
           <h1 className="text-3xl font-black flex items-center gap-3">
             <LayoutDashboard className="text-[#EB268F]" /> Panel Rutas del Encanto
           </h1>
-          <p className="text-white/80 mt-2 font-medium">Gestiona el catálogo de experiencias y servicios logísticos.</p>
+          <p className="text-white/80 mt-2 font-medium">Gestiona el catálogo de tours y experiencias.</p>
         </div>
         
         <div className="flex items-center gap-3">
@@ -117,7 +114,7 @@ export default function AdminPage() {
             onClick={() => { setEditingItem(null); setIsModalOpen(true); }}
             className="bg-white text-[#EB268F] px-8 py-3 rounded-full font-bold hover:scale-105 transition-all flex items-center gap-2 shadow-lg"
           >
-            <Plus size={18} /> Nuevo {activeTab === 'services' ? 'Servicio' : activeTab === 'tours' ? 'Tour' : 'Experiencia'}
+            <Plus size={18} /> Nuevo {activeTab === 'tours' ? 'Tour' : 'Experiencia'}
           </button>
         </div>
       </header>
@@ -126,7 +123,6 @@ export default function AdminPage() {
       <nav className="flex gap-8 mb-8 border-b border-white/20">
         <TabButton active={activeTab === 'tours'} onClick={() => setActiveTab('tours')} icon={<Map size={20}/>} label="Tours" />
         <TabButton active={activeTab === 'experiences'} onClick={() => setActiveTab('experiences')} icon={<Star size={20}/>} label="Experiencias" />
-        <TabButton active={activeTab === 'services'} onClick={() => setActiveTab('services')} icon={<Utensils size={20}/>} label="Servicios" />
       </nav>
 
       {/* GRID DE CONTENIDO */}
@@ -144,15 +140,12 @@ export default function AdminPage() {
         {activeTab === 'experiences' &&experiences.length > 0 && experiences.map((e: any) => (
           <ExperienceCard key={e.id} experience={e} onEdit={() => { setEditingItem(e); setIsModalOpen(true); }} onDelete={() => handleDelete(e.id)} />
         ))}
-        {activeTab === 'services' && services.length > 0 && services.map((s: any) => (
-          <ServiceCard key={s.id} service={s} onEdit={() => { setEditingItem(s); setIsModalOpen(true); }} onDelete={() => handleDelete(s.id)} />
-        ))}
+
       </div>
 
       {/* MODALES */}
       {isModalOpen && (
         <>
-          {activeTab === 'services' && <AdminServiceForm service={editingItem} onClose={() => setIsModalOpen(false)} onRefresh={fetchData} />}
           {activeTab === 'tours' && <AdminTourForm tour={editingItem} onClose={() => setIsModalOpen(false)} onRefresh={fetchData} />}
           {activeTab === 'experiences' && <AdminExperienceForm experience={editingItem} onClose={() => setIsModalOpen(false)} onRefresh={fetchData} />}
         </>
@@ -211,23 +204,6 @@ export default function AdminPage() {
                   <div className="flex gap-3 items-start">
                     <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
                     <div><strong>Nota:</strong> A diferencia de los tours, las experiencias no tienen precio ni enlace a detalle. Son puramente visuales.</div>
-                  </div>
-                </div>
-              </section>
-
-              {/* SECCIÓN SERVICIOS */}
-              <section className="border-t border-slate-100 pt-6">
-                <h3 className="flex items-center gap-2 text-lg font-black text-slate-800 mb-3">
-                  <Utensils size={20} className="text-[#EB268F]" /> Servicios
-                </h3>
-                <div className="space-y-4 text-sm leading-relaxed">
-                  <div className="flex gap-3 items-start">
-                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
-                    <div><strong>Crear servicio:</strong> Los servicios aparecen en la sección "Servicios Logísticos" y representan servicios complementarios como trámites de visa, transporte VIP, hoteles, etc.</div>
-                  </div>
-                  <div className="flex gap-3 items-start">
-                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
-                    <div><strong>Categorías:</strong> Asigna una categoría como <code className="bg-slate-100 px-2 py-0.5 rounded text-xs font-mono">TRÁMITES</code>, <code className="bg-slate-100 px-2 py-0.5 rounded text-xs font-mono">TRANSPORTE</code> o <code className="bg-slate-100 px-2 py-0.5 rounded text-xs font-mono">HOTELES</code> para organizarlos en el sitio.</div>
                   </div>
                 </div>
               </section>
@@ -333,20 +309,3 @@ function ExperienceCard({ experience, onEdit, onDelete }: any) {
   );
 }
 
-function ServiceCard({ service, onEdit, onDelete }: any) {
-  return (
-    <div className="bg-white border border-slate-100 rounded-3xl p-6 shadow-sm flex items-center gap-6">
-      <div className="w-20 h-20 bg-slate-100 rounded-2xl overflow-hidden flex-shrink-0">
-        <img src={service.image || '/placeholder.jpg'} className="w-full h-full object-cover" />
-      </div>
-      <div className="flex-1">
-        <span className="text-[10px] font-black text-[#F0C65A] uppercase tracking-widest">{service.category}</span>
-        <h3 className="font-bold text-slate-800">{service.name}</h3>
-        <div className="flex gap-4 mt-3">
-          <button onClick={onEdit} className="text-xs font-bold text-slate-400 hover:text-[#EB268F] flex items-center gap-1"><Edit2 size={12} /> Editar</button>
-          <button onClick={onDelete} className="text-xs font-bold text-slate-400 hover:text-red-500 flex items-center gap-1"><Trash2 size={12} /> Borrar</button>
-        </div>
-      </div>
-    </div>
-  );
-}

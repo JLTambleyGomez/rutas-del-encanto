@@ -27,7 +27,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       name,
       slug,
       description: (formData.get("description") as string) || existing.description,
-      price: formData.has("price") ? parseFloat(formData.get("price") as string) : existing.price,
+      price: formData.has("price") ? parseFloat(formData.get("price") as string) : 0,
       duration: (formData.get("duration") as string) || existing.duration,
       location: (formData.get("location") as string) || existing.location,
       active: formData.has("active") ? formData.get("active") === "true" : existing.active,
