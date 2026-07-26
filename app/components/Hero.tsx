@@ -2,7 +2,14 @@ import Image from 'next/image';
 import { Sparkles } from 'lucide-react';
 import { telephone } from '@/lib/seo';
 
-export default function Hero() {
+interface HeroProps {
+  featuredTour?: {
+    name: string;
+    slug: string;
+  } | null;
+}
+
+export default function Hero({ featuredTour }: HeroProps = {}) {
   return (
     <section className="relative w-full h-[100dvh] flex items-center justify-center text-white overflow-hidden">
       {/* Background - Asegúrate de guardar la imagen como /hero-medellin.jpg en /public */}
@@ -27,7 +34,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 bg-[#F0C65A] text-[#3d2b00] px-5 py-2 rounded-full font-black uppercase tracking-widest text-xs mb-6 shadow-xl hover:scale-105 transition-transform"
           data-aos="fade-down"
         >
-          <Sparkles size={14} aria-hidden="true" /> Especial Agosto: Tour de los Silleteros
+          <Sparkles size={14} aria-hidden="true" /> {featuredTour?.name || 'Especial Agosto: Tour de los Silleteros'}
         </a>
 
         <h1

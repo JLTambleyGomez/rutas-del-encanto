@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { 
   Plus, Edit2, Trash2, LayoutDashboard, Utensils, 
   Map, Star, LogOut, Clock, Image as ImageIcon, 
-  Sparkles
+  Sparkles, HelpCircle, X, BookOpen, CheckCircle
 } from 'lucide-react';
 import { signOut, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -24,6 +24,7 @@ export default function AdminPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<any>(null);
   const [featuredId, setFeaturedId] = useState<number | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
 
   // Redirección si no es admin
   useEffect(() => {
@@ -104,12 +105,21 @@ export default function AdminPage() {
           <p className="text-white/80 mt-2 font-medium">Gestiona el catálogo de experiencias y servicios logísticos.</p>
         </div>
         
-        <button 
-          onClick={() => { setEditingItem(null); setIsModalOpen(true); }}
-          className="bg-white text-[#EB268F] px-8 py-3 rounded-full font-bold hover:scale-105 transition-all flex items-center gap-2 shadow-lg"
-        >
-          <Plus size={18} /> Nuevo {activeTab === 'services' ? 'Servicio' : activeTab === 'tours' ? 'Tour' : 'Experiencia'}
-        </button>
+        <div className="flex items-center gap-3">
+          <button 
+            onClick={() => setShowHelp(true)}
+            className="bg-white/20 hover:bg-white/30 border border-white/30 text-white px-6 py-3 rounded-full font-bold transition-all flex items-center gap-2"
+            title="Guía de uso del panel"
+          >
+            <HelpCircle size={18} /> Guía
+          </button>
+          <button 
+            onClick={() => { setEditingItem(null); setIsModalOpen(true); }}
+            className="bg-white text-[#EB268F] px-8 py-3 rounded-full font-bold hover:scale-105 transition-all flex items-center gap-2 shadow-lg"
+          >
+            <Plus size={18} /> Nuevo {activeTab === 'services' ? 'Servicio' : activeTab === 'tours' ? 'Tour' : 'Experiencia'}
+          </button>
+        </div>
       </header>
 
       {/* TABS */}
@@ -146,6 +156,107 @@ export default function AdminPage() {
           {activeTab === 'tours' && <AdminTourForm tour={editingItem} onClose={() => setIsModalOpen(false)} onRefresh={fetchData} />}
           {activeTab === 'experiences' && <AdminExperienceForm experience={editingItem} onClose={() => setIsModalOpen(false)} onRefresh={fetchData} />}
         </>
+      )}
+
+      {/* MODAL DE AYUDA */}
+      {showHelp && (
+        <div className="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[100] flex items-center justify-center p-4">
+          <div className="bg-white rounded-[2.5rem] w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl animate-in fade-in zoom-in-95 duration-300">
+            <div className="p-6 border-b border-slate-100 flex justify-between items-center sticky top-0 bg-white z-10 rounded-t-[2.5rem]">
+              <div className="flex items-center gap-3">
+                <BookOpen className="text-[#EB268F]" size={24} />
+                <h2 className="text-xl font-black text-slate-800">Guía del Panel de Administración</h2>
+              </div>
+              <button onClick={() => setShowHelp(false)} className="p-2 hover:bg-slate-100 rounded-full text-slate-400 hover:text-[#EB268F] transition-all">
+                <X size={24} />
+              </button>
+            </div>
+            <div className="p-8 space-y-8 text-slate-700">
+              
+              {/* SECCIÓN TOURS */}
+              <section>
+                <h3 className="flex items-center gap-2 text-lg font-black text-slate-800 mb-3">
+                  <Map size={20} className="text-[#EB268F]" /> Tours
+                </h3>
+                <div className="space-y-4 text-sm leading-relaxed">
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>Crear un tour:</strong> Haz clic en <span className="font-bold text-[#EB268F]">+ Nuevo Tour</span>. Completa nombre, precio, duración, ubicación y descripción. Sube una imagen de portada y fotos adicionales para la galería. Agrega qué incluye y qué no incluye la experiencia.</div>
+                  </div>
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>Editar un tour:</strong> Haz clic en el ícono ✏️ sobre la tarjeta del tour. Puedes modificar cualquier campo y reemplazar imágenes.</div>
+                  </div>
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>Eliminar un tour:</strong> Haz clic en el ícono 🗑️. Se borrará el tour y sus imágenes de Cloudinary permanentemente.</div>
+                  </div>
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>⭐ Tour destacado:</strong> Usa el botón de estrella ⭐ para marcar un tour como destacado. Este tour aparecerá en la sección "Tour Destacado" del sitio web y su nombre se mostrará en el Hero. Solo puede haber un tour destacado a la vez.</div>
+                  </div>
+                </div>
+              </section>
+
+              {/* SECCIÓN EXPERIENCIAS */}
+              <section className="border-t border-slate-100 pt-6">
+                <h3 className="flex items-center gap-2 text-lg font-black text-slate-800 mb-3">
+                  <Star size={20} className="text-[#EB268F]" /> Experiencias
+                </h3>
+                <div className="space-y-4 text-sm leading-relaxed">
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>Crear experiencia:</strong> Las experiencias son galerías visuales que aparecen en la sección "Experiencias" del homepage. Agrega nombre, descripción y varias fotos.</div>
+                  </div>
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>Nota:</strong> A diferencia de los tours, las experiencias no tienen precio ni enlace a detalle. Son puramente visuales.</div>
+                  </div>
+                </div>
+              </section>
+
+              {/* SECCIÓN SERVICIOS */}
+              <section className="border-t border-slate-100 pt-6">
+                <h3 className="flex items-center gap-2 text-lg font-black text-slate-800 mb-3">
+                  <Utensils size={20} className="text-[#EB268F]" /> Servicios
+                </h3>
+                <div className="space-y-4 text-sm leading-relaxed">
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>Crear servicio:</strong> Los servicios aparecen en la sección "Servicios Logísticos" y representan servicios complementarios como trámites de visa, transporte VIP, hoteles, etc.</div>
+                  </div>
+                  <div className="flex gap-3 items-start">
+                    <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                    <div><strong>Categorías:</strong> Asigna una categoría como <code className="bg-slate-100 px-2 py-0.5 rounded text-xs font-mono">TRÁMITES</code>, <code className="bg-slate-100 px-2 py-0.5 rounded text-xs font-mono">TRANSPORTE</code> o <code className="bg-slate-100 px-2 py-0.5 rounded text-xs font-mono">HOTELES</code> para organizarlos en el sitio.</div>
+                  </div>
+                </div>
+              </section>
+
+              {/* CONSEJOS GENERALES */}
+              <section className="border-t border-slate-100 pt-6">
+                <h3 className="flex items-center gap-2 text-lg font-black text-slate-800 mb-3">
+                  <BookOpen size={20} className="text-[#EB268F]" /> Consejos Generales
+                </h3>
+                <ul className="space-y-4 text-sm leading-relaxed list-disc pl-5 marker:text-[#EB268F]">
+                  <li>Los cambios se reflejan <strong>inmediatamente</strong> en el sitio web después de guardar.</li>
+                  <li>Las imágenes se suben a <strong>Cloudinary</strong> y se optimizan automáticamente.</li>
+                  <li>Si eliminas una imagen de un tour existente, también se borra de Cloudinary.</li>
+                  <li>Usa imágenes de alta calidad (1920x1080px recomendado) para mejores resultados visuales.</li>
+                  <li>El tour destacado aparece tanto en el Hero como en la sección "Tour Destacado" del homepage.</li>
+                </ul>
+              </section>
+
+              <div className="border-t border-slate-100 pt-6 text-center">
+                <button 
+                  onClick={() => setShowHelp(false)}
+                  className="bg-[#EB268F] text-white px-10 py-4 rounded-full font-black hover:scale-105 transition-all"
+                >
+                  Entendido
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
