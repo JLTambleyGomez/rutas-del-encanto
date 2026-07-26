@@ -29,16 +29,16 @@ const Footer = () => {
               Rutas del Encanto actúa como intermediario profesional entre el viajero y los prestadores de servicios turísticos. Conectamos sueños con los mejores destinos de Colombia.
             </p>
             <div className="flex gap-5">
-              <Link href="https://instagram.com" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
-                <Instagram size={18} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
+              <Link href="https://instagram.com" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
+                <Instagram size={20} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
                 <span className="sr-only">Instagram Rutas del Encanto</span>
               </Link>
-              <Link href="https://facebook.com" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
-                <Facebook size={18} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
+              <Link href="https://facebook.com" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
+                <Facebook size={20} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
                 <span className="sr-only">Facebook Rutas del Encanto</span>
               </Link>
-              <Link href="https://wa.me/573015862245" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
-                <MessageCircle size={18} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
+              <Link href="https://wa.me/573015862245" className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#EB268F] transition-all group">
+                <MessageCircle size={20} className="group-hover:scale-110 transition-transform" aria-hidden="true" />
                 <span className="sr-only">WhatsApp Rutas del Encanto</span>
               </Link>
             </div>

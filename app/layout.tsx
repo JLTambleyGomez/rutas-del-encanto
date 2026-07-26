@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteUrl, telephone } from "@/lib/seo";
-import AOSProvider from "@/app/AOSProvider";
+import AOSInit from "@/app/AOSInit";
 import { Providers } from "@/app/AuthProvider";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -169,14 +169,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Navbar ahora recibe ambos datos para un menú completo */}
         <Navbar dynamicServices={services} dynamicTours={tours} />
         
-        <AOSProvider>
-          <Providers>
-            {/* Wrapper para espaciado por el Navbar fijo */}
-            <div className="pt-[72px]"> 
-              {children}
-            </div>
-          </Providers>
-        </AOSProvider>
+        <AOSInit />
+        <Providers>
+          {/* Wrapper para espaciado por el Navbar fijo */}
+          <div className="pt-[72px]"> 
+            {children}
+          </div>
+        </Providers>
 
         <SpeedInsights />
         

@@ -87,7 +87,7 @@ const NewsletterPopup = () => {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full bg-[#F0C65A] hover:bg-[#EB268F] hover:text-white text-[#3d2b00] px-8 py-3 rounded-full font-black uppercase tracking-wider text-sm transition-all disabled:opacity-60"
+                className="w-full bg-[#F0C65A] hover:bg-[#EB268F] hover:text-white text-[#3d2b00] px-8 py-4 rounded-full font-black uppercase tracking-wider text-sm transition-all disabled:opacity-60"
               >
                 {status === 'loading' ? 'Enviando...' : 'Suscribirme'}
               </button>

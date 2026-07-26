@@ -57,7 +57,7 @@ const PqrsForm = () => {
               role="radio"
               aria-checked={type === t}
               onClick={() => setType(t)}
-              className={`px-5 py-2 rounded-full text-sm font-bold uppercase tracking-wide transition-colors ${
+              className={`px-5 py-4 rounded-full text-sm font-bold uppercase tracking-wide transition-colors ${
                 type === t ? 'bg-[#EB268F] text-white' : 'bg-[#BF5557]/10 text-slate-700 hover:bg-[#BF5557]/20'
               }`}
             >

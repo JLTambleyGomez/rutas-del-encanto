@@ -66,14 +66,14 @@ const ContactSection = () => {
 
                   <div className="space-y-3">
                     <Link href={agent.waLink} className="flex items-center gap-4 text-white hover:text-[#F0C65A] transition-all group/link" aria-label={`Contactar por WhatsApp al ${agent.phone}`}>
-                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center group-hover/link:bg-white group-hover/link:text-[#EB268F] transition-all">
-                        <Phone size={18} aria-hidden="true" />
+                      <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center group-hover/link:bg-white group-hover/link:text-[#EB268F] transition-all">
+                        <Phone size={20} aria-hidden="true" />
                       </div>
                       <span className="font-bold text-sm tracking-tight">{agent.phone}</span>
                     </Link>
                     <Link href={`mailto:${agent.email}`} className="flex items-center gap-4 text-white hover:text-[#F0C65A] transition-all group/link">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center group-hover/link:bg-white group-hover/link:text-[#EB268F] transition-all">
-                        <Mail size={18} aria-hidden="true" />
+                      <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center group-hover/link:bg-white group-hover/link:text-[#EB268F] transition-all">
+                        <Mail size={20} aria-hidden="true" />
                       </div>
                       <span className="font-bold text-[10px] md:text-xs truncate max-w-[180px] md:max-w-none">{agent.email}</span>
                     </Link>
