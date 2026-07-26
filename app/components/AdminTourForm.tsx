@@ -105,7 +105,7 @@ export default function AdminTourForm({ tour, onClose, onRefresh }: any) {
     const method = tour ? 'PUT' : 'POST';
 
     try {
-      const res = await fetch(url, { method, body: formData });
+      const res = await fetch(url, { method, body: formData, credentials: 'include' });
       if (res.ok) {
         onRefresh();
         onClose();

@@ -59,7 +59,7 @@ export default function AdminPage() {
 
   const handleToggleFeatured = async (id: number) => {
     try {
-      await fetch(`/api/tours/${id}/featured`, { method: 'PUT' });
+      await fetch(`/api/tours/${id}/featured`, { method: 'PUT', credentials: 'include' });
       fetchData();
     } catch (error) {
       console.error("Error al cambiar tour destacado:", error);
@@ -69,7 +69,7 @@ export default function AdminPage() {
   const handleDelete = async (id: number) => {
     const labels = { tours: 'tour', experiences: 'experiencia' };
     if (confirm(`¿Estás seguro? Esto eliminará el ${labels[activeTab]} y sus imágenes.`)) {
-      await fetch(`/api/${activeTab}/${id}`, { method: 'DELETE' });
+      await fetch(`/api/${activeTab}/${id}`, { method: 'DELETE', credentials: 'include' });
       fetchData();
     }
   };
