@@ -3,22 +3,21 @@ import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 
 export async function proxy(request: NextRequest) {
-
-const { searchParams, pathname } = request.nextUrl;
-
-
+  const { pathname } = request.nextUrl;
 
   const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
   const isAdmin = token?.admin === true;
 
-if (pathname.startsWith("/api/users")) {
+  // Proteger rutas de usuarios (solo admin)
+  if (pathname.startsWith("/api/users")) {
     if (!isAdmin) {
       return NextResponse.json({ message: "No autorizado" }, { status: 401 });
     }
   }
 
-const isWriteMethod = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method);
-  const isProtectedPath = pathname.startsWith("/api/services") || pathname.startsWith("/api/tours");
+  // Proteger escritura en tours (POST, PUT, PATCH, DELETE)
+  const isWriteMethod = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method);
+  const isProtectedPath = pathname.startsWith("/api/tours");
 
   if (isProtectedPath && isWriteMethod) {
     if (!isAdmin) {
@@ -29,7 +28,6 @@ const isWriteMethod = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method
   return NextResponse.next();
 }
 
-
 export const config = {
-   matcher: ["/","/api/:path*"],
+  matcher: ["/api/:path*"],
 };
