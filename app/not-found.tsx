@@ -4,7 +4,7 @@ import { telephone } from '@/lib/seo';
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#D46E70] px-6 py-24 sm:py-32 lg:px-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#BF5557] px-6 py-24 sm:py-32 lg:px-8">
       <div className="text-center">
         <p className="text-8xl font-black text-[#F0C65A] drop-shadow-md">
           404

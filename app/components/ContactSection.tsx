@@ -65,7 +65,7 @@ const ContactSection = () => {
                   </div>
 
                   <div className="space-y-3">
-                    <Link href={agent.waLink} className="flex items-center gap-4 text-white hover:text-[#F0C65A] transition-all group/link">
+                    <Link href={agent.waLink} className="flex items-center gap-4 text-white hover:text-[#F0C65A] transition-all group/link" aria-label={`Contactar por WhatsApp al ${agent.phone}`}>
                       <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center group-hover/link:bg-white group-hover/link:text-[#EB268F] transition-all">
                         <Phone size={18} aria-hidden="true" />
                       </div>

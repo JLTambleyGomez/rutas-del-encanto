@@ -17,7 +17,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
   // Si no hay tour destacado en la DB, mostramos el contenido por defecto
   if (!tour) {
     return (
-      <section id="tour-destacado" className="relative overflow-hidden bg-[#D46E70] py-20 lg:py-28">
+      <section id="tour-destacado" className="relative overflow-hidden bg-[#BF5557] py-20 lg:py-28">
         <div className="absolute top-0 right-0 w-72 h-72 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-36 -mt-36" />
         <div className="relative z-10 container mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -27,6 +27,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
                   src="/tour_silleteros.png"
                   alt="Tour de los Silleteros - Feria de las Flores, Medellín"
                   fill
+                  quality={50}
                   className="object-cover"
                   sizes="(max-width: 1024px) 90vw, 45vw"
                 />
@@ -58,7 +59,7 @@ const FeaturedTour = ({ tour }: FeaturedTourProps) => {
 
   // Tour destacado desde la base de datos
   return (
-    <section id="tour-destacado" className="relative overflow-hidden bg-[#D46E70] py-20 lg:py-28">
+    <section id="tour-destacado" className="relative overflow-hidden bg-[#BF5557] py-20 lg:py-28">
       <div className="absolute top-0 right-0 w-72 h-72 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-36 -mt-36" />
 
       <div className="relative z-10 container mx-auto px-6">

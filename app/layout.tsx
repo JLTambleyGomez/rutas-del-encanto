@@ -153,6 +153,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="es" className="scroll-smooth">
       <head>
+        {/* Preconnect para orígenes externos críticos */}
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+        <link rel="preconnect" href="https://rutas-del-encanto.vercel.app" />
+        
         {/* Schema.org dinámico */}
         <script
           type="application/ld+json"

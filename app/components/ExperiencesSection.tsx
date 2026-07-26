@@ -66,13 +66,13 @@ const ExperienceCard = ({ exp, index }: { exp: Experience; index: number }) => {
         </div>
       </div>
 
-      {/* Indicadores de imágenes (opcional, puntitos discretos) */}
+      {/* Indicadores de imágenes - usando transform para animaciones compositadas */}
       {exp.images.length > 1 && (
         <div className="absolute top-8 right-8 flex gap-1.5">
           {exp.images.map((_, i) => (
             <div 
               key={i}
-              className={`h-1 rounded-full transition-all duration-500 ${i === currentImageIndex ? 'w-4 bg-[#F0C65A]' : 'w-1 bg-white/40'}`}
+              className={`h-1 rounded-full transition-transform duration-500 ${i === currentImageIndex ? 'scale-x-[4] bg-[#F0C65A]' : 'scale-x-100 bg-white/40'}`}
             />
           ))}
         </div>

@@ -42,6 +42,7 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
           width={45}
           height={45}
           priority
+          fetchPriority="high"
           className="group-hover:scale-105 transition-transform"
         />
         <Image
@@ -50,6 +51,7 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
           width={45}
           height={38}
           priority
+          fetchPriority="high"
           className="rounded-lg group-hover:scale-105 transition-transform"
         />
         <p className="hidden sm:block font-bold text-lg tracking-tight">
@@ -70,7 +72,7 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
       <ul className={`
         absolute lg:static top-0 left-0 w-full h-screen lg:h-auto lg:w-auto
         flex flex-col lg:flex-row items-center justify-center lg:justify-end gap-8 lg:gap-10
-        bg-[#D46E70] lg:bg-transparent transition-all duration-500
+        bg-[#BF5557] lg:bg-transparent transition-all duration-500
         ${isMobileMenuOpen ? 'left-0 opacity-100' : 'left-full lg:left-0 opacity-0 lg:opacity-100'}
       `}
         aria-hidden={!isMobileMenuOpen}
@@ -82,7 +84,7 @@ const Navbar = ({ dynamicServices = [], dynamicTours = [] }: NavbarProps) => {
           onMouseLeave={() => setIsToursOpen(false)}
         >
           <div
-            className="flex items-center justify-center gap-1 text-2xl lg:text-sm font-medium hover:text-[#D46E70] transition-colors uppercase tracking-widest w-full"
+            className="flex items-center justify-center gap-1 text-2xl lg:text-sm font-medium hover:text-[#BF5557] transition-colors uppercase tracking-widest w-full"
             role="button"
             aria-haspopup="true"
             aria-expanded={isToursOpen}

@@ -23,7 +23,7 @@ const ServicesSection = ({ services }: { services: Service[] }) => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#D46E70] py-24 lg:py-36">
+    <section className="relative overflow-hidden bg-[#BF5557] py-24 lg:py-36">
       {/* Luces de Neón de Fondo (Glow effects) */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#EB268F] rounded-full blur-[160px] opacity-10 -mr-64 -mt-64" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#F0C65A] rounded-full blur-[160px] opacity-5 -ml-64 -mb-64" />

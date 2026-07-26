@@ -14,7 +14,7 @@ interface Tour {
 
 const ToursSection = ({ tours }: { tours: Tour[] }) => {
   return (
-    <section id="tours" className="relative overflow-hidden bg-[#D46E70] py-20 lg:py-32">
+    <section id="tours" className="relative overflow-hidden bg-[#BF5557] py-20 lg:py-32">
       <div className="absolute top-0 left-0 w-72 h-72 bg-[#EB268F] rounded-full blur-3xl opacity-20 -ml-36 -mt-36" />
       
       <div className="relative z-10 container mx-auto px-6">

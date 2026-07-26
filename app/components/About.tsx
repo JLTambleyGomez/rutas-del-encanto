@@ -8,7 +8,7 @@ interface AboutProps {
 
 const About = ({ id }: AboutProps) => {
   return (
-    <section id={id} className="relative overflow-hidden bg-[#D46E70] py-20 lg:py-32">
+    <section id={id} className="relative overflow-hidden bg-[#BF5557] py-20 lg:py-32">
       {/* Decoración de fondo estilo orgánico */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#F0C65A] rounded-full blur-3xl opacity-20 -mr-32 -mt-32" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#EB268F] rounded-full blur-3xl opacity-10 -ml-48 -mb-48" />
@@ -51,7 +51,7 @@ const About = ({ id }: AboutProps) => {
             <div className="pt-4">
               <Link 
                 href="/sobre-nosotros" 
-                className="inline-flex items-center gap-3 bg-white/10 hover:bg-white text-white hover:text-[#C41C66] border-2 border-white px-8 py-4 rounded-full font-black transition-all group shadow-lg"
+                className="inline-flex items-center gap-3 bg-white/10 hover:bg-white text-white hover:text-[#C41C66] border-2 border-white px-8 py-5 rounded-full font-black transition-all group shadow-lg min-h-[48px]"
               >
                 CONOCER NUESTRA MISIÓN
                 <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" aria-hidden="true" />
@@ -88,7 +88,7 @@ const About = ({ id }: AboutProps) => {
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Link 
                 href="#tours" 
-                className="bg-[#F0C65A] hover:bg-white text-[#3d2b00] px-10 py-4 rounded-full font-black transition-all hover:scale-105 shadow-lg uppercase tracking-wider text-sm"
+                className="bg-[#F0C65A] hover:bg-white text-[#3d2b00] px-10 py-5 rounded-full font-black transition-all hover:scale-105 shadow-lg uppercase tracking-wider text-sm"
                 aria-label="Ir a la sección de catálogos de destinos turísticos"
               >
                 Ver Catálogos de Destinos
@@ -96,14 +96,14 @@ const About = ({ id }: AboutProps) => {
 
               <Link 
                 href="#contact"
-                className="bg-white/20 hover:bg-white/40 border-2 border-white text-white px-10 py-4 rounded-full font-black transition-all hover:scale-105 uppercase tracking-wider text-sm"
+                className="bg-[#C41C66] hover:bg-[#A81860] text-white px-10 py-5 rounded-full font-black transition-all hover:scale-105 uppercase tracking-wider text-sm"
                 aria-label="Contactar a un asesor de viajes por WhatsApp"
               >
                 Hablar con un Asesor
               </Link>
             </div>
             
-            <p className="mt-8 text-white font-bold uppercase tracking-[0.2em] text-xs">
+            <p className="mt-8 text-slate-900 font-bold uppercase tracking-[0.2em] text-xs">
               Rutas del Encanto - Col Travel
             </p>
           </div>

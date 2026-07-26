@@ -12,6 +12,7 @@ export default function Hero() {
           alt="Tour de Compras en Medellín - Rutas del Encanto"
           fill
           priority
+          quality={60}
           className="object-cover object-center"
           sizes="100vw"
         />
@@ -58,14 +59,14 @@ export default function Hero() {
         >
           <a
             href={`https://wa.me/${telephone.replace(/\+/g, '')}?text=Hola! Quiero cotizar mi viaje`}
-            className="bg-[#D46500] text-white hover:bg-[#b85700] px-10 py-4 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
+            className="bg-[#B85300] text-white hover:bg-[#9e4700] px-10 py-5 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
           >
             Cotizar mi viaje
           </a>
 
           <a
             href="#tours"
-            className="bg-white text-[#C41C66] hover:bg-slate-100 px-10 py-4 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
+            className="bg-white text-[#C41C66] hover:bg-slate-100 px-10 py-5 rounded-full font-extrabold transition-all transform hover:scale-105 shadow-2xl uppercase text-sm tracking-widest"
             aria-label="Ver todos los destinos disponibles en Colombia"
           >
             Ver destinos

@@ -7,7 +7,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#D46E70] text-white pt-24 pb-12 px-6 overflow-hidden relative">
+    <footer className="bg-[#BF5557] text-white pt-24 pb-12 px-6 overflow-hidden relative">
       {/* Acentos de luz de marca */}
       <div className="absolute top-0 left-1/4 w-64 h-64 bg-[#EB268F] rounded-full blur-[120px] opacity-10 pointer-events-none" />
       
@@ -79,7 +79,7 @@ const Footer = () => {
                 </a>
                 
                 {/* Teléfono 1 */}
-                <a href={`tel:${telephone}`} className="flex items-center gap-4 group">
+                <a href={`tel:${telephone}`} className="flex items-center gap-4 group" aria-label={`Llamar al ${telephone}`}>
                   <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center text-[#F0C65A]">
                     <Phone size={16} aria-hidden="true" />
                   </div>
